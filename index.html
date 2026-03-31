@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoPanda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           CryptoPanda — Navbar (100% PawnDesk structure)
+           Re-themed: dark purple crypto aesthetic
+           Base = 360px mobile, scale UP with min-width
+           ============================================ */
+
+        :root {
+            --color-primary: #7645d9;
+            --color-primary-hover: #6332c5;
+            --color-accent: #ed4b9e;
+            --color-bg: #060a14;
+            --color-text: #f0eaf8;
+            --color-text-muted: #8b7fa8;
+            --color-border: rgba(255,255,255,0.08);
+            --color-border-light: rgba(255,255,255,0.12);
+            --nav-height: 72px;
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        a, button, input, select, textarea, [role="button"] { touch-action: manipulation; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--color-text);
+            background: var(--color-bg);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            padding-top: 0;
+        }
+        a { text-decoration: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        ul { list-style: none; }
+        img { display: block; max-width: 100%; height: auto; }
+        button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+        /* ============================================
+           HEADER — Mobile base (exact PawnDesk values)
+           ============================================ */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            background: transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border: 1px solid transparent;
+            border-radius: 0;
+            top: 8px;
+            transition:
+                max-width 500ms var(--ease-out),
+                top 500ms var(--ease-out),
+                background 500ms var(--ease-out),
+                border-color 500ms var(--ease-out),
+                border-radius 500ms var(--ease-out),
+                box-shadow 500ms var(--ease-out);
+        }
+
+        /* Floating island on scroll */
+        .site-header.scrolled {
+            background: rgba(8, 6, 11, 0.55);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-color: var(--color-border-light);
+            box-shadow:
+                0 2px 8px rgba(0,0,0,0.2),
+                0 8px 24px rgba(0,0,0,0.25),
+                0 0 0 1px rgba(255,255,255,0.04) inset;
+            top: 10px;
+            max-width: calc(100% - 20px);
+            border-radius: 14px;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 88vw;
+            margin: 0 auto;
+            padding: 0 16px;
+            height: var(--nav-height);
+            transition: height 500ms var(--ease-out), padding 500ms var(--ease-out);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-logo { width: 52px; height: 52px; }
+        .nav-brand-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--color-text);
+        }
+
+        /* Desktop nav — hidden on mobile */
+        .nav-links { display: none; }
+        .nav-actions { display: none; }
+
+        /* Hamburger — visible on mobile */
+        .nav-toggle {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            width: 36px;
+            height: 36px;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--color-text);
+            border-radius: 2px;
+            transition: transform 300ms, opacity 300ms;
+        }
+        .nav-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .nav-toggle.active span:nth-child(2) { opacity: 0; }
+        .nav-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .nav-link {
+            padding: 10px 24px;
+            font-size: 19px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: #fff;
+            border-radius: 8px;
+            transition: color 200ms, background 200ms;
+        }
+        .nav-link:hover { color: #fff; background: rgba(255,255,255,0.05); }
+        .nav-link--active { color: #fff !important; font-weight: 600; }
+
+        /* Buttons — exact PawnDesk .btn system */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 26px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: background 200ms, transform 200ms, box-shadow 200ms;
+            white-space: nowrap;
+        }
+        .btn--primary {
+            position: relative;
+            background: linear-gradient(100deg, #084c2a 0%, #084c2a 30%, #084830 50%, #063a24 70%, #04301c 85%, #032818 100%);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 24px;
+            z-index: 0;
+            transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+        }
+        /* Gradient border frame — mirrored gradient, shifts on hover */
+        .btn--primary::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 12px;
+            background: linear-gradient(100deg,
+                #18d068, #18d068, #18c878, #10a050, #088838, #066828,
+                #088838, #10a050, #18c070, #18d068);
+            background-size: 200% 100%;
+            background-position: 0% 50%;
+            z-index: -2;
+            transition: background-position 0.8s ease;
+        }
+        /* Dark fill — mirrored gradient, shifts on hover */
+        .btn--primary::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 10px;
+            background: linear-gradient(100deg,
+                #084c2a, #084c2a, #084830, #063a24, #04301c, #032818,
+                #04301c, #063a24, #084828, #084c2a);
+            background-size: 200% 100%;
+            background-position: 0% 50%;
+            z-index: -1;
+            transition: background-position 0.8s ease;
+        }
+        /* Hover: slide gradient to show reversed half */
+        .btn--primary:hover::before {
+            background-position: 100% 50%;
+        }
+        .btn--primary:hover::after {
+            background-position: 100% 50%;
+        }
+        .btn--primary:active {
+            transform: translateY(0.5px);
+        }
+        .btn--dark {
+            background: rgba(255,255,255,0.08);
+            color: var(--color-text);
+            border: 1px solid var(--color-border-light);
+        }
+        .btn--dark:hover { background: rgba(255,255,255,0.12); transform: translateY(-1px); }
+        .btn--outline {
+            background: transparent;
+            color: var(--color-text);
+            border: 1.5px solid var(--color-border-light);
+        }
+        .btn--outline:hover { background: rgba(255,255,255,0.05); }
+
+        /* Language selector (replaces one CTA) */
+        .lang-selector {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 11px 18px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            color: #fff;
+            border-radius: 50px;
+            transition: color 200ms, background 200ms;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .lang-selector:hover { color: #fff; background: rgba(255,255,255,0.05); }
+        .lang-selector svg { width: 18px; height: 18px; opacity: 1; flex-shrink: 0; }
+        .lang-chevron { width: 12px !important; height: 12px !important; }
+
+        /* When menu is open, header merges with panel */
+        .site-header.menu-open {
+            background: #0d0b1e;
+            border-color: transparent;
+            box-shadow: none;
+            border-radius: 0;
+            max-width: 100%;
+            top: 0;
+        }
+
+        /* ============================================
+           MOBILE MENU — exact PawnDesk structure
+           ============================================ */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 99;
+            background: rgba(0,0,0,0.45);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 300ms, visibility 300ms;
+        }
+        .mobile-menu.open { opacity: 1; visibility: visible; pointer-events: auto; }
+        .mobile-menu-panel {
+            background: #0d0b1e;
+            padding: 0 24px 24px;
+            margin-top: var(--nav-height);
+            transform: translateY(-120%);
+            transition: transform 400ms var(--ease-out);
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+        }
+        .mobile-menu.open .mobile-menu-panel { transform: translateY(0); }
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            text-align: center;
+        }
+        .mobile-nav-links a {
+            display: block;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: background 200ms, color 200ms;
+            color: var(--color-text);
+        }
+        .mobile-nav-links a:hover { background: rgba(118,69,217,0.12); color: #c9a7ff; }
+        .mobile-nav-actions {
+            display: flex;
+            gap: 10px;
+            padding: 16px 0 0;
+            border-top: 1px solid var(--color-border-light);
+            margin-top: 8px;
+        }
+        .mobile-nav-actions .btn { flex: 1; height: 44px; font-size: 14px; }
+        .mobile-nav-actions .lang-selector {
+            height: 44px;
+            padding: 0 14px;
+            font-size: 14px;
+            border: 1px solid var(--color-border-light);
+            border-radius: 50px;
+        }
+
+        /* ============================================
+           DESKTOP NAV — show at 901px (exact PawnDesk)
+           ============================================ */
+        @media (min-width: 901px) {
+            .nav-links {
+                display: flex;
+                align-items: center;
+                gap: 2px;
+            }
+            .nav-link {
+                padding: 8px 12px;
+                font-size: 15px;
+                letter-spacing: 0;
+            }
+            .btn {
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+            .lang-selector {
+                padding: 8px 14px;
+                font-size: 15px;
+            }
+            .nav-actions {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .nav-toggle { display: none; }
+            .nav-container { padding: 0 20px; }
+            .nav-logo { width: 52px; height: 52px; }
+            .nav-brand-text { font-size: 22px; }
+
+            /* Desktop floating island */
+            .site-header.scrolled {
+                top: 16px;
+                max-width: max(960px, 82vw);
+            }
+            .site-header.scrolled .nav-container {
+                height: 56px;
+                padding: 0 14px;
+            }
+            .site-header.scrolled .nav-link {
+                padding: 6px 10px;
+                font-size: 14px;
+            }
+            .site-header.scrolled .lang-selector {
+                padding: 7px 12px;
+                font-size: 14px;
+            }
+            .site-header.scrolled .btn {
+                padding: 7px 16px;
+                font-size: 13px;
+            }
+            .site-header.scrolled .nav-logo {
+                width: 42px;
+                height: 42px;
+            }
+            .site-header.scrolled .nav-brand-text {
+                font-size: 19px;
+            }
+        }
+
+        /* Mid-desktop */
+        @media (min-width: 1200px) {
+            .nav-links { gap: 8px; }
+            .nav-link {
+                padding: 10px 18px;
+                font-size: 17px;
+                letter-spacing: 0.015em;
+            }
+            .btn {
+                padding: 10px 22px;
+                font-size: 15px;
+            }
+            .lang-selector {
+                padding: 10px 18px;
+                font-size: 17px;
+            }
+            .nav-actions { gap: 12px; }
+            .nav-container { padding: 0 28px; }
+            .nav-logo { width: 52px; height: 52px; }
+            .nav-brand-text { font-size: 26px; }
+
+            .site-header.scrolled .nav-container {
+                height: 58px;
+                padding: 0 18px;
+            }
+            .site-header.scrolled .nav-link {
+                padding: 7px 14px;
+                font-size: 15px;
+            }
+            .site-header.scrolled .lang-selector {
+                padding: 8px 14px;
+                font-size: 15px;
+            }
+            .site-header.scrolled .btn {
+                padding: 8px 18px;
+                font-size: 14px;
+            }
+            .site-header.scrolled .nav-logo {
+                width: 42px;
+                height: 42px;
+            }
+            .site-header.scrolled .nav-brand-text {
+                font-size: 22px;
+            }
+        }
+
+        /* Large desktop */
+        @media (min-width: 1500px) {
+            .nav-links { gap: 16px; }
+            .nav-link {
+                padding: 10px 26px;
+                font-size: 19px;
+                letter-spacing: 0.02em;
+            }
+            .btn {
+                padding: 11px 26px;
+                font-size: 15px;
+            }
+            .lang-selector {
+                padding: 11px 20px;
+                font-size: 18px;
+            }
+            .nav-actions { gap: 14px; }
+            .nav-container { padding: 0 32px; }
+            .nav-logo { width: 52px; height: 52px; }
+            .nav-brand-text { font-size: 28px; }
+
+            .site-header.scrolled {
+                max-width: max(1060px, 78vw);
+            }
+            .site-header.scrolled .nav-container {
+                height: 60px;
+                padding: 0 22px;
+            }
+            .site-header.scrolled .nav-link {
+                padding: 8px 18px;
+                font-size: 17px;
+            }
+            .site-header.scrolled .lang-selector {
+                padding: 9px 16px;
+                font-size: 16px;
+            }
+            .site-header.scrolled .btn {
+                padding: 9px 20px;
+                font-size: 14px;
+            }
+            .site-header.scrolled .nav-logo {
+                width: 42px;
+                height: 42px;
+            }
+            .site-header.scrolled .nav-brand-text {
+                font-size: 24px;
+            }
+        }
+
+        /* ============================================
+           HERO SECTION — gradient background
+           ============================================ */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Background — starts from behind the navbar, no seam */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: calc(-1 * var(--nav-height));
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                /* Top-left — centered at corner */
+                radial-gradient(circle max(50vw, 420px) at 0% 0%, rgba(0, 210, 90, 0.45) 0%, transparent 65%),
+                /* Top-right — centered at corner */
+                radial-gradient(circle max(50vw, 420px) at 100% 0%, rgba(0, 190, 80, 0.4) 0%, transparent 65%),
+                /* Bottom-right — centered at corner */
+                radial-gradient(circle max(50vw, 420px) at 100% 100%, rgba(0, 180, 75, 0.35) 0%, transparent 65%),
+                /* Bottom-left — centered at corner */
+                radial-gradient(circle max(50vw, 420px) at 0% 100%, rgba(0, 190, 75, 0.35) 0%, transparent 65%);
+            z-index: 0;
+        }
+
+        /* ============================================
+           HERO CONTENT — matches Reference2.png
+           ============================================ */
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: calc(var(--nav-height) + 80px) 40px 80px 4%;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-heading {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-style: normal;
+            font-size: clamp(42px, 5.5vw, 72px);
+            color: #fff;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 32px;
+        }
+        .hero-heading-green {
+            background-image: linear-gradient(135deg, #1a1a2e 0%, #2a6b3f 18%, #0D8C0D 36%, #6B7280 54%, #45C045 72%, #1a1a2e 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 6s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-sub {
+            font-family: 'DM Sans', sans-serif;
+            font-size: clamp(15px, 1.3vw, 17px);
+            font-weight: 400;
+            line-height: 1.75;
+            color: var(--color-text-muted);
+            max-width: 600px;
+            margin-bottom: 36px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+        /* Log in — same as nav CTA */
+        .hero-cta-login {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 36px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            z-index: 1;
+            transition: transform 200ms ease;
+        }
+        .hero-cta-login::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 12px;
+            background: linear-gradient(100deg,
+                #18d068, #18d068, #18c878, #10a050, #088838, #066828,
+                #088838, #10a050, #18c070, #18d068);
+            background-size: 200% 100%;
+            background-position: 0% 50%;
+            z-index: -2;
+            transition: background-position 0.8s ease;
+        }
+        .hero-cta-login::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 10px;
+            background: linear-gradient(100deg,
+                #084c2a, #084c2a, #084830, #063a24, #04301c, #032818,
+                #04301c, #063a24, #084828, #084c2a);
+            background-size: 200% 100%;
+            background-position: 0% 50%;
+            z-index: -1;
+            transition: background-position 0.8s ease;
+        }
+        .hero-cta-login span, .hero-cta-signup span {
+            position: relative;
+            z-index: 2;
+            display: inline-block;
+            padding-bottom: 2px;
+        }
+        .hero-cta-login:hover::before { background-position: 100% 50%; }
+        .hero-cta-login:hover::after { background-position: 100% 50%; }
+        .hero-cta-login:active { transform: translateY(0.5px); }
+
+        /* Sign up — reversed: dark green dominant on left */
+        .hero-cta-signup {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 36px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            z-index: 1;
+            transition: transform 200ms ease;
+        }
+        .hero-cta-signup::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 12px;
+            background: linear-gradient(100deg,
+                #066828, #088838, #10a050, #18c878, #18d068, #18d068,
+                #18d068, #18c070, #10a050, #066828);
+            background-size: 200% 100%;
+            background-position: 0% 50%;
+            z-index: -2;
+            transition: background-position 0.8s ease;
+        }
+        .hero-cta-signup::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 10px;
+            background: linear-gradient(100deg,
+                #032818, #04301c, #063a24, #084830, #084c2a, #084c2a,
+                #084c2a, #084828, #063a24, #032818);
+            background-size: 200% 100%;
+            background-position: 0% 50%;
+            z-index: -1;
+            transition: background-position 0.8s ease;
+        }
+        .hero-cta-signup:hover::before { background-position: 100% 50%; }
+        .hero-cta-signup:hover::after { background-position: 100% 50%; }
+        .hero-cta-signup:active { transform: translateY(0.5px); }
+
+        /* Floating triangle decorations */
+        @keyframes floatTriangle {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(3deg); }
+        }
+        @keyframes floatTriangle2 {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(0.7); }
+            50% { transform: translateY(-15px) rotate(-4deg) scale(0.7); }
+        }
+        .triangle-deco {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.35;
+        }
+        .triangle-deco img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        /* Desktop/tablet default — middle free space between text & panda */
+        .triangle-deco--top-left {
+            top: 15%;
+            left: 38%;
+            width: clamp(180px, 18vw, 320px);
+            height: clamp(180px, 18vw, 320px);
+            animation: floatTriangle 8s ease-in-out infinite;
+        }
+        .triangle-deco--bottom-right {
+            top: 42%;
+            left: 18%;
+            width: clamp(120px, 12vw, 220px);
+            height: clamp(120px, 12vw, 220px);
+            animation: floatTriangle2 10s ease-in-out infinite;
+        }
+
+        /* Mobile — sides with margin */
+        @media (max-width: 480px) {
+            .triangle-deco--top-left {
+                top: 8%;
+                left: 3%;
+                width: 100px;
+                height: 100px;
+                opacity: 0.2;
+            }
+            .triangle-deco--bottom-right {
+                bottom: auto;
+                top: 42%;
+                left: auto;
+                right: 3%;
+                width: 90px;
+                height: 90px;
+                opacity: 0.2;
+            }
+        }
+        @media (min-width: 481px) and (max-width: 599px) {
+            .triangle-deco--top-left {
+                top: 8%;
+                left: 4%;
+                width: 110px;
+                height: 110px;
+                opacity: 0.22;
+            }
+            .triangle-deco--bottom-right {
+                bottom: auto;
+                top: 40%;
+                left: auto;
+                right: 4%;
+                width: 100px;
+                height: 100px;
+                opacity: 0.22;
+            }
+        }
+        /* Small tablet — sides */
+        @media (min-width: 600px) and (max-width: 768px) {
+            .triangle-deco--top-left {
+                top: 18%;
+                left: -4%;
+                width: 140px;
+                height: 140px;
+                opacity: 0.3;
+            }
+            .triangle-deco--bottom-right {
+                top: 35%;
+                left: auto;
+                right: -4%;
+                width: 130px;
+                height: 130px;
+                opacity: 0.3;
+            }
+        }
+        /* Tablet — middle area */
+        @media (min-width: 769px) and (max-width: 900px) {
+            .triangle-deco--top-left {
+                top: 12%;
+                left: 35%;
+                width: 180px;
+                height: 180px;
+            }
+            .triangle-deco--bottom-right {
+                top: 45%;
+                left: 18%;
+                width: 140px;
+                height: 140px;
+            }
+        }
+
+        /* Mascot — right side */
+        .hero-mascot-area {
+            position: absolute;
+            right: 2%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: clamp(380px, 30vw, 620px);
+            height: clamp(380px, 30vw, 620px);
+            z-index: 1;
+        }
+        .hero-mascot-area video {
+            display: none;
+        }
+        .hero-mascot-area canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* ============================================
+           RIBBON — diagonal flowing wave band
+           ============================================ */
+        .ribbon {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            height: clamp(320px, 28vw, 550px);
+            overflow: visible;
+        }
+        .ribbon svg {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ============================================
+           HERO ENTRANCE ANIMATIONS
+           ============================================ */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-heading   { animation: fadeSlideUp 0.7s var(--ease-out) 0.1s both; }
+        .hero-sub        { animation: fadeSlideUp 0.7s var(--ease-out) 0.25s both; }
+        .hero-ctas       { animation: fadeSlideUp 0.7s var(--ease-out) 0.4s both; }
+
+        /* ============================================
+           HERO RESPONSIVE
+           ============================================ */
+        /* Mobile small — panda shown above text, ribbon hidden, stacked buttons */
+        @media (max-width: 480px) {
+            .hero-inner {
+                padding: calc(var(--nav-height) + 80px) 20px 50px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .hero-text { max-width: 100%; }
+            .hero-sub { max-width: 100%; margin-top: 16px; }
+            .hero-mascot-area {
+                position: relative;
+                top: auto;
+                right: auto;
+                transform: none;
+                width: min(85vw, 440px);
+                height: min(85vw, 440px);
+                margin: 0 auto 40px;
+                order: -1;
+            }
+            .hero-ctas { flex-direction: row; width: auto; justify-content: center; gap: 16px; margin-top: 24px; }
+            .hero-cta-login, .hero-cta-signup { width: auto; text-align: center; }
+            .ribbon { display: none; }
+            .ticker-inner { padding: 0 16px; }
+        }
+
+        /* Large mobile (481–599px) — panda shown above text, ribbon hidden */
+        @media (min-width: 481px) and (max-width: 599px) {
+            .hero-inner {
+                padding: calc(var(--nav-height) + 90px) 24px 60px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .hero-text { max-width: 100%; }
+            .hero-sub { max-width: 100%; margin-top: 24px; }
+            .hero-mascot-area {
+                position: relative;
+                top: auto;
+                right: auto;
+                transform: none;
+                width: 460px;
+                height: 460px;
+                margin: 0 auto 50px;
+                order: -1;
+            }
+            .hero-ctas { flex-direction: row; width: auto; justify-content: center; gap: 16px; margin-top: 24px; }
+            .hero-cta-login, .hero-cta-signup { width: auto; text-align: center; }
+            .ribbon { display: none; }
+            .ticker-inner { padding: 0 20px; }
+        }
+
+        /* Small tablet (600–768px) — panda appears */
+        @media (min-width: 600px) and (max-width: 768px) {
+            .hero {
+                min-height: 100vh;
+            }
+            .hero-inner {
+                padding: calc(var(--nav-height) + 60px) 24px 40px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .hero-text { max-width: 85%; }
+            .hero-sub { max-width: 85%; }
+            .hero-ctas { justify-content: center; }
+            .hero-mascot-area {
+                position: relative;
+                top: auto;
+                right: auto;
+                transform: none;
+                width: 300px;
+                height: 300px;
+                margin: -20px auto 0;
+                order: -1;
+            }
+            .ribbon {
+                margin-top: 0;
+            }
+            .ticker-inner { padding: 0 20px; }
+        }
+
+        /* Tablet (769–900px) */
+        @media (min-width: 769px) and (max-width: 900px) {
+            .hero-inner {
+                padding: calc(var(--nav-height) + 60px) 24px 60px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .hero-text { max-width: 85%; }
+            .hero-sub { max-width: 85%; }
+            .hero-mascot-area {
+                position: relative;
+                top: auto;
+                right: auto;
+                transform: none;
+                width: 360px;
+                height: 360px;
+                margin: -10px auto 0;
+                order: -1;
+            }
+            .hero-ctas { justify-content: center; }
+            .ribbon {
+                margin-top: 20px;
+            }
+            .ticker-inner { padding: 0 20px; }
+        }
+
+        /* Small desktop (901–1199px) */
+        @media (min-width: 901px) and (max-width: 1199px) {
+            .hero-inner {
+                padding-top: calc(var(--nav-height) + 200px);
+            }
+            .hero-text { max-width: 50%; }
+            .hero-sub { max-width: 50%; }
+            .hero-mascot-area {
+                width: 420px;
+                height: 420px;
+                right: 5%;
+                top: 55%;
+            }
+        }
+
+        /* Standard desktop (1200–1599px) */
+        @media (min-width: 1200px) and (max-width: 1599px) {
+            .hero-inner {
+                padding-top: calc(var(--nav-height) + 190px);
+            }
+            .hero-mascot-area {
+                width: 460px;
+                height: 460px;
+                right: 5%;
+                top: 52%;
+            }
+        }
+
+        /* Large desktop (1600–1999px) */
+        @media (min-width: 1600px) and (max-width: 1999px) {
+            .hero-inner {
+                max-width: 1500px;
+                padding-top: calc(var(--nav-height) + 200px);
+            }
+            .hero-mascot-area {
+                width: 480px;
+                height: 480px;
+                top: 52%;
+            }
+        }
+
+        /* 2K resolution (2000–2559px) */
+        @media (min-width: 2000px) and (max-width: 2559px) {
+            .hero-inner {
+                max-width: 1800px;
+                padding-left: 2%;
+                padding-top: calc(var(--nav-height) + 160px);
+            }
+            .hero-heading {
+                font-size: 72px;
+                letter-spacing: -0.03em;
+                font-weight: 700;
+            }
+            .hero-sub {
+                font-size: 18px;
+            }
+            .hero-mascot-area {
+                width: 580px;
+                height: 580px;
+                top: 58%;
+            }
+        }
+
+        /* 3K+ resolution (2560px and up) */
+        @media (min-width: 2560px) {
+            .hero-inner {
+                max-width: 2200px;
+                padding-left: 3%;
+                padding-top: calc(var(--nav-height) + 200px);
+            }
+            .hero-heading {
+                font-size: 86px;
+                font-weight: 700;
+                letter-spacing: -0.03em;
+            }
+            .hero-sub {
+                font-size: 20px;
+                max-width: 700px;
+            }
+            .hero-mascot-area {
+                width: 720px;
+                height: 720px;
+                top: 58%;
+                right: 3%;
+            }
+        }
+        /* ============================================
+           SECTION 2 — What is CryptoPanda
+           ============================================ */
+        .about-section {
+            position: relative;
+            background: transparent;
+            padding: 120px 0 100px;
+            overflow: hidden;
+        }
+        .about-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                /* Top-left — continues hero's bottom-left glow */
+                radial-gradient(circle max(50vw, 420px) at 0% 0%, rgba(0, 190, 75, 0.35) 0%, transparent 65%),
+                /* Top-right — continues hero's bottom-right glow */
+                radial-gradient(circle max(50vw, 420px) at 100% 0%, rgba(0, 180, 75, 0.35) 0%, transparent 65%);
+            z-index: 0;
+        }
+        /* About section triangle decorations */
+        .about-triangle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.3;
+        }
+        .about-triangle img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .about-triangle--1 {
+            top: 5%;
+            right: -2%;
+            width: clamp(140px, 14vw, 260px);
+            height: clamp(140px, 14vw, 260px);
+            animation: floatTriangle2 9s ease-in-out infinite;
+        }
+        .about-triangle--2 {
+            bottom: 15%;
+            left: 5%;
+            width: clamp(100px, 10vw, 180px);
+            height: clamp(100px, 10vw, 180px);
+            animation: floatTriangle 11s ease-in-out infinite;
+        }
+
+        /* About triangles — responsive positioning to avoid content overlap */
+        @media (max-width: 480px) {
+            .about-triangle--1 {
+                top: 2%;
+                right: -3%;
+                width: 80px;
+                height: 80px;
+                opacity: 0.2;
+            }
+            .about-triangle--2 {
+                bottom: 3%;
+                left: -3%;
+                width: 70px;
+                height: 70px;
+                opacity: 0.2;
+            }
+        }
+        @media (min-width: 481px) and (max-width: 599px) {
+            .about-triangle--1 {
+                top: 2%;
+                right: -3%;
+                width: 90px;
+                height: 90px;
+                opacity: 0.22;
+            }
+            .about-triangle--2 {
+                bottom: 3%;
+                left: -3%;
+                width: 80px;
+                height: 80px;
+                opacity: 0.22;
+            }
+        }
+        @media (min-width: 600px) and (max-width: 768px) {
+            .about-triangle--1 {
+                top: 3%;
+                right: -4%;
+                width: 110px;
+                height: 110px;
+                opacity: 0.25;
+            }
+            .about-triangle--2 {
+                bottom: 5%;
+                left: -4%;
+                width: 100px;
+                height: 100px;
+                opacity: 0.25;
+            }
+        }
+        @media (min-width: 769px) and (max-width: 900px) {
+            .about-triangle--1 {
+                top: 5%;
+                right: -2%;
+                width: 130px;
+                height: 130px;
+                opacity: 0.28;
+            }
+            .about-triangle--2 {
+                bottom: 10%;
+                left: 2%;
+                width: 110px;
+                height: 110px;
+                opacity: 0.28;
+            }
+        }
+        @media (min-width: 901px) and (max-width: 1199px) {
+            .about-triangle--1 {
+                top: 8%;
+                right: 2%;
+                width: 150px;
+                height: 150px;
+            }
+            .about-triangle--2 {
+                bottom: 12%;
+                left: 3%;
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+        .about-inner {
+            display: flex;
+            align-items: flex-start;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px 0 4%;
+            position: relative;
+            z-index: 1;
+        }
+        .about-text {
+            flex: 1;
+            max-width: 540px;
+        }
+        .about-label {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 40px;
+            line-height: 1.2;
+            letter-spacing: -0.03em;
+            background-image: linear-gradient(257deg, #80e0a0 4%, #18d068 50%, #003d1a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+        .about-heading {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 40px;
+            line-height: 1.2;
+            letter-spacing: -0.03em;
+            color: #fff;
+            margin-bottom: 24px;
+        }
+        .about-desc {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--color-text-muted);
+            margin-bottom: 8px;
+        }
+        .about-desc strong {
+            font-weight: 700;
+            background-image: linear-gradient(77deg, #1a9e4a 0%, #30b865 50%, #4fcc7a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .about-divider {
+            width: 100%;
+            max-width: 540px;
+            height: 2px;
+            margin: 28px 0;
+            background: linear-gradient(90deg, #18d068, #0D8C0D, transparent);
+            border: none;
+        }
+        .about-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 34px;
+            border: 1px solid #18d068;
+            border-radius: 24px;
+            color: #fff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 17px;
+            font-weight: 500;
+            background: transparent;
+            text-decoration: none;
+            transition: transform 200ms ease, background 300ms ease;
+        }
+        .about-cta:hover {
+            background: rgba(24, 208, 104, 0.1);
+            transform: translateY(-1px);
+        }
+        .about-cta:active { transform: translateY(0.5px); }
+        .about-cta:focus-visible {
+            outline: 2px solid #18d068;
+            outline-offset: 3px;
+        }
+        .about-cta svg {
+            width: 18px;
+            height: 18px;
+            stroke: #18d068;
+            transition: transform 200ms ease;
+        }
+        .about-cta:hover svg { transform: translateX(3px); }
+
+        /* Right side — calculator + panda area */
+        .about-right {
+            flex: 1;
+            max-width: 520px;
+            position: relative;
+        }
+
+        /* Bridge Calculator */
+        .bridge-calc {
+            position: relative;
+            background: #0c0e1a;
+            border: 1px solid rgba(80,90,160,0.18);
+            border-radius: 24px;
+            padding: 32px 28px;
+            overflow: hidden;
+            z-index: 0;
+            will-change: auto;
+            contain: layout style;
+        }
+        /* Grid lines */
+        .bridge-calc::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            background-image:
+                linear-gradient(rgba(120,130,255,0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(120,130,255,0.1) 1px, transparent 1px);
+            background-size: 28px 28px;
+            z-index: -2;
+            pointer-events: none;
+            -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 65%);
+            mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 65%);
+            transform: translateZ(0);
+        }
+        .bridge-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .bridge-calc-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: #fff;
+            margin-bottom: 0;
+        }
+        /* Bridge card mascot */
+        .bridge-mascot-area {
+            flex: 1;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .bridge-mascot-area video {
+            height: 100%;
+            aspect-ratio: 1;
+            object-fit: contain;
+        }
+        .bridge-field {
+            position: relative;
+            z-index: 2;
+            background: #0c0e1a;
+            border: 1px solid rgba(80,90,160,0.15);
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 8px;
+            transition: border-color 200ms ease;
+            cursor: text;
+        }
+        #bridgeFromField { z-index: 4; }
+        #bridgeToField { z-index: 3; }
+        .bridge-field:focus-within {
+            border-color: rgba(90,100,240,0.35);
+        }
+        .bridge-field-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            color: var(--color-text-muted);
+        }
+        .bridge-field-balance {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .bridge-field-max {
+            color: #18d068;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 200ms ease;
+        }
+        .bridge-field-max:hover { opacity: 0.8; }
+        .bridge-field-body {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .bridge-field-body > div {
+            flex: 1;
+            min-width: 0;
+        }
+        /* Token selector wrapper */
+        .bridge-token-wrap {
+            position: relative;
+            flex-shrink: 0;
+            z-index: 50;
+        }
+        .bridge-token-selector {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 6px 12px 6px 6px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            border: none;
+            transition: background 200ms ease;
+            flex-shrink: 0;
+        }
+        .bridge-token-selector:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .bridge-token-selector:focus-visible {
+            outline: 2px solid #18d068;
+            outline-offset: 2px;
+        }
+        .bridge-token-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #fff;
+            font-weight: 700;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        .bridge-token-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .bridge-token-chevron {
+            width: 12px;
+            height: 12px;
+            stroke: var(--color-text-muted);
+            transition: transform 200ms ease;
+            flex-shrink: 0;
+        }
+        /* Dropdown panel */
+        .bridge-dropdown {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            min-width: 220px;
+            background: #1a1d23;
+            border: 1px solid var(--color-border-light);
+            border-radius: 14px;
+            padding: 8px;
+            z-index: 200;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-4px) translateZ(0);
+            transition: opacity 120ms ease, transform 120ms ease;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+        .bridge-dropdown.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) translateZ(0);
+        }
+        .bridge-dropdown-search {
+            width: 100%;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            outline: none;
+            margin-bottom: 6px;
+        }
+        .bridge-dropdown-search::placeholder { color: var(--color-text-muted); }
+        .bridge-dropdown-search:focus { border-color: rgba(24,208,104,0.4); }
+        .bridge-dropdown-list {
+            max-height: 200px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255,255,255,0.1) transparent;
+        }
+        .bridge-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: #fff;
+        }
+        .bridge-dropdown-item:hover {
+            background: rgba(255,255,255,0.06);
+        }
+        .bridge-dropdown-item.selected {
+            background: rgba(24, 208, 104, 0.1);
+        }
+        .bridge-dropdown-item-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        .bridge-dropdown-item-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .bridge-dropdown-item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+        .bridge-dropdown-item-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .bridge-dropdown-item-symbol {
+            font-size: 11px;
+            color: var(--color-text-muted);
+        }
+        .bridge-field-amount {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: #fff;
+            background: none;
+            border: none;
+            text-align: right;
+            width: 100%;
+            outline: none;
+        }
+        .bridge-field-amount::placeholder { color: rgba(255,255,255,0.2); }
+        .bridge-field-usd {
+            text-align: right;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            color: var(--color-text-muted);
+            margin-top: 4px;
+        }
+        /* Swap button */
+        .bridge-swap-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 4px auto;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--color-border);
+            background: rgba(255,255,255,0.04);
+            color: var(--color-text-muted);
+            cursor: pointer;
+            transition: background 200ms ease, transform 200ms ease, border-color 200ms ease;
+        }
+        .bridge-swap-btn:hover {
+            background: rgba(24, 208, 104, 0.08);
+            border-color: rgba(24, 208, 104, 0.3);
+            transform: rotate(180deg);
+        }
+        .bridge-swap-btn:active { transform: rotate(180deg) scale(0.95); }
+        .bridge-swap-btn:focus-visible {
+            outline: 2px solid #18d068;
+            outline-offset: 2px;
+        }
+        /* Send button */
+        .bridge-send-btn {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--color-border-light);
+            border-radius: 14px;
+            background: transparent;
+            color: #fff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 16px 0 0;
+            transition: background 200ms ease, transform 200ms ease, border-color 200ms ease;
+        }
+        .bridge-send-btn:hover {
+            background: rgba(24, 208, 104, 0.08);
+            border-color: rgba(24, 208, 104, 0.3);
+        }
+        .bridge-send-btn:active { transform: translateY(0.5px); }
+        .bridge-send-btn:focus-visible {
+            outline: 2px solid #18d068;
+            outline-offset: 2px;
+        }
+        .bridge-send-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .bridge-send-btn:disabled:hover {
+            background: transparent;
+            border-color: var(--color-border-light);
+        }
+        /* Status message */
+        .bridge-status {
+            text-align: center;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            padding: 10px 0 0;
+            min-height: 26px;
+        }
+        .bridge-status.error { color: #f04444; }
+        .bridge-status.success { color: #18d068; }
+        .bridge-status.pending { color: #f0a040; }
+        /* Prompt placeholder */
+        .bridge-prompt {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid rgba(24,208,104,0.35);
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(24,208,104,0.1) 0%, rgba(24,208,104,0.03) 40%, rgba(98,126,234,0.06) 100%);
+            color: #18d068;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 16px;
+            cursor: default;
+        }
+        /* Transaction details */
+        .bridge-details {
+            border-top: 1px solid var(--color-border);
+            padding-top: 14px;
+            margin-top: 16px;
+        }
+        .bridge-detail-row {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            color: var(--color-text-muted);
+            padding: 5px 0;
+        }
+        .bridge-detail-row span:last-child {
+            color: #fff;
+            font-weight: 500;
+        }
+
+
+        /* About section responsive */
+        /* Mobile small (≤480px) */
+        @media (max-width: 480px) {
+            .about-section { padding: 80px 0 60px; }
+            .about-inner { flex-direction: column; gap: 40px; }
+            .about-text { max-width: 100%; }
+            .about-right { max-width: 100%; }
+            .about-label, .about-heading { font-size: 30px; }
+            .about-desc { font-size: 16px; }
+            .bridge-mascot-area { display: flex; height: 80px; }
+        }
+        /* Large mobile (481–599px) */
+        @media (min-width: 481px) and (max-width: 599px) {
+            .about-section { padding: 90px 0 70px; }
+            .about-inner { flex-direction: column; gap: 40px; }
+            .about-text { max-width: 100%; }
+            .about-right { max-width: 100%; }
+            .about-label, .about-heading { font-size: 34px; }
+            .bridge-mascot-area { display: flex; height: 90px; }
+        }
+        /* Small tablet (600–768px) */
+        @media (min-width: 600px) and (max-width: 768px) {
+            .about-section { padding: 90px 0 70px; }
+            .about-inner { flex-direction: column; gap: 40px; align-items: center; }
+            .about-text { max-width: 85%; }
+            .about-right { max-width: 85%; }
+            .about-label, .about-heading { font-size: 36px; }
+            .bridge-mascot-area { display: flex; height: 100px; }
+        }
+        /* Tablet (769–900px) */
+        @media (min-width: 769px) and (max-width: 900px) {
+            .about-inner { gap: 40px; }
+            .about-text { max-width: 50%; }
+            .about-label, .about-heading { font-size: 32px; }
+            .about-right { max-width: 400px; }
+            .bridge-mascot-area { display: flex; height: 100px; }
+        }
+        /* Small desktop (901–1199px) */
+        @media (min-width: 901px) and (max-width: 1199px) {
+            .about-inner { gap: 50px; }
+            .about-label, .about-heading { font-size: 36px; }
+            .about-right { max-width: 460px; }
+            .bridge-mascot-area { display: flex; height: 110px; }
+        }
+        /* Standard desktop (1200–1599px) */
+        @media (min-width: 1200px) and (max-width: 1599px) {
+            .bridge-mascot-area { display: flex; height: 120px; }
+        }
+        /* Large desktop (1600–1999px) */
+        @media (min-width: 1600px) and (max-width: 1999px) {
+            .about-section { padding: 140px 0 120px; }
+            .about-inner { max-width: 1500px; gap: 70px; }
+            .about-text { max-width: 600px; }
+            .about-label, .about-heading { font-size: 44px; }
+            .about-desc { font-size: 19px; }
+            .about-right { max-width: 540px; }
+            .bridge-calc { padding: 34px 30px; }
+            .bridge-calc-title { font-size: 26px; }
+            .bridge-header { margin-bottom: 24px; }
+            .bridge-field-amount { font-size: 26px; }
+            .bridge-token-icon { width: 26px; height: 26px; }
+            .bridge-mascot-area { display: flex; height: 140px; }
+        }
+        /* 2K resolution (2000–2559px) */
+        @media (min-width: 2000px) and (max-width: 2559px) {
+            .about-section { padding: 200px 0 180px; }
+            .about-inner { max-width: 1800px; gap: 100px; padding: 0 0 0 2%; }
+            .about-text { max-width: 720px; }
+            .about-label, .about-heading { font-size: 60px; }
+            .about-desc { font-size: 22px; line-height: 1.8; }
+            .about-divider { max-width: 720px; margin: 36px 0; }
+            .about-right { max-width: 640px; margin-left: auto; }
+            .bridge-calc { padding: 60px 40px 44px; border-radius: 28px; }
+            .bridge-calc-title { font-size: 48px; line-height: 1.15; }
+            .bridge-header { margin-bottom: 36px; }
+            .bridge-field { padding: 24px 28px; border-radius: 18px; margin-bottom: 12px; }
+            .bridge-field-header { font-size: 16px; margin-bottom: 14px; }
+            .bridge-token-selector { padding: 10px 16px 10px 10px; font-size: 17px; border-radius: 24px; }
+            .bridge-token-icon { width: 32px; height: 32px; }
+            .bridge-field-amount { font-size: 32px; }
+            .bridge-swap-btn { width: 46px; height: 46px; border-radius: 12px; }
+            .bridge-prompt { padding: 20px; font-size: 20px; margin-top: 24px; border-radius: 18px; }
+            .bridge-details { padding-top: 22px; margin-top: 24px; }
+            .bridge-detail-row { font-size: 16px; padding: 8px 0; }
+            .bridge-dropdown { min-width: 280px; }
+            .bridge-dropdown-item { padding: 10px 12px; font-size: 16px; }
+            .bridge-dropdown-item-icon { width: 34px; height: 34px; }
+            .bridge-mascot-area { display: flex; height: 200px; }
+        }
+        /* 3K+ resolution (2560px and up) */
+        @media (min-width: 2560px) {
+            .about-section { padding: 260px 0 220px; }
+            .about-inner { max-width: 2200px; gap: 140px; padding: 0 3%; }
+            .about-text { max-width: 860px; }
+            .about-label, .about-heading { font-size: 72px; }
+            .about-desc { font-size: 26px; line-height: 1.8; }
+            .about-divider { max-width: 860px; margin: 44px 0; }
+            .about-right { max-width: 760px; }
+            .bridge-calc { padding: 54px 48px; border-radius: 34px; }
+            .bridge-calc-title { font-size: 38px; }
+            .bridge-header { margin-bottom: 34px; }
+            .bridge-field { padding: 28px 34px; border-radius: 22px; margin-bottom: 14px; }
+            .bridge-field-header { font-size: 18px; margin-bottom: 16px; }
+            .bridge-token-selector { padding: 12px 20px 12px 12px; font-size: 20px; border-radius: 28px; }
+            .bridge-token-icon { width: 38px; height: 38px; }
+            .bridge-field-amount { font-size: 38px; }
+            .bridge-swap-btn { width: 54px; height: 54px; border-radius: 16px; }
+            .bridge-swap-btn svg { width: 24px; height: 24px; }
+            .bridge-prompt { padding: 24px; font-size: 22px; margin-top: 28px; border-radius: 22px; }
+            .bridge-details { padding-top: 26px; margin-top: 28px; }
+            .bridge-detail-row { font-size: 18px; padding: 10px 0; }
+            .bridge-dropdown { min-width: 320px; padding: 12px; border-radius: 18px; }
+            .bridge-dropdown-search { padding: 12px 16px; font-size: 16px; border-radius: 12px; }
+            .bridge-dropdown-item { padding: 12px 14px; font-size: 18px; gap: 14px; }
+            .bridge-dropdown-item-icon { width: 40px; height: 40px; }
+            .bridge-mascot-area { display: flex; height: 240px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER (exact PawnDesk HTML structure) ===== -->
+    <header id="site-header" class="site-header">
+        <nav class="nav-container">
+            <a href="/" class="nav-brand">
+                <img src="assets/images/Panda Logo.svg" alt="CryptoPanda" class="nav-logo">
+                <span class="nav-brand-text">CryptoPanda</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#trade" class="nav-link">Trade</a></li>
+                <li><a href="#earn" class="nav-link">Earn</a></li>
+                <li><a href="#win" class="nav-link">Win</a></li>
+                <li><a href="#nft" class="nav-link">NFT</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="https://cryptopanda.app/" class="lang-selector" aria-label="日本語に切替">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M2 12h20"/>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z"/>
+                    </svg>
+                    JA
+                </a>
+                <a href="#connect" class="btn btn--primary">Connect Wallet</a>
+            </div>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ===== MOBILE MENU (exact PawnDesk HTML structure) ===== -->
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+        <div class="mobile-menu-panel">
+            <ul class="mobile-nav-links">
+                <li><a href="#trade">Trade</a></li>
+                <li><a href="#earn">Earn</a></li>
+                <li><a href="#win">Win</a></li>
+                <li><a href="#nft">NFT</a></li>
+            </ul>
+            <div class="mobile-nav-actions">
+                <a href="https://cryptopanda.app/" class="lang-selector" aria-label="日本語に切替">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M2 12h20"/>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z"/>
+                    </svg>
+                    JA
+                </a>
+                <a href="#connect" class="btn btn--primary">Connect Wallet</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero section -->
+    <main class="hero">
+        <!-- Floating triangle decorations -->
+        <div class="triangle-deco triangle-deco--top-left">
+            <img src="assets/images/triangle-green.webp" alt="" loading="eager">
+        </div>
+        <div class="triangle-deco triangle-deco--bottom-right">
+            <img src="assets/images/triangle-green.webp" alt="" loading="eager">
+        </div>
+        <div class="hero-inner">
+            <div class="hero-text">
+                <h1 class="hero-heading">Buy & Sell<br>Crypto <span class="hero-heading-green">(Safely)</span></h1>
+                <p class="hero-sub">
+                    Trade directly with real people — no middlemen, no surprises. Buy crypto with your local bank. Sell crypto for cash.
+                </p>
+                <div class="hero-ctas">
+                    <a href="#login" class="hero-cta-login"><span>Log in</span></a>
+                    <a href="#signup" class="hero-cta-signup"><span>Sign up</span></a>
+                </div>
+            </div>
+
+            <!-- Panda mascot video (chroma key) -->
+            <div class="hero-mascot-area">
+                <video id="pandaVideo" autoplay loop muted playsinline>
+                    <source src="assets/videos/First.mp4" type="video/mp4">
+                </video>
+                <canvas id="pandaCanvas"></canvas>
+            </div>
+        </div>
+
+        <!-- Ribbon — diagonal flowing wave with scrolling text -->
+        <div class="ribbon">
+            <svg viewBox="0 0 1440 280" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Single ribbon band -->
+                <path d="
+                    M -20 120
+                    C 200 70, 400 20, 600 60
+                    C 800 100, 900 180, 1100 140
+                    C 1300 100, 1400 40, 1460 30
+                    L 1460 100
+                    C 1400 110, 1300 170, 1100 210
+                    C 900 250, 800 170, 600 130
+                    C 400 90, 200 140, -20 190
+                    Z
+                " fill="rgba(0, 80, 35, 0.4)"/>
+                <!-- Top edge highlight -->
+                <path d="M -20 120 C 200 70, 400 20, 600 60 C 800 100, 900 180, 1100 140 C 1300 100, 1400 40, 1460 30" stroke="rgba(0, 180, 80, 0.18)" stroke-width="1.5" fill="none"/>
+                <!-- Bottom edge highlight -->
+                <path d="M -20 190 C 200 140, 400 90, 600 130 C 800 170, 900 250, 1100 210 C 1300 170, 1400 110, 1460 100" stroke="rgba(0, 180, 80, 0.08)" stroke-width="1" fill="none"/>
+
+                <!-- Center path for text to follow (midpoint between top & bottom edges) -->
+                <defs>
+                    <path id="ribbon-center" d="M -20 158 C 200 108, 400 58, 600 98 C 800 140, 900 218, 1100 178 C 1300 138, 1400 78, 1460 68"/>
+                </defs>
+
+                <!-- Scrolling text along the wave path -->
+                <text font-family="DM Sans, sans-serif" font-size="14" font-weight="500" fill="rgba(255,255,255,0.7)" letter-spacing="2" dominant-baseline="central">
+                    <textPath href="#ribbon-center" startOffset="0%">
+                        BSW-BNB LP (182.869% APR)&#160;&#160;&#160;&#160;&#160;&#160;GM-BNB LP (162.915% APR)&#160;&#160;&#160;&#160;&#160;&#160;AOG-BUSD LP (150.437% APR)&#160;&#160;&#160;&#160;&#160;&#160;PANDA-ETH LP (128.55% APR)&#160;&#160;&#160;&#160;&#160;&#160;PANDA-USDT LP (97.32% APR)&#160;&#160;&#160;&#160;&#160;&#160;SOL-USDC LP (84.21% APR)&#160;&#160;&#160;&#160;&#160;&#160;BSW-BNB LP (182.869% APR)&#160;&#160;&#160;&#160;&#160;&#160;GM-BNB LP (162.915% APR)&#160;&#160;&#160;&#160;&#160;&#160;AOG-BUSD LP (150.437% APR)&#160;&#160;&#160;&#160;&#160;&#160;PANDA-ETH LP (128.55% APR)
+                        <animate attributeName="startOffset" from="0%" to="-100%" dur="40s" repeatCount="indefinite"/>
+                    </textPath>
+                </text>
+            </svg>
+        </div>
+    </main>
+
+    <!-- ===== SECTION 2 — What is CryptoPanda ===== -->
+    <section class="about-section" id="about">
+        <!-- Floating triangle decorations — different positions from hero -->
+        <div class="about-triangle about-triangle--1">
+            <img src="assets/images/triangle-green.webp" alt="" loading="lazy">
+        </div>
+        <div class="about-triangle about-triangle--2">
+            <img src="assets/images/triangle-green.webp" alt="" loading="lazy">
+        </div>
+        <div class="about-inner">
+            <!-- Left — text content -->
+            <div class="about-text">
+                <p class="about-label">What is</p>
+                <h2 class="about-heading">CryptoPanda?</h2>
+                <p class="about-desc">
+                    CryptoPanda is a peer-to-peer exchange platform that lets you convert your local currency into USDT and other cryptocurrencies — instantly, with <strong>zero platform fees</strong>. No banks, no brokers. Just you, a verified trader, and escrow-protected settlement in under 30 minutes. Trusted by global users. <strong>Secured by Fireblocks</strong>.
+                </p>
+                <hr class="about-divider">
+                <a href="#learn" class="btn btn--primary">Learn more</a>
+            </div>
+
+            <!-- Right — Bridge Calculator -->
+            <div class="about-right">
+                <div class="bridge-calc" id="bridgeCalc">
+                    <div class="bridge-header">
+                        <h3 class="bridge-calc-title">Bridge<br>Your<br>Crypto</h3>
+                        <!-- Bridge panda mascot video (chroma key) -->
+                        <div class="bridge-mascot-area">
+                            <video id="bridgePandaVideo" autoplay loop muted playsinline>
+                                <source src="assets/videos/Second.webm" type="video/webm">
+                                <source src="assets/videos/Second.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+
+                    <!-- FROM field -->
+                    <div class="bridge-field" id="bridgeFromField">
+                        <div class="bridge-field-header">
+                            <span>From</span>
+                        </div>
+                        <div class="bridge-field-body">
+                            <div class="bridge-token-wrap">
+                                <button class="bridge-token-selector" id="fromTokenBtn" type="button">
+                                    <span class="bridge-token-icon" id="fromTokenIcon" style="background:#627eea">
+                                        <img src="https://assets.coingecko.com/coins/images/279/small/ethereum.png" alt="ETH">
+                                    </span>
+                                    <span id="fromTokenName">ETH</span>
+                                    <svg class="bridge-token-chevron" viewBox="0 0 10 10" fill="none"><path d="M2.5 4L5 6.5L7.5 4" stroke="currentColor" stroke-width="1.5"/></svg>
+                                </button>
+                                <div class="bridge-dropdown" id="fromDropdown">
+                                    <input class="bridge-dropdown-search" type="text" placeholder="Search token..." id="fromSearch">
+                                    <div class="bridge-dropdown-list" id="fromDropdownList"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <input class="bridge-field-amount" id="fromAmount" type="text" placeholder="0.00" inputmode="decimal" autocomplete="off">
+                                <div class="bridge-field-usd" id="fromUsd"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Swap button -->
+                    <button class="bridge-swap-btn" id="bridgeSwapBtn" type="button" aria-label="Swap tokens">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M7 16V4m0 0L3 8m4-4l4 4"/>
+                            <path d="M17 8v12m0 0l4-4m-4 4l-4-4"/>
+                        </svg>
+                    </button>
+
+                    <!-- TO field -->
+                    <div class="bridge-field" id="bridgeToField">
+                        <div class="bridge-field-header">
+                            <span>To</span>
+                        </div>
+                        <div class="bridge-field-body">
+                            <div class="bridge-token-wrap">
+                                <button class="bridge-token-selector" id="toTokenBtn" type="button">
+                                    <span class="bridge-token-icon" id="toTokenIcon" style="background:#f0b90b">
+                                        <img src="https://assets.coingecko.com/coins/images/825/small/bnb-icon2_2x.png" alt="BNB">
+                                    </span>
+                                    <span id="toTokenName">BNB</span>
+                                    <svg class="bridge-token-chevron" viewBox="0 0 10 10" fill="none"><path d="M2.5 4L5 6.5L7.5 4" stroke="currentColor" stroke-width="1.5"/></svg>
+                                </button>
+                                <div class="bridge-dropdown" id="toDropdown">
+                                    <input class="bridge-dropdown-search" type="text" placeholder="Search token..." id="toSearch">
+                                    <div class="bridge-dropdown-list" id="toDropdownList"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <input class="bridge-field-amount" id="toAmount" type="text" placeholder="0.00" readonly>
+                                <div class="bridge-field-usd" id="toUsd"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Placeholder prompt (visible when no input) -->
+                    <div class="bridge-prompt" id="bridgePrompt">Enter an amount</div>
+
+                    <!-- Transaction details (visible when input exists) -->
+                    <div class="bridge-details" id="bridgeDetails" style="display:none">
+                        <div class="bridge-detail-row">
+                            <span>Time spend</span>
+                            <span id="detailTime">—</span>
+                        </div>
+                        <div class="bridge-detail-row">
+                            <span>Transaction fees</span>
+                            <span id="detailFee">—</span>
+                        </div>
+                        <div class="bridge-detail-row">
+                            <span>You will receive</span>
+                            <span id="detailReceive">—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== JAVASCRIPT (exact PawnDesk logic) ===== -->
+    <script>
+    (function() {
+        'use strict';
+
+        var isTouch = 'ontouchstart' in window;
+
+        // Header scroll
+        var header = document.getElementById('site-header');
+        var isScrolled = false;
+        var ticking = false;
+
+        function onScroll() {
+            if (!ticking) {
+                window.requestAnimationFrame(function() {
+                    var y = window.scrollY;
+                    if (!isScrolled && y > 60) {
+                        isScrolled = true;
+                        header.classList.add('scrolled');
+                    } else if (isScrolled && y < 5) {
+                        isScrolled = false;
+                        header.classList.remove('scrolled');
+                    }
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Hamburger toggle
+        var toggle = document.getElementById('nav-toggle');
+        var menu = document.getElementById('mobile-menu');
+        function closeMenu() {
+            menu.classList.remove('open');
+            toggle.classList.remove('active');
+            header.classList.remove('menu-open');
+            document.body.style.overflow = '';
+        }
+        if (toggle && menu) {
+            toggle.addEventListener('click', function() {
+                if (menu.classList.contains('open')) {
+                    closeMenu();
+                } else {
+                    menu.classList.add('open');
+                    toggle.classList.add('active');
+                    header.classList.add('menu-open');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+            menu.querySelectorAll('a').forEach(function(link) {
+                link.addEventListener('click', closeMenu);
+            });
+            menu.addEventListener('click', function(e) {
+                if (e.target === menu) closeMenu();
+            });
+            window.addEventListener('resize', function() {
+                if (menu.classList.contains('open')) closeMenu();
+            });
+        }
+    })();
+    </script>
+<script>
+(function() {
+    var video = document.getElementById('pandaVideo');
+    var canvas = document.getElementById('pandaCanvas');
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+    var running = false;
+    var area = document.querySelector('.hero-mascot-area');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = Math.round(area.offsetWidth * dpr);
+    var H = Math.round(area.offsetHeight * dpr);
+
+    function start() {
+        if (running || !video.videoWidth) return;
+        canvas.width = W;
+        canvas.height = H;
+        running = true;
+        draw();
+    }
+
+    function draw() {
+        ctx.drawImage(video, 0, 0, W, H);
+        var frame = ctx.getImageData(0, 0, W, H);
+        var d = frame.data;
+        var stride = W * 4;
+
+        // Pass 1: Chroma key + spill suppression
+        for (var i = 0; i < d.length; i += 4) {
+            var r = d[i], g = d[i + 1], b = d[i + 2];
+            if (g > 70 && g > r * 1.2 && g > b * 1.2) {
+                d[i + 3] = 0;
+            } else if (g > 50 && g > r && g > b) {
+                var excess = g - Math.max(r, b);
+                d[i + 1] = g - excess * 0.85;
+                d[i + 3] = Math.max(0, Math.min(255, 255 - excess * 3));
+            }
+        }
+
+        // Pass 2: Multi-pass edge erosion (2px inward)
+        for (var ep = 0; ep < 2; ep++) {
+            var erode = new Uint8Array(W * H);
+            for (var y = 1; y < H - 1; y++) {
+                for (var x = 1; x < W - 1; x++) {
+                    var idx = (y * W + x) * 4;
+                    if (d[idx + 3] > 0) {
+                        if (d[idx - 4 + 3] === 0 || d[idx + 4 + 3] === 0 ||
+                            d[idx - stride + 3] === 0 || d[idx + stride + 3] === 0) {
+                            erode[y * W + x] = 1;
+                        }
+                    }
+                }
+            }
+            for (var j = 0; j < erode.length; j++) {
+                if (erode[j]) d[j * 4 + 3] = 0;
+            }
+        }
+
+        // Pass 3: 3-layer feathered edge blur
+        var alphaFade = [0.25, 0.5, 0.75];
+        for (var layer = 0; layer < 3; layer++) {
+            var edge = new Uint8Array(W * H);
+            for (var y2 = 1; y2 < H - 1; y2++) {
+                for (var x2 = 1; x2 < W - 1; x2++) {
+                    var idx2 = (y2 * W + x2) * 4;
+                    if (d[idx2 + 3] > 0) {
+                        if (d[idx2 - 4 + 3] === 0 || d[idx2 + 4 + 3] === 0 ||
+                            d[idx2 - stride + 3] === 0 || d[idx2 + stride + 3] === 0) {
+                            edge[y2 * W + x2] = 1;
+                        }
+                    }
+                }
+            }
+            var fade = alphaFade[layer];
+            var offsets = [-4, 4, -stride, stride];
+            for (var k = 0; k < edge.length; k++) {
+                if (edge[k]) {
+                    var bi = k * 4;
+                    var count = 0, sr = 0, sg = 0, sb = 0;
+                    for (var n = 0; n < 4; n++) {
+                        var ni = bi + offsets[n];
+                        if (ni >= 0 && ni < d.length && d[ni + 3] > 0) {
+                            sr += d[ni]; sg += d[ni + 1]; sb += d[ni + 2];
+                            count++;
+                        }
+                    }
+                    if (count > 0) {
+                        d[bi] = (d[bi] + sr / count) / 2;
+                        d[bi + 1] = (d[bi + 1] + sg / count) / 2;
+                        d[bi + 2] = (d[bi + 2] + sb / count) / 2;
+                    }
+                    d[bi + 3] = Math.round(d[bi + 3] * fade);
+                }
+            }
+        }
+
+        ctx.putImageData(frame, 0, 0);
+        requestAnimationFrame(draw);
+    }
+
+    video.addEventListener('loadeddata', start);
+    video.addEventListener('playing', start);
+    start();
+    video.play().catch(function() {});
+})();
+</script>
+
+<!-- ===== Bridge Calculator Logic ===== -->
+<script>
+(function() {
+    'use strict';
+
+    // ── Token registry (add more as needed — backend will provide real rates) ──
+    var TOKENS = [
+        { symbol: 'ETH',   name: 'Ethereum',       network: 'Ethereum',  color: '#627eea', icon: 'https://assets.coingecko.com/coins/images/279/small/ethereum.png',       decimals: 18, feeEstimate: 0.00047 },
+        { symbol: 'BTC',   name: 'Bitcoin',         network: 'Bitcoin',   color: '#f7931a', icon: 'https://assets.coingecko.com/coins/images/1/small/bitcoin.png',           decimals: 8,  feeEstimate: 0.00005 },
+        { symbol: 'BNB',   name: 'BNB',             network: 'BSC',       color: '#f0b90b', icon: 'https://assets.coingecko.com/coins/images/825/small/bnb-icon2_2x.png',   decimals: 18, feeEstimate: 0.0005 },
+        { symbol: 'USDT',  name: 'Tether',          network: 'Ethereum',  color: '#26a17b', icon: 'https://assets.coingecko.com/coins/images/325/small/Tether.png',          decimals: 6,  feeEstimate: 2.5 },
+        { symbol: 'USDC',  name: 'USD Coin',        network: 'Ethereum',  color: '#2775ca', icon: 'https://assets.coingecko.com/coins/images/6319/small/usdc.png',           decimals: 6,  feeEstimate: 2.5 },
+        { symbol: 'SOL',   name: 'Solana',          network: 'Solana',    color: '#9945ff', icon: 'https://assets.coingecko.com/coins/images/4128/small/solana.png',          decimals: 9,  feeEstimate: 0.005 },
+        { symbol: 'MATIC', name: 'Polygon',         network: 'Polygon',   color: '#8247e5', icon: 'https://assets.coingecko.com/coins/images/4713/small/polygon.png',        decimals: 18, feeEstimate: 0.01 },
+        { symbol: 'AVAX',  name: 'Avalanche',       network: 'Avalanche', color: '#e84142', icon: 'https://assets.coingecko.com/coins/images/12559/small/Avalanche_Circle_RedWhite_Trans.png', decimals: 18, feeEstimate: 0.01 },
+        { symbol: 'ARB',   name: 'Arbitrum',        network: 'Arbitrum',  color: '#28a0f0', icon: 'https://assets.coingecko.com/coins/images/16547/small/photo_2023-03-29_21.47.00.jpeg', decimals: 18, feeEstimate: 0.002 },
+        { symbol: 'OP',    name: 'Optimism',        network: 'Optimism',  color: '#ff0420', icon: 'https://assets.coingecko.com/coins/images/25244/small/Optimism.png',      decimals: 18, feeEstimate: 0.003 },
+        { symbol: 'DOGE',  name: 'Dogecoin',        network: 'Dogecoin',  color: '#c2a633', icon: 'https://assets.coingecko.com/coins/images/5/small/dogecoin.png',           decimals: 8,  feeEstimate: 1.0 },
+        { symbol: 'XRP',   name: 'XRP',             network: 'Ripple',    color: '#00aae4', icon: 'https://assets.coingecko.com/coins/images/44/small/xrp-symbol-white-128.png', decimals: 6, feeEstimate: 0.01 }
+    ];
+
+    // ── Placeholder exchange rates (USD) — backend will replace these ──
+    var PRICES_USD = {
+        ETH: 3500, BTC: 67000, BNB: 600, USDT: 1, USDC: 1,
+        SOL: 170, MATIC: 0.7, AVAX: 35, ARB: 1.2, OP: 2.5,
+        DOGE: 0.15, XRP: 0.55
+    };
+
+    // ── Simulated balances (backend will provide real wallet balances) ──
+    var BALANCES = {
+        ETH: 1.410959, BTC: 0.025, BNB: 3.2, USDT: 1500, USDC: 800,
+        SOL: 12.5, MATIC: 450, AVAX: 8.3, ARB: 200, OP: 150,
+        DOGE: 5000, XRP: 1200
+    };
+
+    // ── State ──
+    var fromToken = TOKENS[0]; // ETH
+    var toToken = TOKENS[2];   // BNB
+    var fromAmountVal = '';
+
+    // ── DOM refs ──
+    var fromTokenBtn   = document.getElementById('fromTokenBtn');
+    var fromTokenIcon  = document.getElementById('fromTokenIcon');
+    var fromTokenName  = document.getElementById('fromTokenName');
+    var fromAmount     = document.getElementById('fromAmount');
+    var fromUsd        = document.getElementById('fromUsd');
+    var fromDropdown   = document.getElementById('fromDropdown');
+    var fromDropList   = document.getElementById('fromDropdownList');
+    var fromSearch     = document.getElementById('fromSearch');
+
+    var toTokenBtn     = document.getElementById('toTokenBtn');
+    var toTokenIcon    = document.getElementById('toTokenIcon');
+    var toTokenName    = document.getElementById('toTokenName');
+    var toAmount       = document.getElementById('toAmount');
+    var toUsd          = document.getElementById('toUsd');
+    var toDropdown     = document.getElementById('toDropdown');
+    var toDropList     = document.getElementById('toDropdownList');
+    var toSearch       = document.getElementById('toSearch');
+
+    var swapBtn        = document.getElementById('bridgeSwapBtn');
+    var promptEl       = document.getElementById('bridgePrompt');
+    var detailsEl      = document.getElementById('bridgeDetails');
+    var detailTime     = document.getElementById('detailTime');
+    var detailFee      = document.getElementById('detailFee');
+    var detailReceive  = document.getElementById('detailReceive');
+
+    // ── Helpers ──
+    function fmt(n, dec) {
+        if (dec === undefined) dec = 6;
+        var num = parseFloat(n);
+        if (isNaN(num)) return '0.' + '0'.repeat(dec);
+        return num.toFixed(dec);
+    }
+
+    function fmtUsd(n) {
+        var num = parseFloat(n);
+        if (isNaN(num) || num === 0) return '';
+        return '≈ $' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function getRate(from, to) {
+        var fromPrice = PRICES_USD[from.symbol] || 1;
+        var toPrice = PRICES_USD[to.symbol] || 1;
+        return fromPrice / toPrice;
+    }
+
+    // ── Render token selector UI ──
+    function updateFromUI() {
+        fromTokenIcon.style.background = fromToken.color;
+        fromTokenIcon.innerHTML = '<img src="' + fromToken.icon + '" alt="' + fromToken.symbol + '">';
+        fromTokenName.textContent = fromToken.symbol;
+    }
+
+    function updateToUI() {
+        toTokenIcon.style.background = toToken.color;
+        toTokenIcon.innerHTML = '<img src="' + toToken.icon + '" alt="' + toToken.symbol + '">';
+        toTokenName.textContent = toToken.symbol;
+    }
+
+    function recalculate() {
+        var val = parseFloat(fromAmount.value);
+        if (isNaN(val) || val <= 0) {
+            toAmount.value = '';
+            fromUsd.textContent = '';
+            toUsd.textContent = '';
+            promptEl.style.display = '';
+            detailsEl.style.display = 'none';
+            return;
+        }
+
+        var rate = getRate(fromToken, toToken);
+        var fee = fromToken.feeEstimate;
+        var received = (val - fee) * rate;
+        if (received < 0) received = 0;
+
+        toAmount.value = fmt(received);
+        fromUsd.textContent = fmtUsd(val * (PRICES_USD[fromToken.symbol] || 0));
+        toUsd.textContent = fmtUsd(received * (PRICES_USD[toToken.symbol] || 0));
+
+        // Details
+        promptEl.style.display = 'none';
+        detailsEl.style.display = '';
+        detailFee.textContent = fmt(fee) + ' ' + fromToken.symbol;
+        detailReceive.textContent = fmt(received) + ' ' + toToken.symbol;
+
+        // Estimated time based on network
+        var times = { Ethereum: '~2 min', Bitcoin: '~10 min', BSC: '~30s', Solana: '~5s', Polygon: '~15s', Avalanche: '~10s', Arbitrum: '~15s', Optimism: '~15s', Dogecoin: '~1 min', Ripple: '~4s' };
+        detailTime.textContent = times[toToken.network] || '~30s';
+    }
+
+    // ── Dropdown logic ──
+    function renderDropdown(listEl, excludeSymbol, searchVal) {
+        var q = (searchVal || '').toLowerCase();
+        var html = '';
+        TOKENS.forEach(function(t) {
+            if (t.symbol === excludeSymbol) return;
+            if (q && t.name.toLowerCase().indexOf(q) === -1 && t.symbol.toLowerCase().indexOf(q) === -1 && t.network.toLowerCase().indexOf(q) === -1) return;
+            html += '<div class="bridge-dropdown-item" data-symbol="' + t.symbol + '">'
+                  + '<span class="bridge-dropdown-item-icon" style="background:' + t.color + '"><img src="' + t.icon + '" alt="' + t.symbol + '"></span>'
+                  + '<span class="bridge-dropdown-item-info">'
+                  + '<span class="bridge-dropdown-item-name">' + t.symbol + '</span>'
+                  + '<span class="bridge-dropdown-item-symbol">' + t.name + ' · ' + t.network + '</span>'
+                  + '</span></div>';
+        });
+        listEl.innerHTML = html || '<div style="padding:12px;color:var(--color-text-muted);font-size:13px;text-align:center">No tokens found</div>';
+    }
+
+    function openDropdown(dropdown, listEl, search, excludeSymbol) {
+        search.value = '';
+        renderDropdown(listEl, excludeSymbol, '');
+        dropdown.classList.add('open');
+        search.focus();
+    }
+
+    function closeDropdown(dropdown) {
+        dropdown.classList.remove('open');
+    }
+
+    function closeAllDropdowns() {
+        closeDropdown(fromDropdown);
+        closeDropdown(toDropdown);
+    }
+
+    // From token button
+    fromTokenBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (fromDropdown.classList.contains('open')) {
+            closeDropdown(fromDropdown);
+        } else {
+            closeAllDropdowns();
+            openDropdown(fromDropdown, fromDropList, fromSearch, toToken.symbol);
+        }
+    });
+
+    fromSearch.addEventListener('input', function() {
+        renderDropdown(fromDropList, toToken.symbol, fromSearch.value);
+    });
+    fromSearch.addEventListener('click', function(e) { e.stopPropagation(); });
+    fromDropdown.addEventListener('click', function(e) { e.stopPropagation(); });
+
+    fromDropList.addEventListener('click', function(e) {
+        var item = e.target.closest('.bridge-dropdown-item');
+        if (!item) return;
+        e.stopPropagation();
+        var sym = item.getAttribute('data-symbol');
+        var token = TOKENS.find(function(t) { return t.symbol === sym; });
+        if (token) {
+            fromToken = token;
+            updateFromUI();
+            recalculate();
+        }
+        closeDropdown(fromDropdown);
+    });
+
+    // To token button
+    toTokenBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (toDropdown.classList.contains('open')) {
+            closeDropdown(toDropdown);
+        } else {
+            closeAllDropdowns();
+            openDropdown(toDropdown, toDropList, toSearch, fromToken.symbol);
+        }
+    });
+
+    toSearch.addEventListener('input', function() {
+        renderDropdown(toDropList, fromToken.symbol, toSearch.value);
+    });
+    toSearch.addEventListener('click', function(e) { e.stopPropagation(); });
+    toDropdown.addEventListener('click', function(e) { e.stopPropagation(); });
+
+    toDropList.addEventListener('click', function(e) {
+        var item = e.target.closest('.bridge-dropdown-item');
+        if (!item) return;
+        e.stopPropagation();
+        var sym = item.getAttribute('data-symbol');
+        var token = TOKENS.find(function(t) { return t.symbol === sym; });
+        if (token) {
+            toToken = token;
+            updateToUI();
+            recalculate();
+        }
+        closeDropdown(toDropdown);
+    });
+
+    // Close dropdowns on outside click
+    document.addEventListener('click', function() { closeAllDropdowns(); });
+
+    // ── Amount input (debounced) ──
+    var recalcTimer = null;
+    fromAmount.addEventListener('input', function() {
+        var v = fromAmount.value.replace(/[^0-9.]/g, '');
+        var parts = v.split('.');
+        if (parts.length > 2) v = parts[0] + '.' + parts.slice(1).join('');
+        fromAmount.value = v;
+        if (recalcTimer) cancelAnimationFrame(recalcTimer);
+        recalcTimer = requestAnimationFrame(recalculate);
+    });
+
+    // ── Swap button ──
+    swapBtn.addEventListener('click', function() {
+        var temp = fromToken;
+        fromToken = toToken;
+        toToken = temp;
+        updateFromUI();
+        updateToUI();
+        recalculate();
+    });
+
+    // ── Click anywhere in field to focus input ──
+    document.getElementById('bridgeFromField').addEventListener('click', function(e) {
+        if (!e.target.closest('.bridge-token-wrap')) fromAmount.focus();
+    });
+    document.getElementById('bridgeToField').addEventListener('click', function(e) {
+        if (!e.target.closest('.bridge-token-wrap')) fromAmount.focus();
+    });
+
+    // ── Initialize ──
+    updateFromUI();
+    updateToUI();
+    recalculate();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- Receive: Giant glowing cylinder with orbiting glass spheres — matches card-receive.webp style exactly -->
+  <defs>
+    <radialGradient id="rc-bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#0a1e1e"/>
+      <stop offset="50%" stop-color="#061212"/>
+      <stop offset="100%" stop-color="#030808"/>
+    </radialGradient>
+    <radialGradient id="rc-core" cx="50%" cy="42%" r="30%">
+      <stop offset="0%" stop-color="#14f195" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#0d9488" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Cylinder body - rich teal glass -->
+    <linearGradient id="rc-cyl-body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f766e" stop-opacity="0.65"/>
+      <stop offset="15%" stop-color="#14f195" stop-opacity="0.35"/>
+      <stop offset="35%" stop-color="#5eead4" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#99f6e4" stop-opacity="0.15"/>
+      <stop offset="65%" stop-color="#5eead4" stop-opacity="0.2"/>
+      <stop offset="85%" stop-color="#14f195" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.65"/>
+    </linearGradient>
+    <!-- Cylinder top face -->
+    <radialGradient id="rc-cyl-top" cx="42%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#ccfbf1" stop-opacity="0.35"/>
+      <stop offset="30%" stop-color="#5eead4" stop-opacity="0.25"/>
+      <stop offset="60%" stop-color="#14f195" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.5"/>
+    </radialGradient>
+    <!-- Light beam -->
+    <linearGradient id="rc-beam" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0%" stop-color="#14f195" stop-opacity="0.25"/>
+      <stop offset="40%" stop-color="#5eead4" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#99f6e4" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Internal glow -->
+    <radialGradient id="rc-inner-glow" cx="50%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#99f6e4" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#14f195" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Glass sphere gradient - purple -->
+    <radialGradient id="rc-sphere" cx="35%" cy="28%" r="65%">
+      <stop offset="0%" stop-color="#ede9fe" stop-opacity="0.55"/>
+      <stop offset="20%" stop-color="#c084fc" stop-opacity="0.4"/>
+      <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.3"/>
+      <stop offset="80%" stop-color="#6d28d9" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#4c1d95" stop-opacity="0.5"/>
+    </radialGradient>
+    <radialGradient id="rc-sphere-hl" cx="28%" cy="22%" r="35%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Small teal sphere -->
+    <radialGradient id="rc-sphere-teal" cx="35%" cy="28%" r="65%">
+      <stop offset="0%" stop-color="#ccfbf1" stop-opacity="0.5"/>
+      <stop offset="30%" stop-color="#5eead4" stop-opacity="0.35"/>
+      <stop offset="70%" stop-color="#0d9488" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#065f46" stop-opacity="0.5"/>
+    </radialGradient>
+
+    <filter id="rc-blur-sm"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="rc-blur-md"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="rc-blur-lg"><feGaussianBlur stdDeviation="40"/></filter>
+    <filter id="rc-blur-xl"><feGaussianBlur stdDeviation="70"/></filter>
+    <filter id="rc-glow">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="rc-glow-strong">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1920" height="1080" fill="url(#rc-bg)"/>
+  <rect width="1920" height="1080" fill="url(#rc-core)"/>
+
+  <!-- Circuit grid background -->
+  <g opacity="0.035" stroke="#14f195" stroke-width="1" fill="none">
+    <rect x="100" y="50" width="200" height="200" rx="4"/>
+    <rect x="300" y="50" width="100" height="100" rx="4"/>
+    <rect x="300" y="150" width="100" height="100" rx="4"/>
+    <rect x="400" y="50" width="200" height="100" rx="4"/>
+    <rect x="600" y="50" width="100" height="200" rx="4"/>
+    <rect x="700" y="50" width="200" height="100" rx="4"/>
+    <rect x="900" y="50" width="100" height="200" rx="4"/>
+    <rect x="1000" y="50" width="200" height="200" rx="4"/>
+    <rect x="1200" y="50" width="100" height="100" rx="4"/>
+    <rect x="1300" y="50" width="200" height="100" rx="4"/>
+    <rect x="1500" y="50" width="100" height="200" rx="4"/>
+    <rect x="1600" y="50" width="200" height="100" rx="4"/>
+    <rect x="100" y="250" width="100" height="200" rx="4"/>
+    <rect x="200" y="250" width="200" height="100" rx="4"/>
+    <rect x="400" y="250" width="200" height="200" rx="4"/>
+    <rect x="600" y="250" width="100" height="100" rx="4"/>
+    <rect x="700" y="250" width="100" height="200" rx="4"/>
+    <rect x="800" y="250" width="200" height="100" rx="4"/>
+    <rect x="1000" y="250" width="100" height="200" rx="4"/>
+    <rect x="1100" y="250" width="200" height="200" rx="4"/>
+    <rect x="1300" y="250" width="100" height="100" rx="4"/>
+    <rect x="1600" y="250" width="100" height="200" rx="4"/>
+    <rect x="100" y="650" width="200" height="200" rx="4"/>
+    <rect x="300" y="650" width="100" height="100" rx="4"/>
+    <rect x="400" y="650" width="200" height="100" rx="4"/>
+    <rect x="600" y="650" width="100" height="200" rx="4"/>
+    <rect x="700" y="650" width="200" height="100" rx="4"/>
+    <rect x="900" y="650" width="100" height="200" rx="4"/>
+    <rect x="1000" y="650" width="200" height="200" rx="4"/>
+    <rect x="1200" y="650" width="100" height="100" rx="4"/>
+    <rect x="1300" y="650" width="200" height="100" rx="4"/>
+    <rect x="1500" y="650" width="100" height="200" rx="4"/>
+    <rect x="1600" y="650" width="200" height="100" rx="4"/>
+    <rect x="100" y="850" width="100" height="200" rx="4"/>
+    <rect x="200" y="850" width="200" height="100" rx="4"/>
+    <rect x="400" y="850" width="200" height="200" rx="4"/>
+    <rect x="700" y="850" width="100" height="200" rx="4"/>
+    <rect x="1000" y="850" width="100" height="200" rx="4"/>
+    <rect x="1100" y="850" width="200" height="200" rx="4"/>
+    <rect x="1400" y="850" width="200" height="100" rx="4"/>
+    <rect x="1600" y="850" width="100" height="200" rx="4"/>
+  </g>
+
+  <!-- === UPWARD LIGHT BEAM from cylinder top === -->
+  <polygon points="800,0 1120,0 1060,300 860,300" fill="url(#rc-beam)" opacity="0.5"/>
+  <polygon points="850,0 1070,0 1030,250 890,250" fill="#5eead4" opacity="0.03" filter="url(#rc-blur-md)"/>
+  <!-- Beam particles -->
+  <circle cx="940" cy="80" r="2" fill="#99f6e4" opacity="0.4"/>
+  <circle cx="980" cy="150" r="1.5" fill="#5eead4" opacity="0.5"/>
+  <circle cx="930" cy="200" r="2" fill="#ccfbf1" opacity="0.3"/>
+  <circle cx="970" cy="50" r="1" fill="#fff" opacity="0.35"/>
+
+  <!-- Floor glow -->
+  <ellipse cx="960" cy="780" rx="550" ry="140" fill="#14f195" opacity="0.07" filter="url(#rc-blur-xl)"/>
+  <ellipse cx="960" cy="750" rx="350" ry="90" fill="#5eead4" opacity="0.05" filter="url(#rc-blur-lg)"/>
+
+  <!-- === GIANT 3D CYLINDER (center, fills ~65% of frame) === -->
+  <g transform="translate(960, 330)">
+    <!-- Inner glow (visible through glass) -->
+    <ellipse cx="0" cy="150" rx="200" ry="120" fill="url(#rc-inner-glow)" filter="url(#rc-blur-md)"/>
+
+    <!-- Cylinder body -->
+    <path d="M-280,0 L-280,300 Q-280,380 0,380 Q280,380 280,300 L280,0" fill="url(#rc-cyl-body)"/>
+
+    <!-- Body edge strokes -->
+    <path d="M-280,0 L-280,300 Q-280,380 0,380 Q280,380 280,300 L280,0" fill="none" stroke="#5eead4" stroke-width="2" stroke-opacity="0.3"/>
+
+    <!-- Left edge glow -->
+    <line x1="-280" y1="0" x2="-280" y2="300" stroke="#5eead4" stroke-width="3" stroke-opacity="0.35" filter="url(#rc-glow)"/>
+    <!-- Right edge glow -->
+    <line x1="280" y1="0" x2="280" y2="300" stroke="#2dd4bf" stroke-width="3" stroke-opacity="0.3" filter="url(#rc-glow)"/>
+
+    <!-- Horizontal ring bands on cylinder body -->
+    <ellipse cx="0" cy="80" rx="280" ry="65" fill="none" stroke="#5eead4" stroke-width="1.5" stroke-opacity="0.12"/>
+    <ellipse cx="0" cy="160" rx="280" ry="65" fill="none" stroke="#14f195" stroke-width="1.5" stroke-opacity="0.1"/>
+    <ellipse cx="0" cy="240" rx="280" ry="65" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-opacity="0.08"/>
+
+    <!-- Bottom ellipse edge -->
+    <ellipse cx="0" cy="300" rx="280" ry="70" fill="none" stroke="#14f195" stroke-width="1" stroke-opacity="0.15"/>
+
+    <!-- Glass reflection streaks on body -->
+    <path d="M-200,-20 Q-210,150 -230,310" stroke="#fff" stroke-width="2" stroke-opacity="0.04" fill="none"/>
+    <path d="M-160,-10 Q-170,140 -190,300" stroke="#fff" stroke-width="1.5" stroke-opacity="0.03" fill="none"/>
+    <path d="M180,-15 Q190,150 210,310" stroke="#fff" stroke-width="1.5" stroke-opacity="0.03" fill="none"/>
+
+    <!-- Top face -->
+    <ellipse cx="0" cy="0" rx="280" ry="70" fill="url(#rc-cyl-top)"/>
+    <ellipse cx="0" cy="0" rx="280" ry="70" fill="none" stroke="#99f6e4" stroke-width="2.5" stroke-opacity="0.5" filter="url(#rc-glow)"/>
+
+    <!-- Inner rings on top face -->
+    <ellipse cx="0" cy="0" rx="210" ry="52" fill="none" stroke="#99f6e4" stroke-width="1.2" stroke-opacity="0.2"/>
+    <ellipse cx="0" cy="0" rx="140" ry="35" fill="none" stroke="#5eead4" stroke-width="1" stroke-opacity="0.15"/>
+    <ellipse cx="0" cy="0" rx="70" ry="18" fill="#ccfbf1" opacity="0.06"/>
+
+    <!-- Specular highlight on top -->
+    <ellipse cx="-60" cy="-10" rx="80" ry="18" fill="#fff" opacity="0.04" filter="url(#rc-blur-sm)"/>
+    <ellipse cx="-40" cy="-8" rx="30" ry="8" fill="#fff" opacity="0.03" filter="url(#rc-blur-sm)"/>
+  </g>
+
+  <!-- === ORBITING RINGS WITH GLASS SPHERES === -->
+  <!-- Orbit ring 1 (main, wide) -->
+  <g transform="translate(960, 530)">
+    <ellipse cx="0" cy="0" rx="620" ry="160" fill="none" stroke="#5eead4" stroke-width="1.8" stroke-opacity="0.2" transform="rotate(-5)"/>
+    <ellipse cx="0" cy="0" rx="620" ry="160" fill="none" stroke="#99f6e4" stroke-width="0.5" stroke-opacity="0.1" transform="rotate(-5)"/>
+  </g>
+
+  <!-- Orbit ring 2 (tighter) -->
+  <g transform="translate(960, 510)">
+    <ellipse cx="0" cy="0" rx="480" ry="130" fill="none" stroke="#14f195" stroke-width="1" stroke-opacity="0.1" transform="rotate(3)"/>
+  </g>
+
+  <!-- === GLASS SPHERES on orbits === -->
+  <!-- Sphere 1: LARGE, right side (prominent) -->
+  <g transform="translate(1520, 440)">
+    <circle cx="0" cy="0" r="42" fill="url(#rc-sphere)"/>
+    <circle cx="0" cy="0" r="42" fill="url(#rc-sphere-hl)"/>
+    <circle cx="0" cy="0" r="42" fill="none" stroke="#c084fc" stroke-width="1.5" stroke-opacity="0.4"/>
+    <circle cx="-10" cy="-12" r="8" fill="#fff" opacity="0.2" filter="url(#rc-blur-sm)"/>
+    <circle cx="-7" cy="-9" r="3" fill="#fff" opacity="0.4"/>
+    <!-- Purple glow -->
+    <circle cx="0" cy="0" r="42" fill="#9945ff" opacity="0.08" filter="url(#rc-blur-md)"/>
+  </g>
+
+  <!-- Sphere 2: LARGE, left side -->
+  <g transform="translate(380, 480)">
+    <circle cx="0" cy="0" r="38" fill="url(#rc-sphere)"/>
+    <circle cx="0" cy="0" r="38" fill="url(#rc-sphere-hl)"/>
+    <circle cx="0" cy="0" r="38" fill="none" stroke="#c084fc" stroke-width="1.2" stroke-opacity="0.35"/>
+    <circle cx="-9" cy="-10" r="7" fill="#fff" opacity="0.18" filter="url(#rc-blur-sm)"/>
+    <circle cx="-6" cy="-8" r="2.5" fill="#fff" opacity="0.35"/>
+    <circle cx="0" cy="0" r="38" fill="#9945ff" opacity="0.06" filter="url(#rc-blur-md)"/>
+  </g>
+
+  <!-- Sphere 3: medium, top-right -->
+  <g transform="translate(1300, 360)">
+    <circle cx="0" cy="0" r="26" fill="url(#rc-sphere)"/>
+    <circle cx="0" cy="0" r="26" fill="url(#rc-sphere-hl)"/>
+    <circle cx="0" cy="0" r="26" fill="none" stroke="#c084fc" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="-6" cy="-7" r="5" fill="#fff" opacity="0.15" filter="url(#rc-blur-sm)"/>
+    <circle cx="-4" cy="-5" r="2" fill="#fff" opacity="0.3"/>
+  </g>
+
+  <!-- Sphere 4: medium, bottom-left -->
+  <g transform="translate(550, 620)">
+    <circle cx="0" cy="0" r="24" fill="url(#rc-sphere)"/>
+    <circle cx="0" cy="0" r="24" fill="url(#rc-sphere-hl)"/>
+    <circle cx="0" cy="0" r="24" fill="none" stroke="#c084fc" stroke-width="0.8" stroke-opacity="0.3"/>
+    <circle cx="-5" cy="-6" r="4" fill="#fff" opacity="0.15"/>
+    <circle cx="-4" cy="-5" r="1.5" fill="#fff" opacity="0.25"/>
+  </g>
+
+  <!-- Sphere 5: small teal, top-left -->
+  <g transform="translate(620, 380)">
+    <circle cx="0" cy="0" r="16" fill="url(#rc-sphere-teal)"/>
+    <circle cx="0" cy="0" r="16" fill="url(#rc-sphere-hl)" opacity="0.7"/>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#5eead4" stroke-width="0.8" stroke-opacity="0.3"/>
+    <circle cx="-4" cy="-4" r="3" fill="#fff" opacity="0.15"/>
+  </g>
+
+  <!-- Sphere 6: small, far right -->
+  <g transform="translate(1560, 560)">
+    <circle cx="0" cy="0" r="14" fill="url(#rc-sphere)"/>
+    <circle cx="0" cy="0" r="14" fill="url(#rc-sphere-hl)"/>
+    <circle cx="0" cy="0" r="14" fill="none" stroke="#c084fc" stroke-width="0.6" stroke-opacity="0.25"/>
+    <circle cx="-3" cy="-3" r="2.5" fill="#fff" opacity="0.15"/>
+  </g>
+
+  <!-- Sphere 7: tiny, bottom-right -->
+  <g transform="translate(1400, 630)">
+    <circle cx="0" cy="0" r="10" fill="url(#rc-sphere)"/>
+    <circle cx="0" cy="0" r="10" fill="url(#rc-sphere-hl)"/>
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#c084fc" stroke-width="0.5" stroke-opacity="0.2"/>
+  </g>
+
+  <!-- Sphere 8: tiny, far left -->
+  <g transform="translate(420, 560)">
+    <circle cx="0" cy="0" r="11" fill="url(#rc-sphere-teal)"/>
+    <circle cx="0" cy="0" r="11" fill="url(#rc-sphere-hl)" opacity="0.6"/>
+    <circle cx="0" cy="0" r="11" fill="none" stroke="#5eead4" stroke-width="0.5" stroke-opacity="0.2"/>
+  </g>
+
+  <!-- Floating particles -->
+  <circle cx="200" cy="200" r="3" fill="#14f195" opacity="0.35"/>
+  <circle cx="1700" cy="250" r="4" fill="#9945ff" opacity="0.3"/>
+  <circle cx="250" cy="700" r="3" fill="#22d3ee" opacity="0.3"/>
+  <circle cx="1650" cy="800" r="3.5" fill="#e040fb" opacity="0.2"/>
+  <circle cx="800" cy="150" r="2" fill="#5eead4" opacity="0.4"/>
+  <circle cx="1150" cy="100" r="2.5" fill="#c084fc" opacity="0.25"/>
+
+  <!-- Vignette -->
+  <radialGradient id="rc-vig" cx="50%" cy="45%" r="68%">
+    <stop offset="0%" stop-color="transparent"/>
+    <stop offset="100%" stop-color="#020808" stop-opacity="0.65"/>
+  </radialGradient>
+  <rect width="1920" height="1080" fill="url(#rc-vig)"/>
+</svg>

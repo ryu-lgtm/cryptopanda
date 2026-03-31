@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- Sign Up: Giant 3D isometric pyramid with orbiting glass spheres — zoomed in, cinematic -->
+  <defs>
+    <radialGradient id="su-bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#0a1e1e"/>
+      <stop offset="60%" stop-color="#061414"/>
+      <stop offset="100%" stop-color="#030a0a"/>
+    </radialGradient>
+    <radialGradient id="su-core-glow" cx="50%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="#14f195" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#0d9488" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="su-top-beam" cx="50%" cy="0%" r="50%">
+      <stop offset="0%" stop-color="#14f195" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Pyramid face gradients - glass-like -->
+    <linearGradient id="su-pyr-left" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.45"/>
+      <stop offset="40%" stop-color="#14f195" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="su-pyr-right" x1="1" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#99f6e4" stop-opacity="0.35"/>
+      <stop offset="40%" stop-color="#2dd4bf" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0f766e" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="su-pyr-front" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#14f195" stop-opacity="0.08"/>
+    </linearGradient>
+
+    <!-- Glass sphere gradient -->
+    <radialGradient id="su-sphere" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#e9d5ff" stop-opacity="0.5"/>
+      <stop offset="30%" stop-color="#c084fc" stop-opacity="0.3"/>
+      <stop offset="70%" stop-color="#7c3aed" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#4c1d95" stop-opacity="0.4"/>
+    </radialGradient>
+    <radialGradient id="su-sphere-highlight" cx="30%" cy="25%" r="40%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="su-blur-sm"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="su-blur-md"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="su-blur-lg"><feGaussianBlur stdDeviation="40"/></filter>
+    <filter id="su-blur-xl"><feGaussianBlur stdDeviation="70"/></filter>
+    <filter id="su-glow">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="su-glow-strong">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1920" height="1080" fill="url(#su-bg)"/>
+  <rect width="1920" height="1080" fill="url(#su-core-glow)"/>
+
+  <!-- Subtle circuit grid background -->
+  <g opacity="0.04" stroke="#14f195" stroke-width="1" fill="none">
+    <rect x="100" y="50" width="200" height="200" rx="4"/>
+    <rect x="300" y="50" width="100" height="100" rx="4"/>
+    <rect x="300" y="150" width="100" height="100" rx="4"/>
+    <rect x="400" y="50" width="200" height="100" rx="4"/>
+    <rect x="400" y="150" width="100" height="100" rx="4"/>
+    <rect x="600" y="50" width="100" height="200" rx="4"/>
+    <rect x="700" y="50" width="200" height="100" rx="4"/>
+    <rect x="700" y="150" width="100" height="100" rx="4"/>
+    <rect x="900" y="50" width="100" height="200" rx="4"/>
+    <rect x="1000" y="50" width="200" height="200" rx="4"/>
+    <rect x="1200" y="50" width="100" height="100" rx="4"/>
+    <rect x="1300" y="50" width="200" height="100" rx="4"/>
+    <rect x="1200" y="150" width="100" height="100" rx="4"/>
+    <rect x="1500" y="50" width="100" height="200" rx="4"/>
+    <rect x="1600" y="50" width="200" height="100" rx="4"/>
+    <rect x="1600" y="150" width="100" height="100" rx="4"/>
+    <!-- Row 2 -->
+    <rect x="100" y="250" width="100" height="200" rx="4"/>
+    <rect x="200" y="250" width="200" height="100" rx="4"/>
+    <rect x="200" y="350" width="100" height="100" rx="4"/>
+    <rect x="400" y="250" width="200" height="200" rx="4"/>
+    <rect x="600" y="250" width="100" height="100" rx="4"/>
+    <rect x="700" y="250" width="100" height="200" rx="4"/>
+    <rect x="800" y="250" width="200" height="100" rx="4"/>
+    <rect x="800" y="350" width="100" height="100" rx="4"/>
+    <rect x="1000" y="250" width="100" height="200" rx="4"/>
+    <rect x="1100" y="250" width="200" height="200" rx="4"/>
+    <rect x="1300" y="250" width="100" height="100" rx="4"/>
+    <rect x="1400" y="250" width="200" height="100" rx="4"/>
+    <rect x="1300" y="350" width="100" height="100" rx="4"/>
+    <rect x="1600" y="250" width="100" height="200" rx="4"/>
+    <rect x="1700" y="250" width="100" height="100" rx="4"/>
+    <!-- Row 3 -->
+    <rect x="100" y="450" width="200" height="100" rx="4"/>
+    <rect x="100" y="550" width="100" height="100" rx="4"/>
+    <rect x="300" y="450" width="100" height="200" rx="4"/>
+    <rect x="400" y="450" width="200" height="100" rx="4"/>
+    <rect x="400" y="550" width="100" height="100" rx="4"/>
+    <rect x="600" y="450" width="200" height="200" rx="4"/>
+    <rect x="800" y="450" width="100" height="100" rx="4"/>
+    <rect x="900" y="450" width="200" height="100" rx="4"/>
+    <rect x="800" y="550" width="100" height="100" rx="4"/>
+    <rect x="1100" y="450" width="100" height="200" rx="4"/>
+    <rect x="1200" y="450" width="200" height="200" rx="4"/>
+    <rect x="1400" y="450" width="100" height="100" rx="4"/>
+    <rect x="1500" y="450" width="200" height="100" rx="4"/>
+    <rect x="1400" y="550" width="100" height="100" rx="4"/>
+    <rect x="1600" y="550" width="200" height="100" rx="4"/>
+    <!-- Row 4 -->
+    <rect x="100" y="650" width="100" height="200" rx="4"/>
+    <rect x="200" y="650" width="200" height="100" rx="4"/>
+    <rect x="200" y="750" width="100" height="100" rx="4"/>
+    <rect x="400" y="650" width="100" height="200" rx="4"/>
+    <rect x="500" y="650" width="200" height="100" rx="4"/>
+    <rect x="500" y="750" width="100" height="100" rx="4"/>
+    <rect x="700" y="650" width="100" height="200" rx="4"/>
+    <rect x="800" y="650" width="200" height="200" rx="4"/>
+    <rect x="1000" y="650" width="100" height="100" rx="4"/>
+    <rect x="1100" y="650" width="200" height="100" rx="4"/>
+    <rect x="1000" y="750" width="100" height="100" rx="4"/>
+    <rect x="1300" y="650" width="100" height="200" rx="4"/>
+    <rect x="1400" y="650" width="200" height="200" rx="4"/>
+    <rect x="1600" y="650" width="100" height="100" rx="4"/>
+    <rect x="1700" y="650" width="100" height="200" rx="4"/>
+    <!-- Row 5 -->
+    <rect x="100" y="850" width="200" height="200" rx="4"/>
+    <rect x="300" y="850" width="100" height="100" rx="4"/>
+    <rect x="400" y="850" width="200" height="100" rx="4"/>
+    <rect x="300" y="950" width="100" height="100" rx="4"/>
+    <rect x="600" y="850" width="100" height="200" rx="4"/>
+    <rect x="700" y="850" width="200" height="100" rx="4"/>
+    <rect x="700" y="950" width="100" height="100" rx="4"/>
+    <rect x="900" y="850" width="100" height="200" rx="4"/>
+    <rect x="1000" y="850" width="200" height="200" rx="4"/>
+    <rect x="1200" y="850" width="100" height="100" rx="4"/>
+    <rect x="1300" y="850" width="200" height="100" rx="4"/>
+    <rect x="1200" y="950" width="100" height="100" rx="4"/>
+    <rect x="1500" y="850" width="100" height="200" rx="4"/>
+    <rect x="1600" y="850" width="200" height="100" rx="4"/>
+    <rect x="1600" y="950" width="100" height="100" rx="4"/>
+  </g>
+
+  <!-- HUGE teal light beam from pyramid apex upward -->
+  <rect x="860" y="0" width="200" height="340" fill="url(#su-top-beam)" opacity="0.6"/>
+  <rect x="910" y="0" width="100" height="300" fill="#14f195" opacity="0.04" filter="url(#su-blur-md)"/>
+
+  <!-- Pyramid base glow on floor -->
+  <ellipse cx="960" cy="780" rx="500" ry="120" fill="#14f195" opacity="0.08" filter="url(#su-blur-xl)"/>
+  <ellipse cx="960" cy="780" rx="300" ry="80" fill="#5eead4" opacity="0.05" filter="url(#su-blur-lg)"/>
+
+  <!-- === GIANT 3D PYRAMID (fills ~70% of frame) === -->
+  <g transform="translate(960, 340)">
+    <!-- Inner glow core -->
+    <ellipse cx="0" cy="220" rx="180" ry="100" fill="#14f195" opacity="0.08" filter="url(#su-blur-lg)"/>
+
+    <!-- Left face -->
+    <polygon points="0,0 -380,440 0,480" fill="url(#su-pyr-left)"/>
+    <polygon points="0,0 -380,440 0,480" fill="none" stroke="#5eead4" stroke-width="1.5" stroke-opacity="0.2"/>
+
+    <!-- Right face -->
+    <polygon points="0,0 380,440 0,480" fill="url(#su-pyr-right)"/>
+    <polygon points="0,0 380,440 0,480" fill="none" stroke="#99f6e4" stroke-width="1.5" stroke-opacity="0.15"/>
+
+    <!-- Front/bottom face (isometric base) -->
+    <polygon points="-380,440 0,480 380,440 0,400" fill="url(#su-pyr-front)" opacity="0.5"/>
+
+    <!-- Edge glow lines -->
+    <line x1="0" y1="0" x2="-380" y2="440" stroke="#5eead4" stroke-width="2.5" stroke-opacity="0.5" filter="url(#su-glow)"/>
+    <line x1="0" y1="0" x2="380" y2="440" stroke="#2dd4bf" stroke-width="2.5" stroke-opacity="0.4" filter="url(#su-glow)"/>
+    <line x1="0" y1="0" x2="0" y2="480" stroke="#14f195" stroke-width="1.5" stroke-opacity="0.15"/>
+    <line x1="-380" y1="440" x2="380" y2="440" stroke="#14f195" stroke-width="2" stroke-opacity="0.25" filter="url(#su-glow)"/>
+
+    <!-- Apex glow point -->
+    <circle cx="0" cy="0" r="8" fill="#99f6e4" opacity="0.6" filter="url(#su-glow-strong)"/>
+    <circle cx="0" cy="0" r="3" fill="#fff" opacity="0.5"/>
+
+    <!-- Internal horizontal wireframe lines (glass effect) -->
+    <line x1="-95" y1="110" x2="95" y2="110" stroke="#5eead4" stroke-width="0.8" stroke-opacity="0.12"/>
+    <line x1="-190" y1="220" x2="190" y2="220" stroke="#14f195" stroke-width="0.8" stroke-opacity="0.1"/>
+    <line x1="-285" y1="330" x2="285" y2="330" stroke="#0d9488" stroke-width="0.8" stroke-opacity="0.08"/>
+
+    <!-- Glass reflection streaks -->
+    <line x1="-60" y1="80" x2="-180" y2="320" stroke="#fff" stroke-width="1" stroke-opacity="0.06"/>
+    <line x1="80" y1="100" x2="200" y2="340" stroke="#fff" stroke-width="0.8" stroke-opacity="0.04"/>
+  </g>
+
+  <!-- === ORBITING RING with GLASS SPHERES === -->
+  <g transform="translate(960, 600)">
+    <!-- Orbit ring (elliptical) -->
+    <ellipse cx="0" cy="0" rx="550" ry="140" fill="none" stroke="#5eead4" stroke-width="1.5" stroke-opacity="0.2" transform="rotate(-8)"/>
+    <ellipse cx="0" cy="0" rx="550" ry="140" fill="none" stroke="#99f6e4" stroke-width="0.5" stroke-opacity="0.1" transform="rotate(-8)"/>
+
+    <!-- Glass sphere 1 (large, right side) -->
+    <g transform="translate(480, -95)">
+      <circle cx="0" cy="0" r="32" fill="url(#su-sphere)"/>
+      <circle cx="0" cy="0" r="32" fill="url(#su-sphere-highlight)"/>
+      <circle cx="0" cy="0" r="32" fill="none" stroke="#c084fc" stroke-width="1" stroke-opacity="0.4"/>
+      <circle cx="-8" cy="-10" r="6" fill="#fff" opacity="0.2" filter="url(#su-blur-sm)"/>
+      <circle cx="-6" cy="-7" r="2" fill="#fff" opacity="0.35"/>
+      <!-- Glow -->
+      <circle cx="0" cy="0" r="32" fill="#9945ff" opacity="0.08" filter="url(#su-blur-md)"/>
+    </g>
+
+    <!-- Glass sphere 2 (medium, top-right) -->
+    <g transform="translate(320, -130)">
+      <circle cx="0" cy="0" r="22" fill="url(#su-sphere)"/>
+      <circle cx="0" cy="0" r="22" fill="url(#su-sphere-highlight)"/>
+      <circle cx="0" cy="0" r="22" fill="none" stroke="#c084fc" stroke-width="0.8" stroke-opacity="0.35"/>
+      <circle cx="-5" cy="-6" r="4" fill="#fff" opacity="0.15" filter="url(#su-blur-sm)"/>
+      <circle cx="-4" cy="-5" r="1.5" fill="#fff" opacity="0.3"/>
+    </g>
+
+    <!-- Glass sphere 3 (large, left side) -->
+    <g transform="translate(-500, -70)">
+      <circle cx="0" cy="0" r="28" fill="url(#su-sphere)"/>
+      <circle cx="0" cy="0" r="28" fill="url(#su-sphere-highlight)"/>
+      <circle cx="0" cy="0" r="28" fill="none" stroke="#c084fc" stroke-width="1" stroke-opacity="0.35"/>
+      <circle cx="-7" cy="-8" r="5" fill="#fff" opacity="0.18" filter="url(#su-blur-sm)"/>
+      <circle cx="-5" cy="-6" r="2" fill="#fff" opacity="0.3"/>
+      <circle cx="0" cy="0" r="28" fill="#9945ff" opacity="0.06" filter="url(#su-blur-md)"/>
+    </g>
+
+    <!-- Glass sphere 4 (small, top-left) -->
+    <g transform="translate(-350, -128)">
+      <circle cx="0" cy="0" r="16" fill="url(#su-sphere)"/>
+      <circle cx="0" cy="0" r="16" fill="url(#su-sphere-highlight)"/>
+      <circle cx="0" cy="0" r="16" fill="none" stroke="#c084fc" stroke-width="0.6" stroke-opacity="0.3"/>
+      <circle cx="-4" cy="-4" r="3" fill="#fff" opacity="0.15"/>
+    </g>
+
+    <!-- Glass sphere 5 (tiny, bottom-right) -->
+    <g transform="translate(400, 80)">
+      <circle cx="0" cy="0" r="12" fill="url(#su-sphere)"/>
+      <circle cx="0" cy="0" r="12" fill="url(#su-sphere-highlight)"/>
+      <circle cx="0" cy="0" r="12" fill="none" stroke="#c084fc" stroke-width="0.5" stroke-opacity="0.3"/>
+      <circle cx="-3" cy="-3" r="2" fill="#fff" opacity="0.2"/>
+    </g>
+
+    <!-- Glass sphere 6 (medium, bottom-left) -->
+    <g transform="translate(-420, 60)">
+      <circle cx="0" cy="0" r="20" fill="url(#su-sphere)"/>
+      <circle cx="0" cy="0" r="20" fill="url(#su-sphere-highlight)"/>
+      <circle cx="0" cy="0" r="20" fill="none" stroke="#c084fc" stroke-width="0.8" stroke-opacity="0.3"/>
+      <circle cx="-5" cy="-5" r="4" fill="#fff" opacity="0.12" filter="url(#su-blur-sm)"/>
+      <circle cx="-3" cy="-4" r="1.5" fill="#fff" opacity="0.25"/>
+    </g>
+
+    <!-- Glass sphere 7 (tiny, far right) -->
+    <g transform="translate(540, -20)">
+      <circle cx="0" cy="0" r="10" fill="url(#su-sphere)"/>
+      <circle cx="0" cy="0" r="10" fill="url(#su-sphere-highlight)"/>
+      <circle cx="0" cy="0" r="10" fill="none" stroke="#c084fc" stroke-width="0.5" stroke-opacity="0.25"/>
+    </g>
+  </g>
+
+  <!-- Floating particles -->
+  <circle cx="200" cy="200" r="3" fill="#14f195" opacity="0.4"/>
+  <circle cx="1700" cy="300" r="4" fill="#9945ff" opacity="0.3"/>
+  <circle cx="300" cy="800" r="3" fill="#22d3ee" opacity="0.3"/>
+  <circle cx="1600" cy="850" r="3.5" fill="#e040fb" opacity="0.25"/>
+  <circle cx="150" cy="500" r="2.5" fill="#5eead4" opacity="0.35"/>
+  <circle cx="1750" cy="600" r="2" fill="#c084fc" opacity="0.3"/>
+
+  <!-- Vignette -->
+  <radialGradient id="su-vig" cx="50%" cy="48%" r="68%">
+    <stop offset="0%" stop-color="transparent"/>
+    <stop offset="100%" stop-color="#020808" stop-opacity="0.7"/>
+  </radialGradient>
+  <rect width="1920" height="1080" fill="url(#su-vig)"/>
+</svg>

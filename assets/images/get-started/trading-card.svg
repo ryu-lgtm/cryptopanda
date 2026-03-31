@@ -1,0 +1,288 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- Start Trading: Giant 3D hexagonal prism with orbiting data rings — zoomed in, cinematic -->
+  <defs>
+    <radialGradient id="tr-bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#141028"/>
+      <stop offset="50%" stop-color="#0c0a1e"/>
+      <stop offset="100%" stop-color="#060510"/>
+    </radialGradient>
+    <radialGradient id="tr-core" cx="50%" cy="45%" r="35%">
+      <stop offset="0%" stop-color="#9945ff" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#14f195" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Hexagonal prism face gradients -->
+    <linearGradient id="tr-hex-top" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#a855f7" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#14f195" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="tr-hex-fl" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#9945ff" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#4c1d95" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="tr-hex-fr" x1="1" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.4"/>
+      <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#581c87" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="tr-hex-sl" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#14f195" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="tr-hex-sr" x1="1" y1="0" x2="0" y2="0.5">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0f766e" stop-opacity="0.08"/>
+    </linearGradient>
+
+    <!-- Data ring gradients -->
+    <linearGradient id="tr-ring-teal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#14f195" stop-opacity="0.4"/>
+      <stop offset="50%" stop-color="#5eead4" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#14f195" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="tr-ring-purple" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9945ff" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#c084fc" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#9945ff" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <!-- Glass sphere -->
+    <radialGradient id="tr-sphere" cx="35%" cy="28%" r="65%">
+      <stop offset="0%" stop-color="#ede9fe" stop-opacity="0.55"/>
+      <stop offset="20%" stop-color="#c084fc" stop-opacity="0.4"/>
+      <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.3"/>
+      <stop offset="80%" stop-color="#6d28d9" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#4c1d95" stop-opacity="0.5"/>
+    </radialGradient>
+    <radialGradient id="tr-sphere-hl" cx="28%" cy="22%" r="35%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tr-sphere-teal" cx="35%" cy="28%" r="65%">
+      <stop offset="0%" stop-color="#ccfbf1" stop-opacity="0.5"/>
+      <stop offset="30%" stop-color="#5eead4" stop-opacity="0.35"/>
+      <stop offset="70%" stop-color="#0d9488" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#065f46" stop-opacity="0.5"/>
+    </radialGradient>
+
+    <!-- Beam gradient -->
+    <linearGradient id="tr-beam" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0%" stop-color="#9945ff" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#c084fc" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#e9d5ff" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="tr-blur-sm"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="tr-blur-md"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="tr-blur-lg"><feGaussianBlur stdDeviation="40"/></filter>
+    <filter id="tr-blur-xl"><feGaussianBlur stdDeviation="70"/></filter>
+    <filter id="tr-glow">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="tr-glow-strong">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1920" height="1080" fill="url(#tr-bg)"/>
+  <rect width="1920" height="1080" fill="url(#tr-core)"/>
+
+  <!-- Circuit grid background -->
+  <g opacity="0.03" stroke="#9945ff" stroke-width="1" fill="none">
+    <rect x="100" y="50" width="200" height="200" rx="4"/>
+    <rect x="300" y="50" width="100" height="100" rx="4"/>
+    <rect x="400" y="50" width="200" height="100" rx="4"/>
+    <rect x="600" y="50" width="100" height="200" rx="4"/>
+    <rect x="700" y="50" width="200" height="100" rx="4"/>
+    <rect x="900" y="50" width="100" height="200" rx="4"/>
+    <rect x="1000" y="50" width="200" height="200" rx="4"/>
+    <rect x="1200" y="50" width="100" height="100" rx="4"/>
+    <rect x="1300" y="50" width="200" height="100" rx="4"/>
+    <rect x="1500" y="50" width="100" height="200" rx="4"/>
+    <rect x="1600" y="50" width="200" height="100" rx="4"/>
+    <rect x="100" y="250" width="100" height="200" rx="4"/>
+    <rect x="200" y="250" width="200" height="100" rx="4"/>
+    <rect x="400" y="250" width="200" height="200" rx="4"/>
+    <rect x="700" y="250" width="100" height="200" rx="4"/>
+    <rect x="800" y="250" width="200" height="100" rx="4"/>
+    <rect x="1000" y="250" width="100" height="200" rx="4"/>
+    <rect x="1100" y="250" width="200" height="200" rx="4"/>
+    <rect x="1300" y="250" width="100" height="100" rx="4"/>
+    <rect x="1600" y="250" width="100" height="200" rx="4"/>
+    <rect x="100" y="650" width="200" height="200" rx="4"/>
+    <rect x="300" y="650" width="100" height="100" rx="4"/>
+    <rect x="400" y="650" width="200" height="100" rx="4"/>
+    <rect x="600" y="650" width="100" height="200" rx="4"/>
+    <rect x="700" y="650" width="200" height="100" rx="4"/>
+    <rect x="900" y="650" width="100" height="200" rx="4"/>
+    <rect x="1000" y="650" width="200" height="200" rx="4"/>
+    <rect x="1200" y="650" width="100" height="100" rx="4"/>
+    <rect x="1300" y="650" width="200" height="100" rx="4"/>
+    <rect x="1500" y="650" width="100" height="200" rx="4"/>
+    <rect x="1600" y="650" width="200" height="100" rx="4"/>
+    <rect x="100" y="850" width="100" height="200" rx="4"/>
+    <rect x="200" y="850" width="200" height="100" rx="4"/>
+    <rect x="400" y="850" width="200" height="200" rx="4"/>
+    <rect x="700" y="850" width="100" height="200" rx="4"/>
+    <rect x="1000" y="850" width="100" height="200" rx="4"/>
+    <rect x="1100" y="850" width="200" height="200" rx="4"/>
+    <rect x="1400" y="850" width="200" height="100" rx="4"/>
+    <rect x="1600" y="850" width="100" height="200" rx="4"/>
+  </g>
+
+  <!-- Upward light beam -->
+  <polygon points="870,0 1050,0 1020,280 900,280" fill="url(#tr-beam)" opacity="0.5"/>
+
+  <!-- Floor glow -->
+  <ellipse cx="960" cy="800" rx="500" ry="130" fill="#9945ff" opacity="0.06" filter="url(#tr-blur-xl)"/>
+  <ellipse cx="960" cy="780" rx="300" ry="80" fill="#14f195" opacity="0.04" filter="url(#tr-blur-lg)"/>
+
+  <!-- === GIANT 3D HEXAGONAL PRISM (center) === -->
+  <g transform="translate(960, 380)">
+    <!-- Inner glow -->
+    <ellipse cx="0" cy="150" rx="160" ry="120" fill="#9945ff" opacity="0.06" filter="url(#tr-blur-lg)"/>
+
+    <!-- Hexagon top face points: center at 0,0, flat-top hex -->
+    <!-- Top face -->
+    <polygon points="0,-170 250,-85 250,85 0,170 -250,85 -250,-85" fill="url(#tr-hex-top)"/>
+    <polygon points="0,-170 250,-85 250,85 0,170 -250,85 -250,-85" fill="none" stroke="#c084fc" stroke-width="2" stroke-opacity="0.35"/>
+
+    <!-- Front-left face -->
+    <polygon points="-250,85 0,170 0,470 -250,385" fill="url(#tr-hex-fl)"/>
+    <polygon points="-250,85 0,170 0,470 -250,385" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-opacity="0.2"/>
+
+    <!-- Front-right face -->
+    <polygon points="250,85 0,170 0,470 250,385" fill="url(#tr-hex-fr)"/>
+    <polygon points="250,85 0,170 0,470 250,385" fill="none" stroke="#a855f7" stroke-width="1.5" stroke-opacity="0.18"/>
+
+    <!-- Side-left face -->
+    <polygon points="-250,-85 -250,85 -250,385 -250,215" fill="url(#tr-hex-sl)" opacity="0.5"/>
+
+    <!-- Side-right face (partially visible) -->
+    <polygon points="250,-85 250,85 250,385 250,215" fill="url(#tr-hex-sr)" opacity="0.4"/>
+
+    <!-- Edge glows -->
+    <line x1="0" y1="-170" x2="-250" y2="-85" stroke="#c084fc" stroke-width="2.5" stroke-opacity="0.4" filter="url(#tr-glow)"/>
+    <line x1="0" y1="-170" x2="250" y2="-85" stroke="#e879f9" stroke-width="2.5" stroke-opacity="0.35" filter="url(#tr-glow)"/>
+    <line x1="-250" y1="-85" x2="-250" y2="85" stroke="#14f195" stroke-width="2" stroke-opacity="0.3" filter="url(#tr-glow)"/>
+    <line x1="250" y1="-85" x2="250" y2="85" stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.25" filter="url(#tr-glow)"/>
+    <line x1="-250" y1="85" x2="0" y2="170" stroke="#7c3aed" stroke-width="2" stroke-opacity="0.25"/>
+    <line x1="250" y1="85" x2="0" y2="170" stroke="#a855f7" stroke-width="2" stroke-opacity="0.2"/>
+    <line x1="0" y1="170" x2="0" y2="470" stroke="#9945ff" stroke-width="2" stroke-opacity="0.2"/>
+    <line x1="-250" y1="85" x2="-250" y2="385" stroke="#14f195" stroke-width="2" stroke-opacity="0.2"/>
+    <line x1="250" y1="85" x2="250" y2="385" stroke="#2dd4bf" stroke-width="1.5" stroke-opacity="0.15"/>
+
+    <!-- Top face apex glow -->
+    <circle cx="0" cy="0" r="6" fill="#e9d5ff" opacity="0.3" filter="url(#tr-glow-strong)"/>
+
+    <!-- Glass reflections -->
+    <line x1="-180" y1="100" x2="-200" y2="320" stroke="#fff" stroke-width="1.5" stroke-opacity="0.04"/>
+    <line x1="-150" y1="120" x2="-170" y2="340" stroke="#fff" stroke-width="1" stroke-opacity="0.03"/>
+    <line x1="160" y1="110" x2="180" y2="330" stroke="#fff" stroke-width="1" stroke-opacity="0.03"/>
+
+    <!-- Inner wireframe lines on top face -->
+    <line x1="0" y1="-170" x2="0" y2="170" stroke="#c084fc" stroke-width="0.5" stroke-opacity="0.08"/>
+    <line x1="-250" y1="0" x2="250" y2="0" stroke="#c084fc" stroke-width="0.5" stroke-opacity="0.06"/>
+  </g>
+
+  <!-- === ORBITING DATA RINGS === -->
+  <g transform="translate(960, 560)">
+    <!-- Ring 1: teal, wide -->
+    <ellipse cx="0" cy="0" rx="580" ry="150" fill="none" stroke="url(#tr-ring-teal)" stroke-width="2" transform="rotate(-6)"/>
+    <ellipse cx="0" cy="0" rx="580" ry="150" fill="none" stroke="#5eead4" stroke-width="0.5" stroke-opacity="0.1" transform="rotate(-6)"/>
+
+    <!-- Ring 2: purple, medium -->
+    <ellipse cx="0" cy="-20" rx="450" ry="120" fill="none" stroke="url(#tr-ring-purple)" stroke-width="1.5" transform="rotate(4)"/>
+
+    <!-- Data nodes on rings -->
+    <!-- Teal data block -->
+    <g transform="translate(520, -120)">
+      <rect x="-14" y="-14" width="28" height="28" rx="6" fill="#14f195" opacity="0.25" stroke="#14f195" stroke-width="1.5" stroke-opacity="0.5"/>
+      <rect x="-14" y="-14" width="28" height="28" rx="6" fill="none" stroke="#5eead4" stroke-width="0.8" stroke-opacity="0.2" filter="url(#tr-glow)"/>
+    </g>
+    <g transform="translate(-540, -80)">
+      <rect x="-12" y="-12" width="24" height="24" rx="5" fill="#14f195" opacity="0.2" stroke="#14f195" stroke-width="1.2" stroke-opacity="0.4"/>
+    </g>
+    <!-- Purple data block -->
+    <g transform="translate(380, 100)">
+      <rect x="-11" y="-11" width="22" height="22" rx="5" fill="#9945ff" opacity="0.2" stroke="#c084fc" stroke-width="1" stroke-opacity="0.4"/>
+    </g>
+    <g transform="translate(-400, 90)">
+      <rect x="-10" y="-10" width="20" height="20" rx="4" fill="#9945ff" opacity="0.15" stroke="#c084fc" stroke-width="0.8" stroke-opacity="0.3"/>
+    </g>
+  </g>
+
+  <!-- === GLASS SPHERES === -->
+  <!-- Large sphere, right -->
+  <g transform="translate(1550, 380)">
+    <circle cx="0" cy="0" r="36" fill="url(#tr-sphere)"/>
+    <circle cx="0" cy="0" r="36" fill="url(#tr-sphere-hl)"/>
+    <circle cx="0" cy="0" r="36" fill="none" stroke="#c084fc" stroke-width="1.2" stroke-opacity="0.35"/>
+    <circle cx="-9" cy="-10" r="7" fill="#fff" opacity="0.18" filter="url(#tr-blur-sm)"/>
+    <circle cx="-6" cy="-7" r="2.5" fill="#fff" opacity="0.35"/>
+    <circle cx="0" cy="0" r="36" fill="#9945ff" opacity="0.06" filter="url(#tr-blur-md)"/>
+  </g>
+
+  <!-- Medium sphere, left -->
+  <g transform="translate(340, 420)">
+    <circle cx="0" cy="0" r="28" fill="url(#tr-sphere)"/>
+    <circle cx="0" cy="0" r="28" fill="url(#tr-sphere-hl)"/>
+    <circle cx="0" cy="0" r="28" fill="none" stroke="#c084fc" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="-7" cy="-8" r="5" fill="#fff" opacity="0.15" filter="url(#tr-blur-sm)"/>
+    <circle cx="-5" cy="-6" r="2" fill="#fff" opacity="0.3"/>
+  </g>
+
+  <!-- Small teal sphere -->
+  <g transform="translate(1450, 650)">
+    <circle cx="0" cy="0" r="18" fill="url(#tr-sphere-teal)"/>
+    <circle cx="0" cy="0" r="18" fill="url(#tr-sphere-hl)" opacity="0.6"/>
+    <circle cx="0" cy="0" r="18" fill="none" stroke="#5eead4" stroke-width="0.8" stroke-opacity="0.25"/>
+    <circle cx="-4" cy="-4" r="3" fill="#fff" opacity="0.15"/>
+  </g>
+
+  <!-- Tiny spheres -->
+  <g transform="translate(500, 650)">
+    <circle cx="0" cy="0" r="12" fill="url(#tr-sphere)"/>
+    <circle cx="0" cy="0" r="12" fill="url(#tr-sphere-hl)"/>
+    <circle cx="0" cy="0" r="12" fill="none" stroke="#c084fc" stroke-width="0.5" stroke-opacity="0.2"/>
+  </g>
+  <g transform="translate(1600, 250)">
+    <circle cx="0" cy="0" r="10" fill="url(#tr-sphere-teal)"/>
+    <circle cx="0" cy="0" r="10" fill="url(#tr-sphere-hl)" opacity="0.5"/>
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#5eead4" stroke-width="0.5" stroke-opacity="0.2"/>
+  </g>
+
+  <!-- Floating particles -->
+  <circle cx="200" cy="180" r="3" fill="#14f195" opacity="0.4"/>
+  <circle cx="1720" cy="300" r="4" fill="#e040fb" opacity="0.3"/>
+  <circle cx="280" cy="800" r="3" fill="#22d3ee" opacity="0.3"/>
+  <circle cx="1660" cy="800" r="3.5" fill="#9945ff" opacity="0.25"/>
+  <circle cx="150" cy="450" r="2" fill="#5eead4" opacity="0.35"/>
+  <circle cx="1760" cy="550" r="2.5" fill="#c084fc" opacity="0.25"/>
+  <circle cx="400" cy="250" r="3" fill="#e040fb" opacity="0.3"/>
+  <circle cx="1500" cy="180" r="2" fill="#14f195" opacity="0.35"/>
+
+  <!-- Beam particles -->
+  <circle cx="950" cy="60" r="1.5" fill="#c084fc" opacity="0.4"/>
+  <circle cx="980" cy="120" r="1" fill="#e9d5ff" opacity="0.5"/>
+  <circle cx="940" cy="180" r="1.5" fill="#9945ff" opacity="0.3"/>
+
+  <!-- White sparkles -->
+  <circle cx="700" cy="350" r="1.5" fill="#fff" opacity="0.2"/>
+  <circle cx="1200" cy="400" r="1" fill="#fff" opacity="0.25"/>
+  <circle cx="850" cy="700" r="1.5" fill="#fff" opacity="0.15"/>
+  <circle cx="500" cy="500" r="1" fill="#fff" opacity="0.2"/>
+
+  <!-- Vignette -->
+  <radialGradient id="tr-vig" cx="50%" cy="46%" r="68%">
+    <stop offset="0%" stop-color="transparent"/>
+    <stop offset="100%" stop-color="#030210" stop-opacity="0.65"/>
+  </radialGradient>
+  <rect width="1920" height="1080" fill="url(#tr-vig)"/>
+</svg>

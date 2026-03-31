@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoPanda Web3サミット ドバイ — CryptoPanda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #7645d9; --color-primary-hover: #6332c5; --color-accent: #ed4b9e;
+            --color-bg: #060a14; --color-text: #f0eaf8; --color-text-muted: #8b7fa8;
+            --color-border: rgba(255,255,255,0.08); --color-border-light: rgba(255,255,255,0.12);
+            --nav-height: 72px; --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        a, button, input, select, textarea, [role="button"] { touch-action: manipulation; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 15px; line-height: 1.6; color: var(--color-text); background: var(--color-bg); -webkit-font-smoothing: antialiased; overflow-x: hidden; min-height: 100vh; }
+        a { text-decoration: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        ul { list-style: none; }
+        img { display: block; max-width: 100%; height: auto; }
+        button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+        /* Header */
+        .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; width: 100%; max-width: 100%; margin: 0 auto; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border: 1px solid transparent; border-radius: 0; top: 8px; transition: max-width 500ms var(--ease-out), top 500ms var(--ease-out), background 500ms var(--ease-out), border-color 500ms var(--ease-out), border-radius 500ms var(--ease-out), box-shadow 500ms var(--ease-out); }
+        .site-header.scrolled { background: rgba(8, 6, 11, 0.55); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-color: var(--color-border-light); box-shadow: 0 2px 8px rgba(0,0,0,0.2), 0 8px 24px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.04) inset; top: 10px; max-width: calc(100% - 20px); border-radius: 14px; }
+        .nav-container { display: flex; align-items: center; justify-content: space-between; max-width: 88vw; margin: 0 auto; padding: 0 16px; height: var(--nav-height); transition: height 500ms var(--ease-out), padding 500ms var(--ease-out); }
+        .nav-brand { display: flex; align-items: center; gap: 8px; }
+        .nav-logo { width: 52px; height: 52px; }
+        .nav-brand-text { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--color-text); }
+        .nav-links { display: none; }
+        .nav-actions { display: none; }
+        .nav-toggle { display: flex; flex-direction: column; gap: 5px; width: 36px; height: 36px; align-items: center; justify-content: center; z-index: 2; }
+        .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--color-text); border-radius: 2px; transition: transform 300ms, opacity 300ms; }
+        .nav-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .nav-toggle.active span:nth-child(2) { opacity: 0; }
+        .nav-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+        .nav-link { padding: 10px 24px; font-size: 19px; font-weight: 500; letter-spacing: 0.02em; color: #fff; border-radius: 8px; transition: color 200ms, background 200ms; }
+        .nav-link:hover { color: #00d25a; background: rgba(0,210,90,0.08); }
+        .nav-link:active { color: #00d25a; }
+        .nav-link--active { color: #00d25a !important; font-weight: 600; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 26px; font-size: 15px; font-weight: 600; border-radius: 50px; transition: background 200ms, transform 200ms, box-shadow 200ms; white-space: nowrap; }
+        .btn--primary { position: relative; background: linear-gradient(100deg, #084c2a 0%, #084c2a 30%, #084830 50%, #063a24 70%, #04301c 85%, #032818 100%); color: #fff; border: none; border-radius: 10px; padding: 10px 24px; z-index: 0; transition: transform 200ms ease, box-shadow 200ms ease; }
+        .btn--primary::before { content: ''; position: absolute; inset: -2px; border-radius: 12px; background: linear-gradient(100deg, #18d068, #18d068, #18c878, #10a050, #088838, #066828, #088838, #10a050, #18c070, #18d068); background-size: 200% 100%; background-position: 0% 50%; z-index: -2; transition: background-position 0.8s ease; }
+        .btn--primary::after { content: ''; position: absolute; inset: 0; border-radius: 10px; background: linear-gradient(100deg, #084c2a, #084c2a, #084830, #063a24, #04301c, #032818, #04301c, #063a24, #084828, #084c2a); background-size: 200% 100%; background-position: 0% 50%; z-index: -1; transition: background-position 0.8s ease; }
+        .btn--primary:hover::before { background-position: 100% 50%; }
+        .btn--primary:hover::after { background-position: 100% 50%; }
+        .btn--primary:active { transform: translateY(0.5px); }
+
+        /* Hero CTA buttons */
+        .hero-cta-login {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 36px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            z-index: 1;
+            transition: transform 200ms ease;
+        }
+        .hero-cta-login::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 12px;
+            background: linear-gradient(100deg,
+                #18d068, #18d068, #18c878, #10a050, #088838, #066828,
+                #088838, #10a050, #18c070, #18d068);
+            background-size: 200% 100%;
+            background-position: 0% 50%;
+            z-index: -2;
+            transition: background-position 0.8s ease;
+        }
+        .hero-cta-login::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 10px;
+            background: linear-gradient(100deg,
+                #084c2a, #084c2a, #084830, #063a24, #04301c, #032818,
+                #04301c, #063a24, #084828, #084c2a);
+            background-size: 200% 100%;
+            background-position: 0% 50%;
+            z-index: -1;
+            transition: background-position 0.8s ease;
+        }
+        .hero-cta-login span, .hero-cta-signup span {
+            position: relative;
+            z-index: 2;
+            display: inline-block;
+            padding-bottom: 2px;
+        }
+        .hero-cta-login:hover::before { background-position: 100% 50%; }
+        .hero-cta-login:hover::after { background-position: 100% 50%; }
+        .hero-cta-login:active { transform: translateY(0.5px); }
+
+        .hero-cta-signup {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 36px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            z-index: 1;
+            transition: transform 200ms ease;
+        }
+        .hero-cta-signup::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 12px;
+            background: linear-gradient(100deg,
+                #066828, #088838, #10a050, #18c878, #18d068, #18d068,
+                #18d068, #18c070, #10a050, #066828);
+            background-size: 200% 100%;
+            background-position: 0% 50%;
+            z-index: -2;
+            transition: background-position 0.8s ease;
+        }
+        .hero-cta-signup::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 10px;
+            background: linear-gradient(100deg,
+                #032818, #04301c, #063a24, #084830, #084c2a, #084c2a,
+                #084c2a, #084828, #063a24, #032818);
+            background-size: 200% 100%;
+            background-position: 0% 50%;
+            z-index: -1;
+            transition: background-position 0.8s ease;
+        }
+        .hero-cta-signup:hover::before { background-position: 100% 50%; }
+        .hero-cta-signup:hover::after { background-position: 100% 50%; }
+        .hero-cta-signup:active { transform: translateY(0.5px); }
+
+        /* Nav CTA buttons — hero style scaled for navbar */
+        .nav-actions .hero-cta-login,
+        .nav-actions .hero-cta-signup {
+            padding: 8px 20px;
+            font-size: 14px;
+            border-radius: 8px;
+        }
+        .nav-actions .hero-cta-login::before,
+        .nav-actions .hero-cta-signup::before {
+            border-radius: 10px;
+        }
+        .nav-actions .hero-cta-login::after,
+        .nav-actions .hero-cta-signup::after {
+            border-radius: 8px;
+        }
+        .lang-selector { display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; color: #fff; border-radius: 50px; transition: color 200ms, background 200ms; white-space: nowrap; cursor: pointer; }
+        .lang-selector:hover { color: #fff; background: rgba(255,255,255,0.05); }
+        .lang-selector svg { width: 18px; height: 18px; opacity: 1; flex-shrink: 0; }
+        .lang-chevron { width: 12px !important; height: 12px !important; }
+        .nav-lang-toggle { display: flex; align-items: center; gap: 8px; margin-right: 16px; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 500; }
+        .nav-lang { color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s ease; padding: 4px 4px; font-size: 16px; }
+        .nav-lang:hover { color: rgba(255,255,255,0.7); }
+        .nav-lang.active { color: #fff; }
+        .nav-lang:focus-visible { outline: 2px solid rgba(0,210,90,0.5); outline-offset: 2px; }
+        .nav-lang-sep { color: rgba(255,255,255,0.2); }
+        .nav-auth-link { font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.2s ease; }
+        .nav-auth-link:hover { color: #00d25a; }
+        .nav-auth-link:focus-visible { outline: 2px solid rgba(0,210,90,0.5); outline-offset: 2px; }
+        .site-header.menu-open { background: #0d0b1e; border-color: transparent; box-shadow: none; border-radius: 0; max-width: 100%; top: 0; }
+        .mobile-menu { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 99; background: rgba(0,0,0,0.45); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 300ms, visibility 300ms; }
+        .mobile-menu.open { opacity: 1; visibility: visible; pointer-events: auto; }
+        .mobile-menu-panel { background: #0d0b1e; padding: 0 24px 24px; margin-top: var(--nav-height); transform: translateY(-120%); transition: transform 400ms var(--ease-out); border-radius: 0 0 20px 20px; box-shadow: 0 12px 40px rgba(0,0,0,0.35); }
+        .mobile-menu.open .mobile-menu-panel { transform: translateY(0); }
+        .mobile-nav-links { display: flex; flex-direction: column; gap: 2px; text-align: center; }
+        .mobile-nav-links a { display: block; padding: 14px; font-size: 16px; font-weight: 600; border-radius: 10px; transition: background 200ms, color 200ms; color: var(--color-text); }
+        .mobile-nav-links a:hover { background: rgba(118,69,217,0.12); color: #c9a7ff; }
+        .mobile-nav-actions { display: flex; gap: 10px; margin-top: 16px; align-items: center; }
+        .mobile-nav-actions .btn { flex: 1; height: 44px; font-size: 14px; }
+        @media (min-width: 1024px) { .nav-links { display: flex; align-items: center; gap: 4px; } .nav-link { font-size: 16px; padding: 8px 16px; } .nav-actions { display: flex; align-items: center; gap: 10px; } .nav-container { padding: 0 20px; } .nav-toggle { display: none; } .nav-brand-text { font-size: 22px; } .site-header.scrolled { max-width: min(96vw, 1500px); margin: 0 auto; left: 0; right: 0; } .site-header.scrolled .nav-container { height: 56px; } .site-header.scrolled .nav-link { font-size: 14px; padding: 6px 12px; } .site-header.scrolled .lang-selector { font-size: 13px; padding: 8px 14px; } .site-header.scrolled .btn { font-size: 13px; padding: 8px 18px; } .site-header.scrolled .nav-logo { width: 36px; height: 36px; } .site-header.scrolled .nav-brand-text { font-size: 20px; } }
+        @media (min-width: 1200px) { .nav-links { gap: 8px; } .nav-link { font-size: 17px; padding: 8px 20px; } .nav-actions { gap: 12px; } .nav-container { padding: 0 28px; } .nav-brand-text { font-size: 26px; } }
+        @media (min-width: 1440px) { .nav-links { gap: 16px; } .nav-link { font-size: 19px; padding: 10px 24px; } .nav-brand-text { font-size: 28px; } }
+
+        .page-bg { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle max(50vw, 420px) at 0% 0%, rgba(0, 210, 90, 0.30) 0%, transparent 65%), radial-gradient(circle max(50vw, 420px) at 100% 0%, rgba(0, 190, 80, 0.24) 0%, transparent 65%), radial-gradient(circle max(50vw, 420px) at 0% 100%, rgba(0, 190, 75, 0.18) 0%, transparent 65%), radial-gradient(circle max(50vw, 420px) at 100% 100%, rgba(0, 180, 75, 0.18) 0%, transparent 65%); }
+
+        /* Article */
+        .article-layout { padding: calc(var(--nav-height) + 40px) 0 0; }
+        .article-layout__inner { max-width: max(1280px, 88vw); margin: 0 auto; padding: 32px 24px 60px; }
+        .article-back { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--color-text-muted); margin-bottom: 28px; transition: color 200ms; }
+        .article-back:hover { color: #14f195; }
+        .article-back svg { width: 16px; height: 16px; }
+        .article-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+        .article-meta time { font-size: 0.88rem; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+        .article-tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 12px; border-radius: 6px; }
+        .article-tag--summit { background: linear-gradient(100deg, #1a1040 0%, #150d38 100%); color: #b88aff; border: 1px solid rgba(118, 69, 217, 0.3); }
+        .article-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.5rem, 3vw + 0.5rem, 2.4rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; color: var(--color-text); margin-bottom: 24px; }
+        .article-hero { width: 100%; border-radius: 16px; overflow: hidden; margin-bottom: 36px; border: 1px solid rgba(255,255,255,0.06); }
+        .article-hero img { width: 100%; height: auto; display: block; }
+        .event-info-bar { display: flex; flex-wrap: wrap; gap: 20px; padding: 20px 24px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; margin-bottom: 36px; }
+        .event-info-item { display: flex; flex-direction: column; gap: 4px; }
+        .event-info-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-muted); }
+        .event-info-value { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 600; color: var(--color-text); }
+        .event-info-value--purple { color: #b88aff; }
+        .article-h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.15rem, 2vw + 0.3rem, 1.5rem); font-weight: 600; color: var(--color-text); margin-top: 40px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 16px; }
+        .article-h4 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1rem, 1.5vw + 0.2rem, 1.2rem); font-weight: 600; color: var(--color-text); margin-top: 32px; margin-bottom: 12px; }
+        .article-h5 { font-family: 'DM Sans', sans-serif; font-size: clamp(0.92rem, 1vw + 0.2rem, 1.05rem); font-weight: 600; color: var(--color-text); margin-top: 28px; margin-bottom: 10px; }
+        .article-body { margin-bottom: 8px; }
+        .article-body p { font-size: clamp(0.88rem, 0.8vw + 0.3rem, 1rem); line-height: 1.85; color: rgba(255,255,255,0.7); margin-bottom: 16px; }
+        .article-body ul { list-style: none; padding: 0; margin-bottom: 16px; }
+        .article-body ul li { position: relative; padding-left: 20px; font-size: clamp(0.88rem, 0.8vw + 0.3rem, 1rem); line-height: 1.85; color: rgba(255,255,255,0.7); margin-bottom: 8px; }
+        .article-body ul li::before { content: ''; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: #b88aff; }
+        .article-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; padding: 14px 36px; font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.04); border: 1.5px solid rgba(255,255,255,0.12); border-radius: 12px; cursor: default; }
+
+        /* Related Events */
+        .related-events { padding: 60px 0; background: rgba(255,255,255,0.015); border-top: 1px solid rgba(255,255,255,0.06); }
+        .related-events__inner { max-width: max(1280px, 88vw); margin: 0 auto; padding: 0 24px; }
+        .related-events__heading { font-family: 'Syne', sans-serif; font-size: clamp(1.2rem, 2vw + 0.3rem, 1.6rem); font-weight: 700; text-align: center; color: var(--color-text); margin-bottom: 36px; }
+        .related-events__grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+        .related-card { display: flex; flex-direction: column; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden; transition: transform 0.35s var(--ease-out), border-color 0.35s; cursor: pointer; }
+        .related-card:hover { transform: translateY(-4px); border-color: rgba(20, 241, 149, 0.2); }
+        .related-card__img { aspect-ratio: 5 / 3; overflow: hidden; }
+        .related-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-out); }
+        .related-card:hover .related-card__img img { transform: scale(1.04); }
+        .related-card__body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+        .related-card__meta { display: flex; align-items: center; gap: 10px; }
+        .related-card__meta time { font-size: 0.78rem; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+        .related-card__tag { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 10px; border-radius: 4px; }
+        .related-card__tag--hackathon { background: linear-gradient(100deg, #084c2a 0%, #063a24 100%); color: #14f195; border: 1px solid rgba(20, 241, 149, 0.25); }
+        .related-card__tag--trading { background: linear-gradient(100deg, #0a2e3d 0%, #082838 100%); color: #5eead4; border: 1px solid rgba(94, 234, 212, 0.25); }
+        .related-card__title { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 600; line-height: 1.4; color: var(--color-text); }
+        .related-card__desc { font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.65; }
+        @media (min-width: 640px) { .related-events__grid { grid-template-columns: repeat(2, 1fr); } .article-layout__inner { padding: 40px 40px 60px; } }
+        @media (min-width: 1024px) { .related-events__grid { grid-template-columns: repeat(3, 1fr); } .article-layout__inner { padding: 48px 56px 60px; } }
+
+        .site-footer {
+            background: #070b14;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .footer-inner {
+            max-width: max(1280px, 72vw);
+            margin: 0 auto;
+            padding: 56px 16px 28px;
+        }
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            margin-bottom: 36px;
+        }
+        .footer-brand { max-width: 320px; }
+        .footer-logo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            text-decoration: none;
+        }
+        .footer-logo-link:hover .footer-logo-text { color: #00d25a; }
+        .footer-logo-link:focus-visible { outline: 2px solid rgba(0,210,90,0.5); outline-offset: 4px; border-radius: 4px; }
+        .footer-logo-icon { width: 28px; height: 28px; }
+        .footer-logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+            transition: color 0.2s ease;
+        }
+        .footer-brand-desc {
+            font-size: 0.82rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.45);
+        }
+        .footer-socials {
+            display: flex;
+            gap: 14px;
+            margin-top: 18px;
+        }
+        .footer-socials a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.06);
+            color: rgba(255,255,255,0.5);
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .footer-socials a:hover { background: rgba(0,210,90,0.15); color: #00d25a; }
+        .footer-socials a:focus-visible { outline: 2px solid rgba(0,210,90,0.5); outline-offset: 2px; }
+        .footer-socials a:active { background: rgba(0,210,90,0.25); }
+        .footer-socials svg { width: 16px; height: 16px; }
+        .footer-nav {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .footer-nav-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            margin-bottom: 14px;
+        }
+        .footer-nav-group ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .footer-nav-group a {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .footer-nav-group a:hover { color: #00d25a; }
+        .footer-nav-group a:focus-visible { outline: 2px solid rgba(0,210,90,0.5); outline-offset: 2px; }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.07);
+            padding-top: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .footer-legal {
+            display: flex;
+            gap: 18px;
+        }
+        .footer-legal a {
+            color: rgba(255,255,255,0.35);
+            font-size: 0.78rem;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .footer-legal a:hover { color: rgba(255,255,255,0.65); }
+        .footer-copy {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.25);
+        }
+        @media (min-width: 768px) {
+            .footer-inner { padding: 64px 24px 32px; }
+            .footer-top { grid-template-columns: 1.2fr 2fr; gap: 40px; margin-bottom: 48px; }
+            .footer-nav { gap: 28px; }
+            .footer-nav-title { font-size: 0.8rem; margin-bottom: 16px; }
+            .footer-nav-group a { font-size: 0.88rem; }
+            .footer-nav-group ul { gap: 10px; }
+            .footer-bottom { padding-top: 24px; }
+        }
+        @media (max-width: 480px) {
+            .footer-top { gap: 32px; }
+            .footer-nav { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-bg"></div>
+
+    <header id="site-header" class="site-header">
+        <nav class="nav-container">
+            <a href="/ja/" class="nav-brand">
+                <img src="../assets/images/Panda Logo.svg" alt="CryptoPanda" class="nav-logo">
+                <span class="nav-brand-text">CryptoPanda</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="news.html" class="nav-link">ニュース</a></li>
+                <li><a href="campaign.html" class="nav-link nav-link--active">キャンペーン</a></li>
+                <li><a href="index.html#faq" class="nav-link">よくある質問</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="nav-lang-toggle">
+                    <a href="/event-summit.html" class="nav-lang">EN</a>
+                    <span class="nav-lang-sep">|</span>
+                    <a href="/ja/" class="nav-lang active">JA</a>
+                </div>
+                <a href="#login" class="hero-cta-login"><span>ログイン</span></a>
+                <a href="#signup" class="hero-cta-signup"><span>新規登録</span></a>
+            </div>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+        <div class="mobile-menu-panel">
+            <ul class="mobile-nav-links">
+                <li><a href="news.html">ニュース</a></li>
+                <li><a href="campaign.html">キャンペーン</a></li>
+                <li><a href="index.html#faq">よくある質問</a></li>
+            </ul>
+            <div class="mobile-nav-actions">
+                <div class="nav-lang-toggle" style="margin-bottom:12px;">
+                    <a href="/event-summit.html" class="nav-lang">EN</a>
+                    <span class="nav-lang-sep">|</span>
+                    <a href="/ja/" class="nav-lang active">JA</a>
+                </div>
+                <a href="#login" class="nav-link nav-auth-link" style="color:rgba(255,255,255,0.7);margin-bottom:8px;">ログイン</a>
+                <a href="#signup" class="btn btn--primary">新規登録</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="article-layout">
+            <div class="article-layout__inner">
+                <a href="campaign.html" class="article-back">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                    すべてのキャンペーン
+                </a>
+
+                <div class="article-meta">
+                    <time datetime="2026-03-15">2026.03.15</time>
+                    <span class="article-tag article-tag--summit">サミット</span>
+                </div>
+
+                <h1 class="article-title">CryptoPanda Web3サミット ドバイ</h1>
+
+                <div class="event-info-bar">
+                    <div class="event-info-item">
+                        <span class="event-info-label">開催日</span>
+                        <span class="event-info-value">2026年3月15日 – 3月17日</span>
+                    </div>
+                    <div class="event-info-item">
+                        <span class="event-info-label">期間</span>
+                        <span class="event-info-value">72時間（3日間）</span>
+                    </div>
+                    <div class="event-info-item">
+                        <span class="event-info-label">開催地</span>
+                        <span class="event-info-value">ドバイ、UAE</span>
+                    </div>
+                    <div class="event-info-item">
+                        <span class="event-info-label">賞金プール</span>
+                        <span class="event-info-value event-info-value--purple">$100,000 USD</span>
+                    </div>
+                    <div class="event-info-item">
+                        <span class="event-info-label">ステータス</span>
+                        <span class="event-info-value" style="color: rgba(255,255,255,0.4);">終了</span>
+                    </div>
+                </div>
+
+                <h2 class="article-h2">Web3コミュニティのプレミアイベント</h2>
+
+                <div class="article-body">
+                    <p>CryptoPanda Web3サミット ドバイは、ブロックチェーンおよび分散型テクノロジーエコシステム全体から3,000名以上の参加者が集結した画期的な3日間のイベントでした。ドバイの象徴的なAtlantis The Royalで開催されたこのサミットでは、業界のパイオニアによる基調講演、インタラクティブなパネルディスカッション、実践的なワークショップ、そして次世代のWeb3プロジェクトを紹介するスタートアップショーケースが行われました。</p>
+                    <p>このイベントは、分散型金融、デジタルアイデンティティ、トークン化された実世界資産、そしてグローバル市場における進化する規制環境の未来について、有意義な対話の場となりました。また、CryptoPandaコミュニティが直接つながり、過去1年間に達成したマイルストーンを祝う機会でもありました。</p>
+                </div>
+
+                <h2 class="article-h2">1日目 — オープニングと基調講演</h2>
+
+                <div class="article-body">
+                    <p>初日は、CryptoPandaの創設チームによる基調講演で幕を開け、2026年以降のプラットフォームロードマップが発表されました。主な発表内容には、機関投資家向けカストディサービスの開始、15の追加ネットワークをサポートする新しいクロスチェーンブリッジ、そしてデジタル資産分野に参入する3つの主要な伝統的金融機関とのパートナーシップが含まれていました。</p>
+                    <p>午後には、主要なDAOやプロトコル財団の代表者を含む、分散型ガバナンスのリーダーたちによる一連の基調講演が行われました。トピックは、オンチェーンガバナンスの実践的な課題から、コミュニティの利益と長期的なプロトコルの健全性を一致させるインセンティブメカニズムの設計まで多岐にわたりました。</p>
+                </div>
+
+                <h2 class="article-h2">2日目 — ワークショップとパネル</h2>
+
+                <div class="article-body">
+                    <p>2日目は、深掘りワークショップとインタラクティブなパネルを中心に構成されました。参加者は複数のトラックから選択できました：</p>
+                    <ul>
+                        <li><strong>開発者トラック：</strong> ゼロ知識証明の実装、クロスチェーンメッセージングプロトコル、スマートコントラクトセキュリティのベストプラクティスをカバーする実践的なワークショップ。</li>
+                        <li><strong>ビジネストラック：</strong> トークノミクス設計、各法域における規制コンプライアンス、Web3での持続可能なビジネスモデル構築に関するセッション。</li>
+                        <li><strong>クリエイタートラック：</strong> アート以外のNFTユーティリティ、分散型コンテンツプラットフォーム、クリエイターが所有するコミュニティの経済学の探求。</li>
+                    </ul>
+                    <p>この日のハイライトは、参加者がプロの監査人と共に実際のスマートコントラクトの脆弱性を特定・修正するライブセキュリティ監査ワークショップでした。このセッションには500名以上の開発者が参加し、サミット全体で最も高い評価を受けた体験の一つとなりました。</p>
+                </div>
+
+                <h4 class="article-h4">3日目 — スタートアップショーケースとクロージング</h4>
+
+                <div class="article-body">
+                    <p>最終日にはCryptoPandaスタートアップショーケースが開催され、20の初期段階のWeb3プロジェクトがベンチャーキャピタルパートナーと業界専門家のパネルにプレゼンテーションを行いました。$100,000の総賞金プールが上位5プロジェクトに分配され、グランプリの$40,000はCryptoPandaのインフラ上に構築された分散型保険プロトコルに贈られました。</p>
+                    <p>クロージングセレモニーでは、サミットのハイライトの振り返り、CryptoPandaエコシステムへの優れた貢献に対するコミュニティアワード、そして2026年後半に予定されている今後のイベントのプレビューが行われました。</p>
+                </div>
+
+                <h5 class="article-h5">イベントレポートと録画</h5>
+
+                <div class="article-body">
+                    <p>すべての基調講演とパネルディスカッションは録画され、CryptoPandaのYouTubeチャンネルで視聴可能です。コードリポジトリやスライドデッキを含むワークショップ資料は、CryptoPandaの開発者ドキュメンテーションポータルでコミュニティアクセス用に公開されています。</p>
+                    <p>Web3サミット ドバイに参加、登壇、スポンサー、ボランティアしてくださったすべての皆様に感謝いたします。皆様のご参加により、これまでで最大かつ最もインパクトのあるCryptoPandaイベントとなりました。今後のイベントでお会いできることを楽しみにしています。</p>
+                </div>
+
+                <span class="article-cta">イベント終了</span>
+            </div>
+        </section>
+
+        <!-- Related Events -->
+        <section class="related-events">
+            <div class="related-events__inner">
+                <h2 class="related-events__heading">関連キャンペーン</h2>
+                <div class="related-events__grid">
+                    <a href="event-hackathon.html" class="related-card">
+                        <div class="related-card__img"><img src="../assets/images/events/event-hackathon.png" alt="DeFiハッカソン"></div>
+                        <div class="related-card__body">
+                            <div class="related-card__meta"><time>2026.04.12</time><span class="related-card__tag related-card__tag--hackathon">ハッカソン</span></div>
+                            <h3 class="related-card__title">CryptoPanda DeFiハッカソン 2026</h3>
+                            <p class="related-card__desc">4つのDeFiイノベーショントラックで$50,000の賞金をかけた48時間の開発スプリント。</p>
+                        </div>
+                    </a>
+                    <a href="event-trading.html" class="related-card">
+                        <div class="related-card__img"><img src="../assets/images/events/event-trading.png" alt="トレーディングチャンピオンシップ"></div>
+                        <div class="related-card__body">
+                            <div class="related-card__meta"><time>2026.03.28</time><span class="related-card__tag related-card__tag--trading">トレーディング</span></div>
+                            <h3 class="related-card__title">Pandaトレーディングチャンピオンシップ — 東京</h3>
+                            <p class="related-card__desc">現物市場とデリバティブ市場で$25,000の賞金をかけてトップトレーダーと競い合います。</p>
+                        </div>
+                    </a>
+                    <a href="event-hackathon.html" class="related-card">
+                        <div class="related-card__img"><img src="../assets/images/events/event-workshop.png" alt="開発者ワークショップ"></div>
+                        <div class="related-card__body">
+                            <div class="related-card__meta"><time>2026.03.01</time><span class="related-card__tag related-card__tag--hackathon">ワークショップ</span></div>
+                            <h3 class="related-card__title">Pandaブロックチェーン開発者ワークショップ — ロンドン</h3>
+                            <p class="related-card__desc">スマートコントラクト開発とDeFiプロトコル設計をカバーする集中2日間のワークショップ。</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo-link"><img src="../assets/images/Panda Logo.svg" alt="" width="36" height="36" class="footer-logo-icon"><span class="footer-logo-text">CryptoPanda</span></a>
+                    <p class="footer-brand-desc">安全に暗号資産を売買。仲介者なし、サプライズなし。</p>
+                </div>
+                <nav class="footer-nav">
+                    <div class="footer-nav-group"><h4 class="footer-nav-title">プラットフォーム</h4><ul><li><a href="index.html#trade">トレード</a></li><li><a href="index.html#earn">獲得</a></li><li><a href="index.html#nft">NFT</a></li></ul></div>
+                    <div class="footer-nav-group"><h4 class="footer-nav-title">コミュニティ</h4><ul><li><a href="campaign.html">キャンペーン</a></li><li><a href="index.html#faq">よくある質問</a></li></ul></div>
+                    <div class="footer-nav-group"><h4 class="footer-nav-title">サポート</h4><ul><li><a href="#">お問い合わせ</a></li><li><a href="mailto:support@cryptopanda.io">support@cryptopanda.io</a></li></ul></div>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal"><a href="#">プライバシーポリシー</a><a href="#">Cookieポリシー</a></div>
+                <p class="footer-copy">&copy; 2026 CryptoPanda. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        'use strict';
+        var header = document.getElementById('site-header'); var isScrolled = false; var ticking = false;
+        function onScroll() { if (!ticking) { window.requestAnimationFrame(function() { var y = window.scrollY; if (!isScrolled && y > 60) { isScrolled = true; header.classList.add('scrolled'); } else if (isScrolled && y < 5) { isScrolled = false; header.classList.remove('scrolled'); } ticking = false; }); ticking = true; } }
+        window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+        var toggle = document.getElementById('nav-toggle'); var menu = document.getElementById('mobile-menu');
+        function closeMenu() { menu.classList.remove('open'); toggle.classList.remove('active'); header.classList.remove('menu-open'); document.body.style.overflow = ''; }
+        if (toggle && menu) { toggle.addEventListener('click', function() { if (menu.classList.contains('open')) { closeMenu(); } else { menu.classList.add('open'); toggle.classList.add('active'); header.classList.add('menu-open'); document.body.style.overflow = 'hidden'; } }); menu.querySelectorAll('a').forEach(function(link) { link.addEventListener('click', closeMenu); }); menu.addEventListener('click', function(e) { if (e.target === menu) closeMenu(); }); window.addEventListener('resize', function() { if (menu.classList.contains('open')) closeMenu(); }); }
+        // Nav link click — keep active state
+        document.querySelectorAll('.nav-links .nav-link').forEach(function(link) {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.nav-links .nav-link').forEach(function(l) {
+                    l.classList.remove('nav-link--active');
+                });
+                this.classList.add('nav-link--active');
+            });
+        });
+    })();
+    </script>
+</body>
+</html>

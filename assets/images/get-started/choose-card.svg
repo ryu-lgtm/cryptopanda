@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- Choose: Giant floating 3D cube with selection prisms — zoomed in, cinematic -->
+  <defs>
+    <radialGradient id="ch-bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#0e1a2e"/>
+      <stop offset="60%" stop-color="#080e1e"/>
+      <stop offset="100%" stop-color="#040810"/>
+    </radialGradient>
+    <radialGradient id="ch-core" cx="50%" cy="48%" r="35%">
+      <stop offset="0%" stop-color="#9945ff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ch-glow-top" cx="50%" cy="10%" r="45%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Main cube face gradients - glass purple -->
+    <linearGradient id="ch-cube-top" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#a855f7" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#9945ff" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="ch-cube-left" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#6d28d9" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#4c1d95" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="ch-cube-right" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.4"/>
+      <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#581c87" stop-opacity="0.1"/>
+    </linearGradient>
+
+    <!-- Small selection cubes - teal -->
+    <linearGradient id="ch-sel-top" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#14f195" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="ch-sel-left" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d9488" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#065f46" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="ch-sel-right" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0f766e" stop-opacity="0.15"/>
+    </linearGradient>
+
+    <!-- Highlighted selection cube - brighter -->
+    <linearGradient id="ch-hi-top" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#99f6e4" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#5eead4" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="ch-hi-left" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14f195" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.3"/>
+    </linearGradient>
+    <linearGradient id="ch-hi-right" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.25"/>
+    </linearGradient>
+
+    <!-- Glass sphere gradient -->
+    <radialGradient id="ch-sphere" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#e9d5ff" stop-opacity="0.5"/>
+      <stop offset="30%" stop-color="#c084fc" stop-opacity="0.3"/>
+      <stop offset="70%" stop-color="#7c3aed" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#4c1d95" stop-opacity="0.4"/>
+    </radialGradient>
+    <radialGradient id="ch-sphere-hl" cx="30%" cy="25%" r="40%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="ch-blur-sm"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="ch-blur-md"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="ch-blur-lg"><feGaussianBlur stdDeviation="40"/></filter>
+    <filter id="ch-blur-xl"><feGaussianBlur stdDeviation="70"/></filter>
+    <filter id="ch-glow">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="ch-glow-strong">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1920" height="1080" fill="url(#ch-bg)"/>
+  <rect width="1920" height="1080" fill="url(#ch-core)"/>
+  <rect width="1920" height="1080" fill="url(#ch-glow-top)"/>
+
+  <!-- Circuit grid background -->
+  <g opacity="0.035" stroke="#9945ff" stroke-width="1" fill="none">
+    <rect x="100" y="50" width="200" height="200" rx="4"/>
+    <rect x="300" y="50" width="100" height="100" rx="4"/>
+    <rect x="300" y="150" width="100" height="100" rx="4"/>
+    <rect x="400" y="50" width="200" height="100" rx="4"/>
+    <rect x="600" y="50" width="100" height="200" rx="4"/>
+    <rect x="700" y="50" width="200" height="100" rx="4"/>
+    <rect x="900" y="50" width="100" height="200" rx="4"/>
+    <rect x="1000" y="50" width="200" height="200" rx="4"/>
+    <rect x="1200" y="50" width="100" height="100" rx="4"/>
+    <rect x="1300" y="50" width="200" height="100" rx="4"/>
+    <rect x="1500" y="50" width="100" height="200" rx="4"/>
+    <rect x="1600" y="50" width="200" height="100" rx="4"/>
+    <rect x="100" y="250" width="100" height="200" rx="4"/>
+    <rect x="200" y="250" width="200" height="100" rx="4"/>
+    <rect x="400" y="250" width="200" height="200" rx="4"/>
+    <rect x="600" y="250" width="100" height="100" rx="4"/>
+    <rect x="700" y="250" width="100" height="200" rx="4"/>
+    <rect x="800" y="250" width="200" height="100" rx="4"/>
+    <rect x="1000" y="250" width="100" height="200" rx="4"/>
+    <rect x="1100" y="250" width="200" height="200" rx="4"/>
+    <rect x="1300" y="250" width="100" height="100" rx="4"/>
+    <rect x="1400" y="250" width="200" height="100" rx="4"/>
+    <rect x="1600" y="250" width="100" height="200" rx="4"/>
+    <rect x="100" y="650" width="200" height="200" rx="4"/>
+    <rect x="300" y="650" width="100" height="100" rx="4"/>
+    <rect x="400" y="650" width="200" height="100" rx="4"/>
+    <rect x="600" y="650" width="100" height="200" rx="4"/>
+    <rect x="700" y="650" width="200" height="100" rx="4"/>
+    <rect x="900" y="650" width="100" height="200" rx="4"/>
+    <rect x="1000" y="650" width="200" height="200" rx="4"/>
+    <rect x="1200" y="650" width="100" height="100" rx="4"/>
+    <rect x="1300" y="650" width="200" height="100" rx="4"/>
+    <rect x="1500" y="650" width="100" height="200" rx="4"/>
+    <rect x="1600" y="650" width="200" height="100" rx="4"/>
+    <rect x="100" y="850" width="100" height="200" rx="4"/>
+    <rect x="200" y="850" width="200" height="100" rx="4"/>
+    <rect x="400" y="850" width="200" height="200" rx="4"/>
+    <rect x="600" y="850" width="100" height="100" rx="4"/>
+    <rect x="700" y="850" width="100" height="200" rx="4"/>
+    <rect x="1000" y="850" width="100" height="200" rx="4"/>
+    <rect x="1100" y="850" width="200" height="200" rx="4"/>
+    <rect x="1300" y="850" width="100" height="100" rx="4"/>
+    <rect x="1400" y="850" width="200" height="100" rx="4"/>
+    <rect x="1600" y="850" width="100" height="200" rx="4"/>
+  </g>
+
+  <!-- Floor glow -->
+  <ellipse cx="960" cy="800" rx="500" ry="130" fill="#9945ff" opacity="0.06" filter="url(#ch-blur-xl)"/>
+
+  <!-- Upper light beam -->
+  <rect x="880" y="0" width="160" height="250" fill="#9945ff" opacity="0.03" filter="url(#ch-blur-md)"/>
+
+  <!-- === GIANT 3D ISOMETRIC CUBE (center, fills frame) === -->
+  <g transform="translate(960, 420)">
+    <!-- Shadow below -->
+    <ellipse cx="0" cy="350" rx="280" ry="60" fill="#000" opacity="0.2" filter="url(#ch-blur-lg)"/>
+
+    <!-- Top face -->
+    <polygon points="0,-220 340,0 0,220 -340,0" fill="url(#ch-cube-top)"/>
+    <polygon points="0,-220 340,0 0,220 -340,0" fill="none" stroke="#c084fc" stroke-width="2" stroke-opacity="0.35"/>
+
+    <!-- Left face -->
+    <polygon points="-340,0 0,220 0,520 -340,300" fill="url(#ch-cube-left)"/>
+    <polygon points="-340,0 0,220 0,520 -340,300" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-opacity="0.25"/>
+
+    <!-- Right face -->
+    <polygon points="340,0 0,220 0,520 340,300" fill="url(#ch-cube-right)"/>
+    <polygon points="340,0 0,220 0,520 340,300" fill="none" stroke="#a855f7" stroke-width="1.5" stroke-opacity="0.2"/>
+
+    <!-- Edge glows -->
+    <line x1="0" y1="-220" x2="-340" y2="0" stroke="#c084fc" stroke-width="2.5" stroke-opacity="0.4" filter="url(#ch-glow)"/>
+    <line x1="0" y1="-220" x2="340" y2="0" stroke="#e879f9" stroke-width="2.5" stroke-opacity="0.35" filter="url(#ch-glow)"/>
+    <line x1="-340" y1="0" x2="-340" y2="300" stroke="#7c3aed" stroke-width="2" stroke-opacity="0.3" filter="url(#ch-glow)"/>
+    <line x1="340" y1="0" x2="340" y2="300" stroke="#a855f7" stroke-width="2" stroke-opacity="0.25"/>
+    <line x1="0" y1="220" x2="0" y2="520" stroke="#9945ff" stroke-width="2" stroke-opacity="0.2"/>
+    <line x1="-340" y1="300" x2="0" y2="520" stroke="#6d28d9" stroke-width="1.5" stroke-opacity="0.2"/>
+    <line x1="340" y1="300" x2="0" y2="520" stroke="#7c3aed" stroke-width="1.5" stroke-opacity="0.15"/>
+
+    <!-- Glass reflection streaks on faces -->
+    <line x1="-200" y1="50" x2="-250" y2="200" stroke="#fff" stroke-width="1.5" stroke-opacity="0.05"/>
+    <line x1="-170" y1="70" x2="-220" y2="220" stroke="#fff" stroke-width="1" stroke-opacity="0.03"/>
+    <line x1="200" y1="60" x2="250" y2="210" stroke="#fff" stroke-width="1" stroke-opacity="0.04"/>
+
+    <!-- Inner glow -->
+    <ellipse cx="0" cy="200" rx="150" ry="80" fill="#9945ff" opacity="0.06" filter="url(#ch-blur-md)"/>
+  </g>
+
+  <!-- === FLOATING SELECTION CUBES (smaller, around main cube) === -->
+  <!-- Selected cube (teal, bright, with glow) - right side -->
+  <g transform="translate(1420, 300)">
+    <!-- Glow halo -->
+    <ellipse cx="40" cy="30" rx="60" ry="40" fill="#14f195" opacity="0.08" filter="url(#ch-blur-md)"/>
+    <!-- Top -->
+    <polygon points="0,-45 70,0 0,45 -70,0" fill="url(#ch-hi-top)" stroke="#5eead4" stroke-width="1.5" stroke-opacity="0.5"/>
+    <!-- Left -->
+    <polygon points="-70,0 0,45 0,115 -70,70" fill="url(#ch-hi-left)" stroke="#14f195" stroke-width="1" stroke-opacity="0.35"/>
+    <!-- Right -->
+    <polygon points="70,0 0,45 0,115 70,70" fill="url(#ch-hi-right)" stroke="#2dd4bf" stroke-width="1" stroke-opacity="0.3"/>
+    <!-- Edge glow -->
+    <line x1="0" y1="-45" x2="-70" y2="0" stroke="#5eead4" stroke-width="1.5" stroke-opacity="0.4" filter="url(#ch-glow)"/>
+    <line x1="0" y1="-45" x2="70" y2="0" stroke="#99f6e4" stroke-width="1.5" stroke-opacity="0.35" filter="url(#ch-glow)"/>
+  </g>
+
+  <!-- Unselected cube - top left -->
+  <g transform="translate(350, 250)">
+    <polygon points="0,-35 55,0 0,35 -55,0" fill="url(#ch-sel-top)" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.3"/>
+    <polygon points="-55,0 0,35 0,90 -55,55" fill="url(#ch-sel-left)" stroke="#0d9488" stroke-width="0.8" stroke-opacity="0.2"/>
+    <polygon points="55,0 0,35 0,90 55,55" fill="url(#ch-sel-right)" stroke="#2dd4bf" stroke-width="0.8" stroke-opacity="0.2"/>
+  </g>
+
+  <!-- Unselected cube - bottom left -->
+  <g transform="translate(420, 700)">
+    <polygon points="0,-30 48,0 0,30 -48,0" fill="url(#ch-sel-top)" stroke="#22d3ee" stroke-width="0.8" stroke-opacity="0.25"/>
+    <polygon points="-48,0 0,30 0,78 -48,48" fill="url(#ch-sel-left)" stroke="#0d9488" stroke-width="0.6" stroke-opacity="0.18"/>
+    <polygon points="48,0 0,30 0,78 48,48" fill="url(#ch-sel-right)" stroke="#2dd4bf" stroke-width="0.6" stroke-opacity="0.18"/>
+  </g>
+
+  <!-- Small cube - top right -->
+  <g transform="translate(1500, 600)">
+    <polygon points="0,-25 40,0 0,25 -40,0" fill="url(#ch-sel-top)" stroke="#22d3ee" stroke-width="0.7" stroke-opacity="0.25"/>
+    <polygon points="-40,0 0,25 0,65 -40,40" fill="url(#ch-sel-left)" stroke="#0d9488" stroke-width="0.5" stroke-opacity="0.15"/>
+    <polygon points="40,0 0,25 0,65 40,40" fill="url(#ch-sel-right)" stroke="#2dd4bf" stroke-width="0.5" stroke-opacity="0.15"/>
+  </g>
+
+  <!-- === GLASS SPHERES === -->
+  <g transform="translate(300, 500)">
+    <circle cx="0" cy="0" r="25" fill="url(#ch-sphere)"/>
+    <circle cx="0" cy="0" r="25" fill="url(#ch-sphere-hl)"/>
+    <circle cx="0" cy="0" r="25" fill="none" stroke="#c084fc" stroke-width="0.8" stroke-opacity="0.3"/>
+    <circle cx="-6" cy="-7" r="5" fill="#fff" opacity="0.15" filter="url(#ch-blur-sm)"/>
+    <circle cx="-4" cy="-5" r="1.5" fill="#fff" opacity="0.3"/>
+  </g>
+  <g transform="translate(1650, 450)">
+    <circle cx="0" cy="0" r="18" fill="url(#ch-sphere)"/>
+    <circle cx="0" cy="0" r="18" fill="url(#ch-sphere-hl)"/>
+    <circle cx="0" cy="0" r="18" fill="none" stroke="#c084fc" stroke-width="0.6" stroke-opacity="0.25"/>
+    <circle cx="-4" cy="-5" r="3" fill="#fff" opacity="0.15"/>
+  </g>
+  <g transform="translate(250, 800)">
+    <circle cx="0" cy="0" r="14" fill="url(#ch-sphere)"/>
+    <circle cx="0" cy="0" r="14" fill="url(#ch-sphere-hl)"/>
+    <circle cx="0" cy="0" r="14" fill="none" stroke="#c084fc" stroke-width="0.5" stroke-opacity="0.2"/>
+  </g>
+
+  <!-- Vertical teal bars (floating accents) -->
+  <rect x="220" y="350" width="10" height="55" rx="5" fill="#14f195" opacity="0.15"/>
+  <rect x="250" y="380" width="8" height="40" rx="4" fill="#22d3ee" opacity="0.1"/>
+  <rect x="1600" y="280" width="10" height="50" rx="5" fill="#14f195" opacity="0.12"/>
+  <rect x="1560" y="700" width="8" height="45" rx="4" fill="#9945ff" opacity="0.1"/>
+
+  <!-- Floating dots -->
+  <circle cx="180" cy="200" r="4" fill="#e040fb" opacity="0.4"/>
+  <circle cx="1700" cy="250" r="3.5" fill="#14f195" opacity="0.4"/>
+  <circle cx="150" cy="650" r="3" fill="#22d3ee" opacity="0.35"/>
+  <circle cx="1750" cy="700" r="4" fill="#9945ff" opacity="0.3"/>
+  <circle cx="500" cy="150" r="3" fill="#c084fc" opacity="0.3"/>
+  <circle cx="1400" cy="850" r="3.5" fill="#14f195" opacity="0.25"/>
+
+  <!-- White sparkles -->
+  <circle cx="700" cy="350" r="1.5" fill="#fff" opacity="0.2"/>
+  <circle cx="1200" cy="300" r="1" fill="#fff" opacity="0.25"/>
+  <circle cx="850" cy="750" r="1.5" fill="#fff" opacity="0.15"/>
+
+  <!-- Vignette -->
+  <radialGradient id="ch-vig" cx="50%" cy="48%" r="68%">
+    <stop offset="0%" stop-color="transparent"/>
+    <stop offset="100%" stop-color="#020510" stop-opacity="0.7"/>
+  </radialGradient>
+  <rect width="1920" height="1080" fill="url(#ch-vig)"/>
+</svg>
