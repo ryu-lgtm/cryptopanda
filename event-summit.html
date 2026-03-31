@@ -28,11 +28,11 @@
         .site-header.scrolled { background: rgba(8, 6, 11, 0.55); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-color: var(--color-border-light); box-shadow: 0 2px 8px rgba(0,0,0,0.2), 0 8px 24px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.04) inset; top: 10px; max-width: calc(100% - 20px); border-radius: 14px; }
         .nav-container { display: flex; align-items: center; justify-content: space-between; max-width: 88vw; margin: 0 auto; padding: 0 16px; height: var(--nav-height); transition: height 500ms var(--ease-out), padding 500ms var(--ease-out); }
         .nav-brand { display: flex; align-items: center; gap: 8px; }
-        .nav-logo { width: 52px; height: 52px; }
+        .nav-logo { width: 150px; height: auto; }
         .nav-brand-text { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--color-text); }
         .nav-links { display: none; }
         .nav-actions { display: none; }
-        .nav-toggle { display: flex; flex-direction: column; gap: 5px; width: 36px; height: 36px; align-items: center; justify-content: center; z-index: 2; }
+        .nav-toggle { display: flex; flex-direction: column; gap: 5px; width: 150px; height: auto; align-items: center; justify-content: center; z-index: 2; }
         .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--color-text); border-radius: 2px; transition: transform 300ms, opacity 300ms; }
         .nav-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
         .nav-toggle.active span:nth-child(2) { opacity: 0; }
@@ -200,7 +200,7 @@
         .mobile-nav-links a:hover { background: rgba(118,69,217,0.12); color: #c9a7ff; }
         .mobile-nav-actions { display: flex; gap: 10px; margin-top: 16px; align-items: center; }
         .mobile-nav-actions .btn { flex: 1; height: 44px; font-size: 14px; }
-        @media (min-width: 1024px) { .nav-links { display: flex; align-items: center; gap: 4px; } .nav-link { font-size: 16px; padding: 8px 16px; } .nav-actions { display: flex; align-items: center; gap: 10px; } .nav-container { padding: 0 20px; } .nav-toggle { display: none; } .nav-brand-text { font-size: 22px; } .site-header.scrolled { max-width: min(96vw, 1500px); margin: 0 auto; left: 0; right: 0; } .site-header.scrolled .nav-container { height: 56px; } .site-header.scrolled .nav-link { font-size: 14px; padding: 6px 12px; } .site-header.scrolled .lang-selector { font-size: 13px; padding: 8px 14px; } .site-header.scrolled .btn { font-size: 13px; padding: 8px 18px; } .site-header.scrolled .nav-logo { width: 36px; height: 36px; } .site-header.scrolled .nav-brand-text { font-size: 20px; } }
+        @media (min-width: 1024px) { .nav-links { display: flex; align-items: center; gap: 4px; } .nav-link { font-size: 16px; padding: 8px 16px; } .nav-actions { display: flex; align-items: center; gap: 10px; } .nav-container { padding: 0 20px; } .nav-toggle { display: none; } .nav-brand-text { font-size: 22px; } .site-header.scrolled { max-width: min(96vw, 1500px); margin: 0 auto; left: 0; right: 0; } .site-header.scrolled .nav-container { height: 56px; } .site-header.scrolled .nav-link { font-size: 14px; padding: 6px 12px; } .site-header.scrolled .lang-selector { font-size: 13px; padding: 8px 14px; } .site-header.scrolled .btn { font-size: 13px; padding: 8px 18px; } .site-header.scrolled .nav-logo { width: 150px; height: auto; } .site-header.scrolled .nav-brand-text { font-size: 20px; } }
         @media (min-width: 1200px) { .nav-links { gap: 8px; } .nav-link { font-size: 17px; padding: 8px 20px; } .nav-actions { gap: 12px; } .nav-container { padding: 0 28px; } .nav-brand-text { font-size: 26px; } }
         @media (min-width: 1440px) { .nav-links { gap: 16px; } .nav-link { font-size: 19px; padding: 10px 24px; } .nav-brand-text { font-size: 28px; } }
 
@@ -389,8 +389,8 @@
     <header id="site-header" class="site-header">
         <nav class="nav-container">
             <a href="/" class="nav-brand">
-                <img src="assets/images/Panda Logo.svg" alt="CryptoPanda" class="nav-logo">
-                <span class="nav-brand-text">CryptoPanda</span>
+                <img src="assets/images/logo.svg" alt="CryptoPanda" class="nav-logo">
+                
             </a>
             <ul class="nav-links">
                 <li><a href="news.html" class="nav-link">News</a></li>
@@ -552,8 +552,8 @@
             <div class="footer-top">
                 <div class="footer-brand">
                     <a href="index.html" class="footer-logo-link">
-                        <img src="assets/images/Panda Logo.svg" alt="" class="footer-logo-icon">
-                        <span class="footer-logo-text">CryptoPanda</span>
+                        <img src="assets/images/logo.svg" alt="" class="footer-logo-icon">
+                        
                     </a>
                     <p class="footer-brand-desc">A peer-to-peer exchange platform — convert local currency into USDT and crypto instantly, with zero platform fees.</p>
                     <div class="footer-socials">

@@ -6,7 +6,7 @@
     <title>CryptoPanda</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* ============================================
            CryptoPanda — Navbar (100% PawnDesk structure)
@@ -31,7 +31,7 @@
         a, button, input, select, textarea, [role="button"] { touch-action: manipulation; }
         html { scroll-behavior: smooth; }
         body {
-            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: 15px;
             line-height: 1.6;
             color: var(--color-text);
@@ -103,9 +103,9 @@
             align-items: center;
             gap: 8px;
         }
-        .nav-logo { width: 52px; height: 52px; }
+        .nav-logo { width: 150px; height: auto; }
         .nav-brand-text {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-size: 24px;
             font-weight: 700;
             letter-spacing: -0.02em;
@@ -168,8 +168,10 @@
             background: linear-gradient(100deg, #084c2a 0%, #084c2a 30%, #084830 50%, #063a24 70%, #04301c 85%, #032818 100%);
             color: #fff;
             border: none;
-            border-radius: 10px;
-            padding: 10px 24px;
+            border-radius: 10px !important;
+            padding: 5px 24px !important;
+            min-width: 120px;
+            font-size: 15px;
             z-index: 0;
             transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
         }
@@ -230,7 +232,7 @@
             align-items: center;
             gap: 6px;
             padding: 11px 18px;
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-size: 15px;
             font-weight: 500;
             color: #fff;
@@ -327,8 +329,9 @@
                 letter-spacing: 0;
             }
             .btn {
-                padding: 8px 14px;
+                padding: 2px 24px;
                 font-size: 13px;
+                min-width: 120px;
             }
             .lang-selector {
                 padding: 8px 14px;
@@ -341,7 +344,7 @@
             }
             .nav-toggle { display: none; }
             .nav-container { padding: 0 20px; }
-            .nav-logo { width: 52px; height: 52px; }
+            .nav-logo { width: 150px; height: auto; }
             .nav-brand-text { font-size: 22px; }
 
             /* Desktop floating island */
@@ -366,8 +369,8 @@
                 font-size: 13px;
             }
             .site-header.scrolled .nav-logo {
-                width: 42px;
-                height: 42px;
+                width: 150px;
+                height: auto;
             }
             .site-header.scrolled .nav-brand-text {
                 font-size: 19px;
@@ -392,7 +395,7 @@
             }
             .nav-actions { gap: 12px; }
             .nav-container { padding: 0 28px; }
-            .nav-logo { width: 52px; height: 52px; }
+            .nav-logo { width: 150px; height: auto; }
             .nav-brand-text { font-size: 26px; }
 
             .site-header.scrolled .nav-container {
@@ -412,8 +415,8 @@
                 font-size: 14px;
             }
             .site-header.scrolled .nav-logo {
-                width: 42px;
-                height: 42px;
+                width: 150px;
+                height: auto;
             }
             .site-header.scrolled .nav-brand-text {
                 font-size: 22px;
@@ -438,7 +441,7 @@
             }
             .nav-actions { gap: 14px; }
             .nav-container { padding: 0 32px; }
-            .nav-logo { width: 52px; height: 52px; }
+            .nav-logo { width: 150px; height: auto; }
             .nav-brand-text { font-size: 28px; }
 
             .site-header.scrolled {
@@ -461,8 +464,8 @@
                 font-size: 14px;
             }
             .site-header.scrolled .nav-logo {
-                width: 42px;
-                height: 42px;
+                width: 150px;
+                height: auto;
             }
             .site-header.scrolled .nav-brand-text {
                 font-size: 24px;
@@ -475,7 +478,10 @@
         .hero {
             position: relative;
             min-height: 100vh;
-            overflow: hidden;
+            min-height: 100svh;
+            overflow: visible;
+            display: flex;
+            flex-direction: column;
         }
 
         /* Background — starts from behind the navbar, no seam */
@@ -488,13 +494,13 @@
             bottom: 0;
             background:
                 /* Top-left — centered at corner */
-                radial-gradient(circle max(50vw, 420px) at 0% 0%, rgba(0, 210, 90, 0.45) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 0% 0%, rgba(0, 210, 90, 0.30) 0%, transparent 65%),
                 /* Top-right — centered at corner */
-                radial-gradient(circle max(50vw, 420px) at 100% 0%, rgba(0, 190, 80, 0.4) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 100% 0%, rgba(0, 190, 80, 0.24) 0%, transparent 65%),
                 /* Bottom-right — centered at corner */
-                radial-gradient(circle max(50vw, 420px) at 100% 100%, rgba(0, 180, 75, 0.35) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 100% 100%, rgba(0, 180, 75, 0.18) 0%, transparent 65%),
                 /* Bottom-left — centered at corner */
-                radial-gradient(circle max(50vw, 420px) at 0% 100%, rgba(0, 190, 75, 0.35) 0%, transparent 65%);
+                radial-gradient(circle max(50vw, 420px) at 0% 100%, rgba(0, 190, 75, 0.18) 0%, transparent 65%);
             z-index: 0;
         }
 
@@ -504,20 +510,26 @@
         .hero-inner {
             position: relative;
             z-index: 2;
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: calc(var(--nav-height) + 80px) 40px 80px 4%;
+            max-width: none;
+            margin: 0;
+            padding: calc(var(--nav-height) + 40px) 40px 0 calc(6% + 118px);
+            flex: 1;
+            display: flex;
+            align-items: center;
         }
 
         .hero-text {
-            max-width: 600px;
+            max-width: 550px;
+            position: relative;
+            z-index: 2;
+            transform: translateY(-80px);
         }
 
         .hero-heading {
-            font-family: 'Syne', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-weight: 700;
             font-style: normal;
-            font-size: clamp(42px, 5.5vw, 72px);
+            font-size: clamp(36px, 4.5vw, 62px);
             color: #fff;
             line-height: 1.1;
             letter-spacing: -0.03em;
@@ -538,12 +550,12 @@
         }
 
         .hero-sub {
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-size: clamp(15px, 1.3vw, 17px);
             font-weight: 400;
             line-height: 1.75;
             color: var(--color-text-muted);
-            max-width: 600px;
+            max-width: 550px;
             margin-bottom: 36px;
         }
 
@@ -558,9 +570,10 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 14px 36px;
-            font-family: 'Inter', sans-serif;
-            font-size: 16px;
+            padding: 5px 24px;
+            min-width: 120px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
             font-weight: 600;
             color: #fff;
             background: transparent;
@@ -613,9 +626,10 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 14px 36px;
-            font-family: 'Inter', sans-serif;
-            font-size: 16px;
+            padding: 5px 24px;
+            min-width: 120px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
             font-weight: 600;
             color: #fff;
             background: transparent;
@@ -766,7 +780,7 @@
         /* Mascot — right side */
         .hero-mascot-area {
             position: absolute;
-            right: 2%;
+            right: 10%;
             top: 50%;
             transform: translateY(-50%);
             width: clamp(380px, 30vw, 620px);
@@ -774,23 +788,26 @@
             z-index: 1;
         }
         .hero-mascot-area video {
-            display: none;
-        }
-        .hero-mascot-area canvas {
             width: 100%;
             height: 100%;
             object-fit: contain;
+            filter: drop-shadow(0 0 6px rgba(0, 210, 90, 0.35))
+                drop-shadow(0 0 14px rgba(0, 210, 90, 0.2))
+                drop-shadow(0 0 30px rgba(0, 210, 90, 0.1));
         }
 
         /* ============================================
            RIBBON — diagonal flowing wave band
            ============================================ */
         .ribbon {
-            position: relative;
-            z-index: 3;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            z-index: 10;
             width: 100%;
-            height: clamp(320px, 28vw, 550px);
+            height: clamp(180px, 18vw, 280px);
             overflow: visible;
+            transform: translateY(180px);
         }
         .ribbon svg {
             position: absolute;
@@ -872,10 +889,10 @@
         /* Small tablet (600–768px) — panda appears */
         @media (min-width: 600px) and (max-width: 768px) {
             .hero {
-                min-height: 100vh;
+                min-height: auto;
             }
             .hero-inner {
-                padding: calc(var(--nav-height) + 60px) 24px 40px;
+                padding: calc(var(--nav-height) + 40px) 24px 30px;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
@@ -889,21 +906,24 @@
                 top: auto;
                 right: auto;
                 transform: none;
-                width: 300px;
-                height: 300px;
-                margin: -20px auto 0;
+                width: 280px;
+                height: 280px;
+                margin: 0 auto 10px;
                 order: -1;
             }
             .ribbon {
-                margin-top: 0;
+                margin-top: 30px;
             }
             .ticker-inner { padding: 0 20px; }
         }
 
         /* Tablet (769–900px) */
         @media (min-width: 769px) and (max-width: 900px) {
+            .hero {
+                min-height: auto;
+            }
             .hero-inner {
-                padding: calc(var(--nav-height) + 60px) 24px 60px;
+                padding: calc(var(--nav-height) + 40px) 24px 30px;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
@@ -916,43 +936,57 @@
                 top: auto;
                 right: auto;
                 transform: none;
-                width: 360px;
-                height: 360px;
-                margin: -10px auto 0;
+                width: 320px;
+                height: 320px;
+                margin: 0 auto 10px;
                 order: -1;
             }
             .hero-ctas { justify-content: center; }
             .ribbon {
-                margin-top: 20px;
+                margin-top: 30px;
             }
             .ticker-inner { padding: 0 20px; }
         }
 
         /* Small desktop (901–1199px) */
         @media (min-width: 901px) and (max-width: 1199px) {
+            .hero {
+                min-height: auto;
+            }
             .hero-inner {
-                padding-top: calc(var(--nav-height) + 200px);
+                padding-top: calc(var(--nav-height) + 180px);
+                padding-bottom: 60px;
             }
             .hero-text { max-width: 50%; }
             .hero-sub { max-width: 50%; }
             .hero-mascot-area {
-                width: 420px;
-                height: 420px;
+                width: 380px;
+                height: 380px;
                 right: 5%;
                 top: 55%;
+            }
+            .ribbon {
+                margin-top: 40px;
             }
         }
 
         /* Standard desktop (1200–1599px) */
         @media (min-width: 1200px) and (max-width: 1599px) {
+            .hero {
+                min-height: auto;
+            }
             .hero-inner {
-                padding-top: calc(var(--nav-height) + 190px);
+                padding-top: calc(var(--nav-height) + 180px);
+                padding-bottom: 60px;
             }
             .hero-mascot-area {
                 width: 460px;
                 height: 460px;
                 right: 5%;
                 top: 52%;
+            }
+            .ribbon {
+                margin-top: 40px;
             }
         }
 
@@ -971,6 +1005,7 @@
 
         /* 2K resolution (2000–2559px) */
         @media (min-width: 2000px) and (max-width: 2559px) {
+            .hero { min-height: min(100vh, 1400px); min-height: min(100svh, 1400px); }
             .hero-inner {
                 max-width: 1800px;
                 padding-left: 2%;
@@ -993,6 +1028,7 @@
 
         /* 3K+ resolution (2560px and up) */
         @media (min-width: 2560px) {
+            .hero { min-height: min(100vh, 1600px); min-height: min(100svh, 1600px); }
             .hero-inner {
                 max-width: 2200px;
                 padding-left: 3%;
@@ -1020,7 +1056,7 @@
         .about-section {
             position: relative;
             background: transparent;
-            padding: 120px 0 100px;
+            padding: 223px 0 0;
             overflow: hidden;
         }
         .about-section::before {
@@ -1028,10 +1064,10 @@
             position: absolute;
             inset: 0;
             background:
-                /* Top-left — continues hero's bottom-left glow */
-                radial-gradient(circle max(50vw, 420px) at 0% 0%, rgba(0, 190, 75, 0.35) 0%, transparent 65%),
-                /* Top-right — continues hero's bottom-right glow */
-                radial-gradient(circle max(50vw, 420px) at 100% 0%, rgba(0, 180, 75, 0.35) 0%, transparent 65%);
+                radial-gradient(circle max(50vw, 420px) at 0% 0%, rgba(0, 190, 75, 0.18) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 100% 0%, rgba(0, 180, 75, 0.18) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 0% 100%, rgba(0, 190, 75, 0.18) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 100% 100%, rgba(0, 180, 75, 0.18) 0%, transparent 65%);
             z-index: 0;
         }
         /* About section triangle decorations */
@@ -1143,7 +1179,7 @@
 
         .about-inner {
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             gap: 60px;
             max-width: 1400px;
             margin: 0 auto;
@@ -1156,7 +1192,7 @@
             max-width: 540px;
         }
         .about-label {
-            font-family: 'Syne', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-weight: 700;
             font-size: 40px;
             line-height: 1.2;
@@ -1168,7 +1204,7 @@
             margin-bottom: 12px;
         }
         .about-heading {
-            font-family: 'Syne', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-weight: 700;
             font-size: 40px;
             line-height: 1.2;
@@ -1177,7 +1213,7 @@
             margin-bottom: 24px;
         }
         .about-desc {
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-size: 18px;
             line-height: 1.7;
             color: var(--color-text-muted);
@@ -1206,7 +1242,7 @@
             border: 1px solid #18d068;
             border-radius: 24px;
             color: #fff;
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-size: 17px;
             font-weight: 500;
             background: transparent;
@@ -1230,231 +1266,161 @@
         }
         .about-cta:hover svg { transform: translateX(3px); }
 
-        /* Right side — calculator + panda area */
+        /* Right side — converter widget */
         .about-right {
             flex: 1;
             max-width: 520px;
             position: relative;
         }
 
-        /* Bridge Calculator */
-        .bridge-calc {
+        /* Converter Card */
+        .converter {
             position: relative;
             background: #0c0e1a;
             border: 1px solid rgba(80,90,160,0.18);
             border-radius: 24px;
-            padding: 32px 28px;
+            padding: 28px 24px 24px;
             overflow: hidden;
             z-index: 0;
-            will-change: auto;
-            contain: layout style;
         }
-        /* Grid lines */
-        .bridge-calc::before {
+        .converter::before {
             content: '';
             position: absolute;
             inset: 0;
             border-radius: 24px;
             background-image:
-                linear-gradient(rgba(120,130,255,0.1) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(120,130,255,0.1) 1px, transparent 1px);
+                linear-gradient(rgba(120,130,255,0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(120,130,255,0.08) 1px, transparent 1px);
             background-size: 28px 28px;
-            z-index: -2;
+            z-index: -1;
             pointer-events: none;
             -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 65%);
             mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 65%);
-            transform: translateZ(0);
         }
-        .bridge-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-        .bridge-calc-title {
-            font-family: 'Space Grotesk', sans-serif;
+        .converter-title {
+            font-family: 'Poppins', sans-serif;
             font-weight: 700;
-            font-size: 24px;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
+            font-size: 22px;
             color: #fff;
-            margin-bottom: 0;
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
         }
-        /* Bridge card mascot */
-        .bridge-mascot-area {
-            flex: 1;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1;
-            pointer-events: none;
-        }
-        .bridge-mascot-area video {
-            height: 100%;
-            aspect-ratio: 1;
-            object-fit: contain;
-        }
-        .bridge-field {
-            position: relative;
-            z-index: 2;
-            background: #0c0e1a;
+
+        /* Converter field (shared between fiat & crypto) */
+        .conv-field {
+            background: rgba(255,255,255,0.03);
             border: 1px solid rgba(80,90,160,0.15);
             border-radius: 14px;
-            padding: 16px 20px;
-            margin-bottom: 8px;
+            padding: 14px 16px;
             transition: border-color 200ms ease;
-            cursor: text;
         }
-        #bridgeFromField { z-index: 4; }
-        #bridgeToField { z-index: 3; }
-        .bridge-field:focus-within {
-            border-color: rgba(90,100,240,0.35);
+        .conv-field:focus-within {
+            border-color: rgba(24, 208, 104, 0.4);
         }
-        .bridge-field-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 13px;
-            color: var(--color-text-muted);
-        }
-        .bridge-field-balance {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .bridge-field-max {
-            color: #18d068;
+        .conv-field-label {
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
             font-weight: 600;
-            cursor: pointer;
-            transition: opacity 200ms ease;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 10px;
         }
-        .bridge-field-max:hover { opacity: 0.8; }
-        .bridge-field-body {
+        .conv-field-body {
             display: flex;
-            justify-content: space-between;
             align-items: center;
             gap: 12px;
         }
-        .bridge-field-body > div {
+        .conv-field-body > div {
             flex: 1;
             min-width: 0;
         }
-        /* Token selector wrapper */
-        .bridge-token-wrap {
+
+        /* Currency selector button */
+        .conv-select-wrap {
             position: relative;
             flex-shrink: 0;
-            z-index: 50;
+            z-index: 10;
         }
-        .bridge-token-selector {
+        .conv-select-btn {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             background: rgba(255,255,255,0.06);
+            border: none;
             border-radius: 20px;
-            padding: 6px 12px 6px 6px;
-            font-family: 'DM Sans', sans-serif;
+            padding: 6px 12px 6px 8px;
+            font-family: 'Poppins', sans-serif;
             font-size: 14px;
             font-weight: 600;
             color: #fff;
             cursor: pointer;
-            border: none;
             transition: background 200ms ease;
-            flex-shrink: 0;
         }
-        .bridge-token-selector:hover {
-            background: rgba(255,255,255,0.1);
-        }
-        .bridge-token-selector:focus-visible {
-            outline: 2px solid #18d068;
-            outline-offset: 2px;
-        }
-        .bridge-token-icon {
-            width: 24px;
-            height: 24px;
+        .conv-select-btn:hover { background: rgba(255,255,255,0.1); }
+        .conv-select-icon {
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 12px;
-            color: #fff;
+            font-size: 13px;
             font-weight: 700;
+            color: #fff;
             flex-shrink: 0;
             overflow: hidden;
         }
-        .bridge-token-icon img {
+        .conv-select-icon img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
-        .bridge-token-chevron {
+        .conv-select-chevron {
             width: 12px;
             height: 12px;
             stroke: var(--color-text-muted);
-            transition: transform 200ms ease;
             flex-shrink: 0;
         }
-        /* Dropdown panel */
-        .bridge-dropdown {
+
+        /* Dropdown */
+        .conv-dropdown {
             position: absolute;
-            top: calc(100% + 4px);
+            top: calc(100% + 6px);
             left: 0;
-            min-width: 220px;
-            background: #1a1d23;
+            min-width: 200px;
+            background: #14161e;
             border: 1px solid var(--color-border-light);
             border-radius: 14px;
-            padding: 8px;
+            padding: 6px;
             z-index: 200;
             opacity: 0;
             visibility: hidden;
-            transform: translateY(-4px) translateZ(0);
+            transform: translateY(-4px);
             transition: opacity 120ms ease, transform 120ms ease;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.45);
         }
-        .bridge-dropdown.open {
+        .conv-dropdown.open {
             opacity: 1;
             visibility: visible;
-            transform: translateY(0) translateZ(0);
+            transform: translateY(0);
         }
-        .bridge-dropdown-search {
-            width: 100%;
-            padding: 8px 12px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid var(--color-border);
-            border-radius: 8px;
-            color: #fff;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 13px;
-            outline: none;
-            margin-bottom: 6px;
-        }
-        .bridge-dropdown-search::placeholder { color: var(--color-text-muted); }
-        .bridge-dropdown-search:focus { border-color: rgba(24,208,104,0.4); }
-        .bridge-dropdown-list {
-            max-height: 200px;
-            overflow-y: auto;
-            overscroll-behavior: contain;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(255,255,255,0.1) transparent;
-        }
-        .bridge-dropdown-item {
+        .conv-dropdown-item {
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 8px 10px;
-            border-radius: 8px;
+            padding: 9px 12px;
+            border-radius: 10px;
             cursor: pointer;
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-size: 14px;
             color: #fff;
+            transition: background 120ms ease;
         }
-        .bridge-dropdown-item:hover {
-            background: rgba(255,255,255,0.06);
-        }
-        .bridge-dropdown-item.selected {
-            background: rgba(24, 208, 104, 0.1);
-        }
-        .bridge-dropdown-item-icon {
+        .conv-dropdown-item:hover { background: rgba(255,255,255,0.06); }
+        .conv-dropdown-item.active { background: rgba(24,208,104,0.1); }
+        .conv-dropdown-item-icon {
             width: 28px;
             height: 28px;
             border-radius: 50%;
@@ -1467,27 +1433,18 @@
             flex-shrink: 0;
             overflow: hidden;
         }
-        .bridge-dropdown-item-icon img {
+        .conv-dropdown-item-icon img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
-        .bridge-dropdown-item-info {
-            display: flex;
-            flex-direction: column;
-            gap: 1px;
-        }
-        .bridge-dropdown-item-name {
-            font-weight: 600;
-            font-size: 14px;
-        }
-        .bridge-dropdown-item-symbol {
-            font-size: 11px;
-            color: var(--color-text-muted);
-        }
-        .bridge-field-amount {
-            font-family: 'DM Sans', sans-serif;
-            font-size: 24px;
+        .conv-dropdown-item-name { font-weight: 600; }
+        .conv-dropdown-item-sub { font-size: 11px; color: var(--color-text-muted); margin-left: auto; }
+
+        /* Amount input */
+        .conv-amount {
+            font-family: 'Poppins', sans-serif;
+            font-size: 26px;
             font-weight: 600;
             color: #fff;
             background: none;
@@ -1496,115 +1453,86 @@
             width: 100%;
             outline: none;
         }
-        .bridge-field-amount::placeholder { color: rgba(255,255,255,0.2); }
-        .bridge-field-usd {
+        .conv-amount::placeholder { color: rgba(255,255,255,0.18); }
+        .conv-amount-sub {
             text-align: right;
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-size: 12px;
             color: var(--color-text-muted);
             margin-top: 4px;
+            min-height: 18px;
         }
-        /* Swap button */
-        .bridge-swap-btn {
+
+        /* Arrow divider */
+        .conv-arrow {
             display: flex;
             justify-content: center;
             align-items: center;
-            margin: 4px auto;
+            margin: 10px auto;
             width: 36px;
             height: 36px;
-            border-radius: 10px;
+            border-radius: 50%;
             border: 1px solid var(--color-border);
-            background: rgba(255,255,255,0.04);
+            background: rgba(255,255,255,0.03);
             color: var(--color-text-muted);
-            cursor: pointer;
-            transition: background 200ms ease, transform 200ms ease, border-color 200ms ease;
+            transition: background 200ms ease, border-color 200ms ease;
         }
-        .bridge-swap-btn:hover {
-            background: rgba(24, 208, 104, 0.08);
-            border-color: rgba(24, 208, 104, 0.3);
-            transform: rotate(180deg);
-        }
-        .bridge-swap-btn:active { transform: rotate(180deg) scale(0.95); }
-        .bridge-swap-btn:focus-visible {
-            outline: 2px solid #18d068;
-            outline-offset: 2px;
-        }
-        /* Send button */
-        .bridge-send-btn {
-            width: 100%;
-            padding: 14px;
-            border: 1px solid var(--color-border-light);
-            border-radius: 14px;
-            background: transparent;
-            color: #fff;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            margin: 16px 0 0;
-            transition: background 200ms ease, transform 200ms ease, border-color 200ms ease;
-        }
-        .bridge-send-btn:hover {
+        .conv-arrow:hover {
             background: rgba(24, 208, 104, 0.08);
             border-color: rgba(24, 208, 104, 0.3);
         }
-        .bridge-send-btn:active { transform: translateY(0.5px); }
-        .bridge-send-btn:focus-visible {
-            outline: 2px solid #18d068;
-            outline-offset: 2px;
-        }
-        .bridge-send-btn:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-        .bridge-send-btn:disabled:hover {
-            background: transparent;
-            border-color: var(--color-border-light);
-        }
-        /* Status message */
-        .bridge-status {
+
+        /* Rate display */
+        .conv-rate {
             text-align: center;
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-size: 13px;
-            padding: 10px 0 0;
-            min-height: 26px;
-        }
-        .bridge-status.error { color: #f04444; }
-        .bridge-status.success { color: #18d068; }
-        .bridge-status.pending { color: #f0a040; }
-        /* Prompt placeholder */
-        .bridge-prompt {
-            width: 100%;
-            padding: 16px;
-            border: 1px solid rgba(24,208,104,0.35);
-            border-radius: 14px;
-            background: linear-gradient(135deg, rgba(24,208,104,0.1) 0%, rgba(24,208,104,0.03) 40%, rgba(98,126,234,0.06) 100%);
-            color: #18d068;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 16px;
-            font-weight: 600;
-            text-align: center;
+            color: var(--color-text-muted);
             margin-top: 16px;
-            cursor: default;
-        }
-        /* Transaction details */
-        .bridge-details {
-            border-top: 1px solid var(--color-border);
             padding-top: 14px;
-            margin-top: 16px;
+            border-top: 1px solid var(--color-border);
         }
-        .bridge-detail-row {
-            display: flex;
-            justify-content: space-between;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 13px;
-            color: var(--color-text-muted);
-            padding: 5px 0;
-        }
-        .bridge-detail-row span:last-child {
+        .conv-rate strong {
             color: #fff;
-            font-weight: 500;
+            font-weight: 600;
         }
+
+        /* Convert button */
+        .conv-btn {
+            position: relative;
+            display: block;
+            width: 100%;
+            padding: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(100deg, #084c2a, #084830, #063a24, #04301c, #032818);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            z-index: 0;
+            margin-top: 16px;
+            transition: transform 200ms ease;
+        }
+        .conv-btn::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 14px;
+            background: linear-gradient(100deg, #18d068, #18c878, #10a050, #088838, #066828);
+            z-index: -1;
+        }
+        .conv-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            background: linear-gradient(100deg, #084c2a, #084830, #063a24, #04301c, #032818);
+            z-index: -1;
+        }
+        .conv-btn:hover { transform: translateY(-1px); }
+        .conv-btn:active { transform: translateY(0.5px); }
 
 
         /* About section responsive */
@@ -1616,7 +1544,6 @@
             .about-right { max-width: 100%; }
             .about-label, .about-heading { font-size: 30px; }
             .about-desc { font-size: 16px; }
-            .bridge-mascot-area { display: flex; height: 80px; }
         }
         /* Large mobile (481–599px) */
         @media (min-width: 481px) and (max-width: 599px) {
@@ -1625,7 +1552,6 @@
             .about-text { max-width: 100%; }
             .about-right { max-width: 100%; }
             .about-label, .about-heading { font-size: 34px; }
-            .bridge-mascot-area { display: flex; height: 90px; }
         }
         /* Small tablet (600–768px) */
         @media (min-width: 600px) and (max-width: 768px) {
@@ -1634,7 +1560,6 @@
             .about-text { max-width: 85%; }
             .about-right { max-width: 85%; }
             .about-label, .about-heading { font-size: 36px; }
-            .bridge-mascot-area { display: flex; height: 100px; }
         }
         /* Tablet (769–900px) */
         @media (min-width: 769px) and (max-width: 900px) {
@@ -1642,18 +1567,12 @@
             .about-text { max-width: 50%; }
             .about-label, .about-heading { font-size: 32px; }
             .about-right { max-width: 400px; }
-            .bridge-mascot-area { display: flex; height: 100px; }
         }
         /* Small desktop (901–1199px) */
         @media (min-width: 901px) and (max-width: 1199px) {
             .about-inner { gap: 50px; }
             .about-label, .about-heading { font-size: 36px; }
             .about-right { max-width: 460px; }
-            .bridge-mascot-area { display: flex; height: 110px; }
-        }
-        /* Standard desktop (1200–1599px) */
-        @media (min-width: 1200px) and (max-width: 1599px) {
-            .bridge-mascot-area { display: flex; height: 120px; }
         }
         /* Large desktop (1600–1999px) */
         @media (min-width: 1600px) and (max-width: 1999px) {
@@ -1663,12 +1582,9 @@
             .about-label, .about-heading { font-size: 44px; }
             .about-desc { font-size: 19px; }
             .about-right { max-width: 540px; }
-            .bridge-calc { padding: 34px 30px; }
-            .bridge-calc-title { font-size: 26px; }
-            .bridge-header { margin-bottom: 24px; }
-            .bridge-field-amount { font-size: 26px; }
-            .bridge-token-icon { width: 26px; height: 26px; }
-            .bridge-mascot-area { display: flex; height: 140px; }
+            .converter { padding: 34px 30px; }
+            .converter-title { font-size: 24px; }
+            .conv-amount { font-size: 28px; }
         }
         /* 2K resolution (2000–2559px) */
         @media (min-width: 2000px) and (max-width: 2559px) {
@@ -1679,22 +1595,15 @@
             .about-desc { font-size: 22px; line-height: 1.8; }
             .about-divider { max-width: 720px; margin: 36px 0; }
             .about-right { max-width: 640px; margin-left: auto; }
-            .bridge-calc { padding: 60px 40px 44px; border-radius: 28px; }
-            .bridge-calc-title { font-size: 48px; line-height: 1.15; }
-            .bridge-header { margin-bottom: 36px; }
-            .bridge-field { padding: 24px 28px; border-radius: 18px; margin-bottom: 12px; }
-            .bridge-field-header { font-size: 16px; margin-bottom: 14px; }
-            .bridge-token-selector { padding: 10px 16px 10px 10px; font-size: 17px; border-radius: 24px; }
-            .bridge-token-icon { width: 32px; height: 32px; }
-            .bridge-field-amount { font-size: 32px; }
-            .bridge-swap-btn { width: 46px; height: 46px; border-radius: 12px; }
-            .bridge-prompt { padding: 20px; font-size: 20px; margin-top: 24px; border-radius: 18px; }
-            .bridge-details { padding-top: 22px; margin-top: 24px; }
-            .bridge-detail-row { font-size: 16px; padding: 8px 0; }
-            .bridge-dropdown { min-width: 280px; }
-            .bridge-dropdown-item { padding: 10px 12px; font-size: 16px; }
-            .bridge-dropdown-item-icon { width: 34px; height: 34px; }
-            .bridge-mascot-area { display: flex; height: 200px; }
+            .converter { padding: 44px 36px; border-radius: 28px; }
+            .converter-title { font-size: 28px; }
+            .conv-field { padding: 20px 24px; border-radius: 18px; }
+            .conv-amount { font-size: 32px; }
+            .conv-select-icon { width: 32px; height: 32px; }
+            .conv-select-btn { font-size: 17px; }
+            .conv-arrow { width: 44px; height: 44px; }
+            .conv-rate { font-size: 16px; }
+            .conv-btn { padding: 16px; font-size: 17px; border-radius: 16px; }
         }
         /* 3K+ resolution (2560px and up) */
         @media (min-width: 2560px) {
@@ -1705,24 +1614,956 @@
             .about-desc { font-size: 26px; line-height: 1.8; }
             .about-divider { max-width: 860px; margin: 44px 0; }
             .about-right { max-width: 760px; }
-            .bridge-calc { padding: 54px 48px; border-radius: 34px; }
-            .bridge-calc-title { font-size: 38px; }
-            .bridge-header { margin-bottom: 34px; }
-            .bridge-field { padding: 28px 34px; border-radius: 22px; margin-bottom: 14px; }
-            .bridge-field-header { font-size: 18px; margin-bottom: 16px; }
-            .bridge-token-selector { padding: 12px 20px 12px 12px; font-size: 20px; border-radius: 28px; }
-            .bridge-token-icon { width: 38px; height: 38px; }
-            .bridge-field-amount { font-size: 38px; }
-            .bridge-swap-btn { width: 54px; height: 54px; border-radius: 16px; }
-            .bridge-swap-btn svg { width: 24px; height: 24px; }
-            .bridge-prompt { padding: 24px; font-size: 22px; margin-top: 28px; border-radius: 22px; }
-            .bridge-details { padding-top: 26px; margin-top: 28px; }
-            .bridge-detail-row { font-size: 18px; padding: 10px 0; }
-            .bridge-dropdown { min-width: 320px; padding: 12px; border-radius: 18px; }
-            .bridge-dropdown-search { padding: 12px 16px; font-size: 16px; border-radius: 12px; }
-            .bridge-dropdown-item { padding: 12px 14px; font-size: 18px; gap: 14px; }
-            .bridge-dropdown-item-icon { width: 40px; height: 40px; }
-            .bridge-mascot-area { display: flex; height: 240px; }
+            .converter { padding: 54px 44px; border-radius: 34px; }
+            .converter-title { font-size: 34px; }
+            .conv-field { padding: 26px 30px; border-radius: 22px; }
+            .conv-amount { font-size: 38px; }
+            .conv-select-icon { width: 38px; height: 38px; }
+            .conv-select-btn { font-size: 20px; padding: 10px 18px 10px 12px; }
+            .conv-arrow { width: 52px; height: 52px; }
+            .conv-rate { font-size: 18px; }
+            .conv-btn { padding: 18px; font-size: 18px; border-radius: 18px; }
+        }
+
+        /* ============================================
+           SECTION 3 — Get Started
+           ============================================ */
+        .get-started-section {
+            position: relative;
+            background: transparent;
+            padding: 80px 0 100px;
+            overflow: hidden;
+        }
+        .get-started-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle max(50vw, 420px) at 0% 0%, rgba(0, 190, 75, 0.18) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 100% 0%, rgba(0, 180, 75, 0.18) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 0% 100%, rgba(0, 190, 75, 0.24) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 100% 100%, rgba(0, 180, 75, 0.20) 0%, transparent 65%);
+            z-index: 0;
+        }
+        .get-started-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px 0 4%;
+        }
+        .gs-header { margin-bottom: 48px; }
+        .gs-heading {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 48px;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .gs-subtitle {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.55);
+            max-width: 600px;
+        }
+        .gs-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .gs-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .gs-row--featured { display: block; }
+        .gs-card {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            cursor: pointer;
+            height: 280px;
+            display: block;
+        }
+        .gs-card--featured {
+            height: 320px;
+            display: flex;
+            align-items: stretch;
+        }
+        .gs-card-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 18px;
+            pointer-events: none;
+        }
+        .gs-card--featured .gs-card-img { opacity: 0.6; }
+        .gs-card-overlay {
+            position: absolute;
+            left: 0; right: 0; bottom: 0;
+            height: 70%;
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 40%, transparent 100%);
+            border-radius: 0 0 18px 18px;
+            pointer-events: none;
+        }
+        .gs-card-content {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -60%);
+            padding: 24px 28px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+        }
+        .gs-card-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .gs-card-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: #fff;
+            text-shadow: 0 2px 16px rgba(0,0,0,0.7), 0 6px 32px rgba(0,0,0,0.4);
+        }
+        .gs-card-desc {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.9);
+            margin-top: 8px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+        }
+        .gs-card-content .gs-arrow { margin-top: 12px; }
+        .gs-arrow {
+            width: 32px; height: 32px; min-width: 32px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255,255,255,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s var(--ease-out), border-color 0.3s ease, background 0.3s ease;
+        }
+        .gs-arrow svg {
+            width: 16px; height: 16px;
+            stroke: #fff; fill: none;
+            stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+        }
+        .gs-featured-content {
+            position: absolute;
+            top: 50%; transform: translateY(-50%);
+            left: 5%; right: 45%;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .gs-featured-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 32px;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: #fff;
+        }
+        .gs-featured-desc {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.85);
+            max-width: 380px;
+        }
+        .gs-featured-cta {
+            display: inline-block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 10px 28px;
+            margin-top: 4px;
+            width: fit-content;
+        }
+        .gs-featured-panda {
+            position: absolute;
+            right: 2%; top: 50%;
+            transform: translateY(-50%);
+            height: 85%;
+            aspect-ratio: 1;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .gs-featured-panda video {
+            height: 100%; width: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 6px rgba(0, 210, 90, 0.35))
+                drop-shadow(0 0 14px rgba(0, 210, 90, 0.2))
+                drop-shadow(0 0 30px rgba(0, 210, 90, 0.1));
+        }
+        .gs-card:hover .gs-arrow {
+            transform: translateX(3px);
+            border-color: rgba(255,255,255,0.5);
+            background: rgba(255,255,255,0.08);
+        }
+        .gs-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            border: 1.5px solid rgba(0, 210, 90, 0.15);
+            pointer-events: none;
+            transition: border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+        }
+        .gs-card:hover::after {
+            border-color: rgba(0, 210, 90, 0.35);
+            box-shadow: inset 0 0 30px rgba(0, 210, 90, 0.06), 0 0 20px rgba(0, 210, 90, 0.08);
+        }
+        .gs-triangle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.25;
+        }
+        .gs-triangle img { width: 100%; height: 100%; object-fit: contain; }
+        .gs-triangle--1 {
+            width: 160px; height: 160px;
+            top: 8%; right: 6%;
+            transform: rotate(28deg);
+        }
+        .gs-triangle--2 {
+            width: 120px; height: 120px;
+            bottom: 12%; left: 3%;
+            transform: rotate(-15deg);
+        }
+
+        /* Get Started responsive */
+        @media (min-width: 2560px) {
+            .get-started-section { padding: 260px 0 220px; }
+            .get-started-inner { max-width: 2200px; padding: 0 3%; }
+            .gs-card--featured { height: 440px; }
+            .gs-card { height: 380px; }
+            .gs-featured-title { font-size: 52px; }
+            .gs-featured-desc { font-size: 22px; max-width: 560px; }
+            .gs-card-title { font-size: 54px; }
+            .gs-card-desc { font-size: 28px; }
+            .gs-featured-cta { font-size: 18px; padding: 14px 38px; }
+        }
+        @media (min-width: 2000px) and (max-width: 2559px) {
+            .get-started-section { padding: 200px 0 180px; }
+            .get-started-inner { max-width: 1800px; padding: 0 2%; }
+            .gs-card--featured { height: 370px; }
+            .gs-card { height: 320px; }
+            .gs-featured-title { font-size: 42px; }
+            .gs-featured-desc { font-size: 19px; max-width: 480px; }
+            .gs-card-title { font-size: 46px; }
+            .gs-card-desc { font-size: 26px; }
+        }
+        @media (min-width: 1600px) and (max-width: 1999px) {
+            .get-started-section { padding: 140px 0 120px; }
+            .get-started-inner { max-width: 1500px; }
+            .gs-card--featured { height: 340px; }
+            .gs-card { height: 300px; }
+            .gs-featured-title { font-size: 36px; }
+            .gs-card-title { font-size: 38px; }
+            .gs-card-desc { font-size: 22px; }
+        }
+        @media (min-width: 901px) and (max-width: 1199px) {
+            .get-started-section { padding: 100px 0 80px; }
+            .gs-card--featured { height: 280px; }
+            .gs-card { height: 250px; }
+            .gs-featured-title { font-size: 28px; }
+            .gs-featured-desc { font-size: 15px; max-width: 340px; }
+            .gs-card-title { font-size: 28px; }
+            .gs-card-desc { font-size: 16px; }
+            .gs-row { gap: 16px; }
+            .gs-grid { gap: 16px; }
+        }
+        @media (min-width: 769px) and (max-width: 900px) {
+            .get-started-section { padding: 90px 0 70px; }
+            .get-started-inner { max-width: 100%; padding: 0 5%; }
+            .gs-card--featured { height: 260px; }
+            .gs-card { height: 230px; }
+            .gs-featured-title { font-size: 26px; }
+            .gs-featured-desc { font-size: 14px; max-width: 300px; }
+            .gs-card-title { font-size: 24px; }
+            .gs-card-desc { font-size: 15px; }
+            .gs-row { gap: 14px; }
+            .gs-grid { gap: 14px; }
+        }
+        @media (min-width: 600px) and (max-width: 768px) {
+            .get-started-section { padding: 80px 0 60px; }
+            .get-started-inner { max-width: 100%; padding: 0 5%; }
+            .gs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+            .gs-row { display: contents; }
+            .gs-row--featured { display: contents; }
+            .gs-card { height: 220px; }
+            .gs-card--featured { height: 220px; display: block; }
+            .gs-featured-content { left: 4%; right: 38%; gap: 6px; }
+            .gs-featured-title { font-size: 22px; }
+            .gs-featured-desc { font-size: 14px; max-width: 170px; line-height: 1.35; }
+            .gs-card-title { font-size: 22px; }
+            .gs-card-desc { font-size: 14px; }
+            .gs-featured-panda { height: 50%; right: 1%; }
+            .gs-featured-cta { font-size: 10px; padding: 5px 14px; margin-top: 0; }
+        }
+        @media (min-width: 481px) and (max-width: 599px) {
+            .get-started-section { padding: 70px 0 50px; }
+            .get-started-inner { padding: 0 5%; }
+            .gs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .gs-row { display: contents; }
+            .gs-row--featured { display: contents; }
+            .gs-card { height: 200px; }
+            .gs-card--featured { height: 200px; display: block; }
+            .gs-featured-content { left: 4%; right: 38%; gap: 5px; }
+            .gs-featured-title { font-size: 20px; }
+            .gs-featured-desc { font-size: 13px; max-width: 150px; line-height: 1.35; }
+            .gs-card-title { font-size: 20px; }
+            .gs-card-desc { font-size: 13px; }
+            .gs-featured-panda { height: 50%; }
+            .gs-featured-cta { font-size: 10px; padding: 6px 14px; margin-top: 0; }
+        }
+        @media (max-width: 480px) {
+            .get-started-section { padding: 60px 0 40px; }
+            .get-started-inner { padding: 0 5%; }
+            .gs-card--featured { height: 180px; }
+            .gs-featured-content {
+                top: 50%; transform: translateY(-50%);
+                left: 5%; right: 40%;
+                gap: 6px;
+            }
+            .gs-featured-title { font-size: 15px; }
+            .gs-featured-desc { font-size: 10px; max-width: 100%; line-height: 1.3; }
+            .gs-card { height: 160px; }
+            .gs-row { grid-template-columns: 1fr; gap: 10px; }
+            .gs-grid { gap: 10px; }
+            .gs-card-title { font-size: 16px; }
+            .gs-card-desc { font-size: 10px; }
+            .gs-arrow { width: 24px; height: 24px; min-width: 24px; }
+            .gs-arrow svg { width: 12px; height: 12px; }
+            .gs-triangle { display: none; }
+            .gs-featured-panda { height: 55%; right: 2%; }
+            .gs-featured-cta { font-size: 10px; padding: 6px 14px; margin-top: 0; }
+            .gs-heading { font-size: 26px; }
+            .gs-subtitle { font-size: 14px; }
+            .gs-header { margin-bottom: 24px; }
+        }
+
+        /* ============================================
+           SECTION 4 — Why CryptoPanda (Features Carousel)
+           ============================================ */
+        .features-section {
+            position: relative;
+            background: transparent;
+            padding: 120px 0 80px;
+            overflow: hidden;
+        }
+        .features-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle max(50vw, 420px) at 0% 0%, rgba(0, 190, 75, 0.24) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 100% 0%, rgba(0, 180, 75, 0.20) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 0% 100%, rgba(0, 190, 75, 0.18) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 100% 100%, rgba(0, 180, 75, 0.18) 0%, transparent 65%);
+            z-index: 0;
+        }
+        .features-inner { position: relative; z-index: 1; max-width: 100%; margin: 0 auto; }
+        .features-header { text-align: center; margin-bottom: 60px; padding: 0 5%; }
+        .features-heading {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 48px;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: #fff;
+        }
+        .features-carousel {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 480px;
+            perspective: 1200px;
+        }
+        .features-track {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            height: 460px;
+            margin: 0 auto;
+        }
+        .feature-card {
+            position: absolute;
+            top: 0; left: 50%;
+            width: 340px;
+            aspect-ratio: 3 / 4;
+            background: #0a2e14;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: transform 0.7s var(--ease-out), opacity 0.7s var(--ease-out), filter 0.7s var(--ease-out);
+            transform-origin: center center;
+            will-change: transform, opacity;
+        }
+        .feature-card[data-pos="center"] { transform: translateX(-50%) translateZ(0) scale(1); opacity: 1; z-index: 5; filter: brightness(1); }
+        .feature-card[data-pos="left"] { transform: translateX(calc(-50% - 370px)) translateZ(-80px) scale(0.88); opacity: 0.7; z-index: 3; filter: brightness(0.6); cursor: pointer; }
+        .feature-card[data-pos="right"] { transform: translateX(calc(-50% + 370px)) translateZ(-80px) scale(0.88); opacity: 0.7; z-index: 3; filter: brightness(0.6); cursor: pointer; }
+        .feature-card[data-pos="far-left"] { transform: translateX(calc(-50% - 700px)) translateZ(-160px) scale(0.75); opacity: 0; z-index: 1; filter: brightness(0.3); pointer-events: none; }
+        .feature-card[data-pos="far-right"] { transform: translateX(calc(-50% + 700px)) translateZ(-160px) scale(0.75); opacity: 0; z-index: 1; filter: brightness(0.3); pointer-events: none; }
+        .feature-card[data-pos="hidden"] { transform: translateX(-50%) translateZ(-200px) scale(0.6); opacity: 0; z-index: 0; pointer-events: none; }
+        .feature-card-img-wrap { position: absolute; inset: 0; overflow: hidden; border-radius: 20px; }
+        .feature-card-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+        .feature-card-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -55%); width: 95%; height: auto; pointer-events: none; filter: drop-shadow(0 0 20px rgba(255,255,255,0.15)); }
+        .feature-card-body {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 22px 24px 26px;
+            background: linear-gradient(to top, rgba(4,16,8,0.9) 0%, rgba(4,16,8,0.6) 45%, transparent 100%);
+            border-radius: 0 0 20px 20px;
+            z-index: 2;
+        }
+        .feature-card-title { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.3; color: #fff; margin-bottom: 6px; }
+        .feature-card-desc { font-family: 'Poppins', sans-serif; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.6); }
+        .features-arc {
+            position: absolute; bottom: -200px; left: 50%; transform: translateX(-50%);
+            width: 900px; height: 400px; border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(0, 210, 90, 0.10) 0%, rgba(0, 180, 75, 0.04) 40%, transparent 70%);
+            pointer-events: none; z-index: 0;
+        }
+        .features-arc::before {
+            content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 700px; height: 350px; border-radius: 50%;
+            border-top: 2px solid rgba(0, 210, 90, 0.12); pointer-events: none;
+        }
+        .features-arc::after {
+            content: ''; position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+            width: 500px; height: 280px; border-radius: 50%;
+            border-top: 1px solid rgba(0, 210, 90, 0.08); pointer-events: none;
+        }
+        .features-sparkle { position: absolute; border-radius: 50%; pointer-events: none; z-index: 0; }
+        .features-sparkle--1 { width: 3px; height: 3px; background: rgba(0,210,90,0.4); top: 25%; left: 15%; }
+        .features-sparkle--2 { width: 2px; height: 2px; background: rgba(0,180,75,0.5); top: 35%; right: 12%; }
+        .features-sparkle--3 { width: 4px; height: 4px; background: rgba(20,241,149,0.3); bottom: 30%; left: 20%; }
+        .features-sparkle--4 { width: 2px; height: 2px; background: rgba(0,210,90,0.4); bottom: 25%; right: 18%; }
+        .features-sparkle--5 { width: 3px; height: 3px; background: rgba(0,190,75,0.35); top: 45%; left: 8%; }
+        .features-sparkle--6 { width: 2px; height: 2px; background: rgba(20,241,149,0.3); top: 50%; right: 6%; }
+        .features-arrow {
+            position: absolute; top: 50%; transform: translateY(-50%); z-index: 20;
+            width: 48px; height: 48px; border-radius: 50%;
+            border: 1.5px solid rgba(255,255,255,0.12);
+            background: rgba(6, 12, 10, 0.6);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s var(--ease-out);
+            padding: 0;
+        }
+        .features-arrow:hover, .features-arrow.glow { border-color: rgba(0, 210, 90, 0.4); background: rgba(0, 210, 90, 0.08); }
+        .features-arrow.glow svg { stroke: #14f195; }
+        .features-arrow:active { transform: translateY(-50%) scale(0.92); }
+        .features-arrow svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.3s ease; }
+        .features-arrow:hover svg { stroke: #14f195; }
+        .features-arrow--left { left: max(2%, calc(50% - 590px)); }
+        .features-arrow--right { right: max(2%, calc(50% - 590px)); }
+        .features-dots { display: flex; justify-content: center; gap: 10px; margin-top: 40px; position: relative; z-index: 2; }
+        .features-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            background: rgba(255,255,255,0.15); border: none; cursor: pointer; padding: 0;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+        .features-dot:hover { background: rgba(255,255,255,0.3); }
+        .features-dot.active { background: #14f195; transform: scale(1.2); }
+
+        /* Features responsive */
+        @media (min-width: 2560px) {
+            .features-section { padding: 260px 0 180px; }
+            .features-heading { font-size: 64px; }
+            .feature-card { width: 560px; }
+            .features-track { height: 760px; max-width: 2200px; }
+            .features-carousel { min-height: 760px; }
+            .feature-card[data-pos="left"] { transform: translateX(calc(-50% - 600px)) translateZ(-80px) scale(0.88); }
+            .feature-card[data-pos="right"] { transform: translateX(calc(-50% + 600px)) translateZ(-80px) scale(0.88); }
+            .feature-card-title { font-size: 26px; }
+            .feature-card-desc { font-size: 19px; }
+            .feature-card-body { padding: 32px 36px 38px; }
+            .features-arrow--left { left: calc(50% - 960px); }
+            .features-arrow--right { right: calc(50% - 960px); }
+        }
+        @media (min-width: 2000px) and (max-width: 2559px) {
+            .features-section { padding: 200px 0 140px; }
+            .features-heading { font-size: 58px; }
+            .feature-card { width: 580px; }
+            .features-track { max-width: 2000px; height: 800px; }
+            .features-carousel { min-height: 800px; }
+            .feature-card[data-pos="left"] { transform: translateX(calc(-50% - 620px)) translateZ(-80px) scale(0.88); }
+            .feature-card[data-pos="right"] { transform: translateX(calc(-50% + 620px)) translateZ(-80px) scale(0.88); }
+            .feature-card-title { font-size: 24px; }
+            .feature-card-desc { font-size: 17px; }
+        }
+        @media (min-width: 1600px) and (max-width: 1999px) {
+            .features-section { padding: 140px 0 100px; }
+            .feature-card { width: 450px; }
+            .features-track { max-width: 1500px; height: 620px; }
+            .features-carousel { min-height: 620px; }
+            .feature-card[data-pos="left"] { transform: translateX(calc(-50% - 480px)) translateZ(-70px) scale(0.88); }
+            .feature-card[data-pos="right"] { transform: translateX(calc(-50% + 480px)) translateZ(-70px) scale(0.88); }
+            .feature-card-title { font-size: 20px; }
+            .feature-card-desc { font-size: 15px; }
+        }
+        @media (min-width: 1200px) and (max-width: 1599px) {
+            .features-section { padding: 120px 0 80px; }
+            .features-heading { font-size: 42px; }
+        }
+        @media (min-width: 901px) and (max-width: 1199px) {
+            .features-section { padding: 100px 0 60px; }
+            .features-heading { font-size: 36px; }
+            .feature-card { width: 290px; }
+            .features-track { height: 400px; }
+            .features-carousel { min-height: 400px; }
+            .feature-card[data-pos="left"] { transform: translateX(calc(-50% - 310px)) translateZ(-60px) scale(0.85); }
+            .feature-card[data-pos="right"] { transform: translateX(calc(-50% + 310px)) translateZ(-60px) scale(0.85); }
+            .features-arrow { width: 42px; height: 42px; }
+            .features-arrow svg { width: 18px; height: 18px; }
+        }
+        @media (min-width: 769px) and (max-width: 900px) {
+            .features-section { padding: 90px 0 50px; }
+            .features-heading { font-size: 32px; }
+            .feature-card { width: 250px; }
+            .features-track { height: 380px; }
+            .features-carousel { min-height: 380px; }
+            .feature-card[data-pos="left"] { transform: translateX(calc(-50% - 260px)) translateZ(-50px) scale(0.83); }
+            .feature-card[data-pos="right"] { transform: translateX(calc(-50% + 260px)) translateZ(-50px) scale(0.83); }
+            .features-arrow { width: 38px; height: 38px; }
+            .features-arrow--left { left: 2%; }
+            .features-arrow--right { right: 2%; }
+        }
+        @media (min-width: 600px) and (max-width: 768px) {
+            .features-section { padding: 80px 0 40px; }
+            .features-heading { font-size: 30px; }
+            .feature-card { width: 220px; }
+            .features-track { height: 350px; }
+            .features-carousel { min-height: 350px; }
+            .feature-card[data-pos="left"] { transform: translateX(calc(-50% - 230px)) translateZ(-50px) scale(0.82); opacity: 0.6; }
+            .feature-card[data-pos="right"] { transform: translateX(calc(-50% + 230px)) translateZ(-50px) scale(0.82); opacity: 0.6; }
+            .features-arrow { width: 34px; height: 34px; }
+            .features-arrow--left { left: 3%; }
+            .features-arrow--right { right: 3%; }
+        }
+        @media (min-width: 481px) and (max-width: 599px) {
+            .features-section { padding: 70px 0 35px; }
+            .features-heading { font-size: 28px; }
+            .feature-card { width: 190px; border-radius: 14px; }
+            .features-track { height: 320px; }
+            .features-carousel { min-height: 320px; }
+            .feature-card[data-pos="left"] { transform: translateX(calc(-50% - 185px)) translateZ(-40px) scale(0.8); opacity: 0.5; }
+            .feature-card[data-pos="right"] { transform: translateX(calc(-50% + 185px)) translateZ(-40px) scale(0.8); opacity: 0.5; }
+            .features-arrow { width: 30px; height: 30px; }
+            .features-arrow--left { left: 3%; }
+            .features-arrow--right { right: 3%; }
+            .features-dots { margin-top: 24px; }
+            .features-dot { width: 8px; height: 8px; }
+        }
+        @media (max-width: 480px) {
+            .features-section { padding: 60px 0 30px; }
+            .features-heading { font-size: 24px; }
+            .feature-card { width: 170px; border-radius: 12px; }
+            .features-track { height: 290px; }
+            .features-carousel { min-height: 290px; }
+            .feature-card[data-pos="left"] { transform: translateX(calc(-50% - 160px)) translateZ(-40px) scale(0.78); opacity: 0.4; }
+            .feature-card[data-pos="right"] { transform: translateX(calc(-50% + 160px)) translateZ(-40px) scale(0.78); opacity: 0.4; }
+            .features-arrow { width: 28px; height: 28px; }
+            .features-arrow svg { width: 12px; height: 12px; }
+            .features-arrow--left { left: 3%; }
+            .features-arrow--right { right: 3%; }
+            .features-dots { margin-top: 20px; }
+            .features-dot { width: 7px; height: 7px; }
+        }
+
+        /* ============================================
+           SECTION 5 — Featured Events
+           ============================================ */
+        .campaign-section {
+            position: relative;
+            background: transparent;
+            padding: 120px 0 100px;
+            overflow: hidden;
+        }
+        .campaign-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle max(50vw, 420px) at 0% 0%, rgba(0, 190, 75, 0.18) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 100% 0%, rgba(0, 180, 75, 0.18) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 0% 100%, rgba(0, 190, 75, 0.18) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 100% 100%, rgba(0, 180, 75, 0.18) 0%, transparent 65%);
+            z-index: 0;
+        }
+        .campaign-inner { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 0 5%; }
+        .campaign-header { display: flex; align-items: baseline; gap: 18px; margin-bottom: 48px; }
+        .campaign-heading { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 42px; line-height: 1.1; letter-spacing: -0.02em; color: #fff; }
+        .campaign-link { font-family: 'Poppins', sans-serif; font-size: 15px; color: rgba(255,255,255,0.45); transition: color 0.3s ease; }
+        .campaign-link:hover { color: #14f195; }
+        .campaign-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .campaign-arc {
+            position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+            width: 900px; height: 400px; border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(0, 210, 90, 0.10) 0%, rgba(0, 180, 75, 0.04) 40%, transparent 70%);
+            pointer-events: none; z-index: 0;
+        }
+        .campaign-arc::before { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 700px; height: 350px; border-radius: 50%; border-bottom: 2px solid rgba(0, 210, 90, 0.12); pointer-events: none; }
+        .event-card {
+            background: linear-gradient(160deg, rgba(10, 24, 16, 0.95) 0%, rgba(6, 14, 10, 0.98) 100%);
+            border-radius: 18px; overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: border-color 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+            text-decoration: none; display: block;
+        }
+        .event-card:hover { border-color: rgba(0, 210, 90, 0.2); transform: translateY(-4px); }
+        .event-img-wrap { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; }
+        .event-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-out); }
+        .event-card:hover .event-img-wrap img { transform: scale(1.05); }
+        .event-badge {
+            position: absolute; top: 14px; left: 14px;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 16px; border-radius: 10px;
+            font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 600;
+            letter-spacing: 0.04em; text-transform: uppercase; z-index: 2; color: #fff;
+        }
+        .event-badge--upcoming { background: linear-gradient(100deg, #084c2a, #063a24, #04301c); border: 1.5px solid #18d068; }
+        .event-badge--ongoing { background: linear-gradient(100deg, #084c2a, #063a24, #04301c); border: 1.5px solid #14f195; }
+        .event-badge--past { background: linear-gradient(100deg, #2a2a32, #222228, #1a1a20); border: 1.5px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.6); }
+        .event-body { padding: 20px 22px 24px; }
+        .event-prize { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .event-prize-icon { font-size: 16px; }
+        .event-prize-amount { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 22px; color: #14f195; }
+        .event-prize-label { font-family: 'Poppins', sans-serif; font-size: 13px; color: rgba(255,255,255,0.4); }
+        .event-location { font-family: 'Poppins', sans-serif; font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 12px; }
+        .event-location::before { content: '📍'; font-size: 12px; margin-right: 5px; }
+        .event-title { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.25; color: #fff; margin-bottom: 8px; }
+        .event-date { font-family: 'Poppins', sans-serif; font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 18px; }
+        .event-cta {
+            position: relative; display: inline-block; font-family: 'Poppins', sans-serif;
+            font-size: 14px; font-weight: 600; padding: 10px 28px; border-radius: 10px;
+            border: none; color: #fff; background: linear-gradient(100deg, #084c2a, #084830, #04301c);
+            cursor: pointer; z-index: 0; transition: transform 200ms ease;
+        }
+        .event-cta::before { content: ''; position: absolute; inset: -2px; border-radius: 12px; background: linear-gradient(100deg, #18d068, #18c878, #10a050, #088838, #10a050, #18d068); background-size: 200% 100%; z-index: -2; transition: background-position 0.8s ease; }
+        .event-cta::after { content: ''; position: absolute; inset: 0; border-radius: 10px; background: linear-gradient(100deg, #084c2a, #084830, #063a24, #04301c, #063a24, #084c2a); background-size: 200% 100%; z-index: -1; transition: background-position 0.8s ease; }
+        .event-cta:hover::before, .event-cta:hover::after { background-position: 100% 50%; }
+        .event-cta--grey { background: linear-gradient(100deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03)); }
+        .event-cta--grey::before { background: linear-gradient(100deg, rgba(255,255,255,0.2), rgba(255,255,255,0.12), rgba(255,255,255,0.08), rgba(255,255,255,0.12), rgba(255,255,255,0.2)); background-size: 200% 100%; }
+        .event-cta--grey::after { background: linear-gradient(100deg, #1a1a22, #18181f, #151518, #18181f, #1a1a22); background-size: 200% 100%; }
+        .event-closing { font-family: 'Poppins', sans-serif; font-size: 12px; color: #14f195; margin-top: 10px; opacity: 0.7; }
+
+        @media (max-width: 768px) {
+            .campaign-section { padding: 80px 0 60px; }
+            .campaign-heading { font-size: 30px; }
+            .campaign-header { margin-bottom: 32px; }
+            .campaign-grid { grid-template-columns: 1fr; gap: 20px; max-width: 480px; margin: 0 auto; }
+        }
+        @media (max-width: 480px) {
+            .campaign-section { padding: 60px 0 40px; }
+            .campaign-heading { font-size: 26px; }
+            .campaign-header { margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
+            .event-card { border-radius: 14px; }
+        }
+
+        /* ============================================
+           SECTION 6 — FAQ
+           ============================================ */
+        .faq-section {
+            position: relative;
+            background: transparent;
+            padding: 120px 0 100px;
+            overflow: hidden;
+        }
+        .faq-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle max(50vw, 420px) at 0% 0%, rgba(0, 190, 75, 0.18) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 100% 0%, rgba(0, 180, 75, 0.18) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 0% 100%, rgba(0, 190, 75, 0.18) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 100% 100%, rgba(0, 180, 75, 0.18) 0%, transparent 65%);
+            z-index: 0;
+        }
+        .faq-inner { position: relative; z-index: 1; max-width: 72vw; margin: 0 auto; padding: 0 5%; }
+        .faq-header { text-align: center; margin-bottom: 48px; }
+        .faq-heading { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 48px; line-height: 1.1; letter-spacing: -0.03em; color: #fff; }
+        .faq-heading-accent { font-family: 'Poppins', sans-serif; font-style: italic; font-weight: 700; color: #00c853; }
+        .faq-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 48px; flex-wrap: wrap; }
+        .faq-tab {
+            padding: 10px 22px; border-radius: 8px;
+            font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500;
+            color: rgba(255,255,255,0.6); background: transparent;
+            border: 1px solid rgba(255,255,255,0.12); cursor: pointer;
+            transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+        }
+        .faq-tab:hover { color: rgba(255,255,255,0.85); border-color: rgba(255,255,255,0.2); }
+        .faq-tab.active { background: #00c853; color: #fff; border-color: #00c853; font-weight: 600; }
+        .faq-panel { display: none; }
+        .faq-panel.active { display: block; }
+        .faq-item {
+            border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;
+            margin-bottom: 12px; background: rgba(255,255,255,0.03);
+            overflow: hidden; transition: border-color 0.25s ease, background 0.25s ease;
+        }
+        .faq-item:hover { border-color: rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); }
+        .faq-trigger {
+            width: 100%; display: flex; align-items: center; justify-content: space-between;
+            padding: 20px 24px; font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 500;
+            color: rgba(255,255,255,0.85); background: none; border: none; cursor: pointer; text-align: left; gap: 16px;
+        }
+        .faq-trigger:hover { color: #fff; }
+        .faq-plus { flex-shrink: 0; color: rgba(255,255,255,0.4); transition: transform 0.3s var(--ease-out), color 0.25s ease; }
+        .faq-item.open .faq-plus { transform: rotate(45deg); color: #00c853; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s var(--ease-out), padding 0.35s var(--ease-out); padding: 0 24px; }
+        .faq-item.open .faq-answer { max-height: 300px; padding: 0 24px 20px; }
+        .faq-answer p { font-family: 'Poppins', sans-serif; font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.55); }
+
+        @media (max-width: 768px) {
+            .faq-section { padding: 80px 0 60px; }
+            .faq-heading { font-size: 36px; }
+            .faq-trigger { padding: 18px 20px; font-size: 15px; }
+        }
+        @media (max-width: 480px) {
+            .faq-section { padding: 60px 0 40px; }
+            .faq-heading { font-size: 30px; }
+            .faq-header { margin-bottom: 32px; }
+            .faq-tabs { gap: 8px; margin-bottom: 32px; }
+            .faq-tab { padding: 8px 16px; font-size: 13px; }
+            .faq-trigger { padding: 16px 16px; font-size: 14px; }
+            .faq-item { border-radius: 10px; margin-bottom: 10px; }
+        }
+
+        /* ============================================
+           FINAL CTA SECTION
+           ============================================ */
+        .final-cta-section {
+            position: relative;
+            background: transparent;
+            padding: 80px 0 140px;
+            overflow: hidden;
+        }
+        .final-cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle max(50vw, 420px) at 0% 0%, rgba(0, 190, 75, 0.18) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 100% 0%, rgba(0, 180, 75, 0.18) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 0% 100%, rgba(0, 190, 75, 0.18) 0%, transparent 65%),
+                radial-gradient(circle max(50vw, 420px) at 100% 100%, rgba(0, 180, 75, 0.18) 0%, transparent 65%);
+            z-index: 0;
+        }
+        .final-cta-banner {
+            position: relative;
+            z-index: 1;
+            width: min(calc(100vw - 32px), clamp(600px, 60vw, 960px));
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(262deg, #00c853 4%, #0a6e2e 45%, #003d15 96%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            min-height: 220px;
+        }
+        .final-cta-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle 600px at 0% 50%, rgba(0, 200, 83, 0.25) 0%, transparent 70%),
+                radial-gradient(circle 400px at 100% 0%, rgba(0, 255, 120, 0.12) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .final-cta-panda {
+            flex: 0 0 40%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0 20px 30px;
+            position: relative;
+            z-index: 2;
+        }
+        .final-cta-panda video {
+            width: clamp(200px, 18vw, 300px);
+            height: clamp(200px, 18vw, 300px);
+            object-fit: contain;
+            filter: drop-shadow(0 0 6px rgba(0, 210, 90, 0.35))
+                drop-shadow(0 0 14px rgba(0, 210, 90, 0.2))
+                drop-shadow(0 0 30px rgba(0, 210, 90, 0.1));
+        }
+        .final-cta-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 16px;
+            padding: 18px 40px 28px 0;
+            text-align: left;
+            position: relative;
+            z-index: 2;
+        }
+        .final-cta-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: clamp(24px, 2.5vw, 34px);
+            line-height: 1.2;
+            letter-spacing: -0.03em;
+            color: #fff;
+            margin-top: -10px;
+        }
+        .final-cta-title strong {
+            font-weight: 800;
+        }
+        .final-cta-form {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 460px;
+            gap: 12px;
+        }
+        .final-cta-input {
+            flex: 1;
+            min-width: 240px;
+            max-width: 400px;
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.18);
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            color: #fff;
+            outline: none;
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+        .final-cta-input::placeholder { color: rgba(255,255,255,0.6); }
+        .final-cta-input:hover { border-color: rgba(255,255,255,0.5); }
+        .final-cta-input:focus { border-color: #fff; background: rgba(255,255,255,0.2); }
+        .final-cta-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 28px;
+            border-radius: 12px;
+            background: #0a4b24;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            border: 1.5px solid rgba(255,255,255,0.16);
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 0.25s var(--ease-out), border-color 0.25s ease;
+            z-index: 1;
+        }
+        .final-cta-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #0f612d 0%, #0a4b24 50%, #053115 100%);
+            z-index: -1;
+        }
+        .final-cta-btn:hover { border-color: rgba(255,255,255,0.25); transform: translateY(-1px); }
+        .final-cta-btn:active { transform: scale(0.97); }
+        .final-cta-btn svg { width: 18px; height: 18px; transition: transform 0.25s ease; }
+        .final-cta-btn:hover svg { transform: translateX(3px); }
+
+        /* Partners strip */
+        .partners-strip {
+            max-width: 60vw;
+            margin: 60px auto 0;
+            position: relative;
+            z-index: 1;
+        }
+        .partners-label {
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            margin-bottom: 32px;
+        }
+        .partners-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 56px;
+            flex-wrap: wrap;
+        }
+        .partners-row a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0.55;
+            transition: opacity 0.25s ease;
+            text-decoration: none;
+        }
+        .partners-row a:hover { opacity: 0.9; }
+        .partners-row .partner-icon { height: 42px; width: 42px; flex-shrink: 0; }
+        .partners-row .partner-icon-wide { height: 42px; width: auto; flex-shrink: 0; }
+        .partners-row .partner-logo-dark-text { filter: invert(1) hue-rotate(180deg); }
+        .partner-text-logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: #fff;
+            letter-spacing: -0.01em;
+            line-height: 1;
+        }
+
+        /* Final CTA responsive */
+        @media (max-width: 1200px) {
+            .final-cta-banner { width: min(calc(100vw - 48px), 90vw); gap: 20px; }
+            .final-cta-panda { flex: 0 0 40%; padding: 20px 0 20px 20px; }
+            .final-cta-content { padding: 30px 30px 30px 0; }
+        }
+        @media (max-width: 900px) {
+            .final-cta-banner { width: min(calc(100vw - 40px), 90vw); flex-direction: column; min-height: auto; }
+            .final-cta-panda { flex: none; padding: 30px 30px 0; }
+            .final-cta-panda video { width: 200px; height: 200px; }
+            .final-cta-content { padding: 14px 36px 40px; align-items: center; text-align: center; }
+            .final-cta-form { justify-content: center; }
+            .partners-strip { max-width: 90vw; margin-top: 40px; }
+            .partners-row { gap: 36px; }
+            .partner-text-logo { font-size: 18px; }
+        }
+        @media (max-width: 480px) {
+            .final-cta-section { padding: 40px 0 80px; }
+            .final-cta-banner { width: min(calc(100vw - 24px), 90vw); border-radius: 16px; gap: 0; }
+            .final-cta-panda { padding: 28px 20px 0; }
+            .final-cta-panda video { width: 160px; height: 160px; }
+            .final-cta-content { padding: 16px 20px 36px; gap: 16px; }
+            .final-cta-title { font-size: 26px; }
+            .final-cta-input { min-width: 100%; max-width: 100%; padding: 12px 20px; font-size: 14px; }
+            .final-cta-form { gap: 10px; flex-direction: column; }
+            .final-cta-btn { width: 100%; justify-content: center; }
+            .partners-strip { margin-top: 28px; max-width: 92vw; }
+            .partners-row { gap: 20px 28px; }
+            .partner-text-logo { font-size: 13px; }
         }
 
     </style>
@@ -1733,14 +2574,12 @@
     <header id="site-header" class="site-header">
         <nav class="nav-container">
             <a href="/" class="nav-brand">
-                <img src="assets/images/Panda Logo.svg" alt="CryptoPanda" class="nav-logo">
-                <span class="nav-brand-text">CryptoPanda</span>
+                <img src="assets/images/logo.svg" alt="CryptoPanda" class="nav-logo">
             </a>
             <ul class="nav-links">
-                <li><a href="#trade" class="nav-link">Trade</a></li>
-                <li><a href="#earn" class="nav-link">Earn</a></li>
-                <li><a href="#win" class="nav-link">Win</a></li>
-                <li><a href="#nft" class="nav-link">NFT</a></li>
+                <li><a href="news.html" class="nav-link">News</a></li>
+                <li><a href="campaign.html" class="nav-link">Campaign</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
             </ul>
             <div class="nav-actions">
                 <a href="https://cryptopanda.app/" class="lang-selector" aria-label="日本語に切替">
@@ -1751,7 +2590,8 @@
                     </svg>
                     JA
                 </a>
-                <a href="#connect" class="btn btn--primary">Connect Wallet</a>
+                <a href="login.html" class="btn btn--primary">Log in</a>
+                <a href="signup.html" class="btn btn--primary">Sign up</a>
             </div>
             <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
                 <span></span><span></span><span></span>
@@ -1763,10 +2603,9 @@
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
         <div class="mobile-menu-panel">
             <ul class="mobile-nav-links">
-                <li><a href="#trade">Trade</a></li>
-                <li><a href="#earn">Earn</a></li>
-                <li><a href="#win">Win</a></li>
-                <li><a href="#nft">NFT</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="campaign.html">Campaign</a></li>
+                <li><a href="#faq">FAQ</a></li>
             </ul>
             <div class="mobile-nav-actions">
                 <a href="https://cryptopanda.app/" class="lang-selector" aria-label="日本語に切替">
@@ -1777,7 +2616,8 @@
                     </svg>
                     JA
                 </a>
-                <a href="#connect" class="btn btn--primary">Connect Wallet</a>
+                <a href="login.html" class="btn btn--primary">Log in</a>
+                <a href="signup.html" class="btn btn--primary">Sign up</a>
             </div>
         </div>
     </nav>
@@ -1798,17 +2638,16 @@
                     Trade directly with real people — no middlemen, no surprises. Buy crypto with your local bank. Sell crypto for cash.
                 </p>
                 <div class="hero-ctas">
-                    <a href="#login" class="hero-cta-login"><span>Log in</span></a>
-                    <a href="#signup" class="hero-cta-signup"><span>Sign up</span></a>
+                    <a href="login.html" class="hero-cta-login"><span>Log in</span></a>
+                    <a href="signup.html" class="hero-cta-signup"><span>Sign up</span></a>
                 </div>
             </div>
 
             <!-- Panda mascot video (chroma key) -->
             <div class="hero-mascot-area">
-                <video id="pandaVideo" autoplay loop muted playsinline>
-                    <source src="assets/videos/First.mp4" type="video/mp4">
+                <video autoplay loop muted playsinline>
+                    <source src="assets/videos/First-transparent.webm" type="video/webm">
                 </video>
-                <canvas id="pandaCanvas"></canvas>
             </div>
         </div>
 
@@ -1866,105 +2705,433 @@
                     CryptoPanda is a peer-to-peer exchange platform that lets you convert your local currency into USDT and other cryptocurrencies — instantly, with <strong>zero platform fees</strong>. No banks, no brokers. Just you, a verified trader, and escrow-protected settlement in under 30 minutes. Trusted by global users. <strong>Secured by Fireblocks</strong>.
                 </p>
                 <hr class="about-divider">
-                <a href="#learn" class="btn btn--primary">Learn more</a>
+                <a href="#learn" class="btn btn--primary">Launch app</a>
             </div>
 
-            <!-- Right — Bridge Calculator -->
+            <!-- Right — Fiat → Crypto Converter -->
             <div class="about-right">
-                <div class="bridge-calc" id="bridgeCalc">
-                    <div class="bridge-header">
-                        <h3 class="bridge-calc-title">Bridge<br>Your<br>Crypto</h3>
-                        <!-- Bridge panda mascot video (chroma key) -->
-                        <div class="bridge-mascot-area">
-                            <video id="bridgePandaVideo" autoplay loop muted playsinline>
-                                <source src="assets/videos/Second.webm" type="video/webm">
-                                <source src="assets/videos/Second.mp4" type="video/mp4">
+                <div class="converter" id="converter">
+                    <h3 class="converter-title">Convert to Crypto</h3>
+
+                    <!-- Fiat section -->
+                    <div class="conv-field" id="fiatField">
+                        <div class="conv-field-label">Fiat Currency</div>
+                        <div class="conv-field-body">
+                            <div class="conv-select-wrap">
+                                <button class="conv-select-btn" id="fiatSelectBtn" type="button">
+                                    <span class="conv-select-icon" id="fiatIcon" style="background:#2e7d32">$</span>
+                                    <span id="fiatName">USD</span>
+                                    <svg class="conv-select-chevron" viewBox="0 0 10 10" fill="none"><path d="M2.5 4L5 6.5L7.5 4" stroke="currentColor" stroke-width="1.5"/></svg>
+                                </button>
+                                <div class="conv-dropdown" id="fiatDropdown"></div>
+                            </div>
+                            <div>
+                                <input class="conv-amount" id="fiatAmount" type="text" placeholder="0.00" inputmode="decimal" autocomplete="off">
+                                <div class="conv-amount-sub" id="fiatSub"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Arrow divider -->
+                    <div class="conv-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14"/>
+                            <path d="M19 12l-7 7-7-7"/>
+                        </svg>
+                    </div>
+
+                    <!-- Crypto section -->
+                    <div class="conv-field" id="cryptoField">
+                        <div class="conv-field-label">Cryptocurrency</div>
+                        <div class="conv-field-body">
+                            <div class="conv-select-wrap">
+                                <button class="conv-select-btn" id="cryptoSelectBtn" type="button">
+                                    <span class="conv-select-icon" id="cryptoIcon" style="background:#f7931a"><img src="https://assets.coingecko.com/coins/images/1/small/bitcoin.png" alt="BTC"></span>
+                                    <span id="cryptoName">BTC</span>
+                                    <svg class="conv-select-chevron" viewBox="0 0 10 10" fill="none"><path d="M2.5 4L5 6.5L7.5 4" stroke="currentColor" stroke-width="1.5"/></svg>
+                                </button>
+                                <div class="conv-dropdown" id="cryptoDropdown"></div>
+                            </div>
+                            <div>
+                                <input class="conv-amount" id="cryptoAmount" type="text" placeholder="0.00" readonly>
+                                <div class="conv-amount-sub" id="cryptoSub"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rate display -->
+                    <div class="conv-rate" id="convRate"></div>
+
+                    <!-- Convert button -->
+                    <button class="conv-btn" type="button">Convert Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 3 — Get Started ===== -->
+    <section class="get-started-section" id="get-started">
+        <div class="gs-triangle gs-triangle--1">
+            <img src="assets/images/triangle-green.webp" alt="" loading="lazy">
+        </div>
+        <div class="gs-triangle gs-triangle--2">
+            <img src="assets/images/triangle-green.webp" alt="" loading="lazy">
+        </div>
+        <div class="get-started-inner">
+            <div class="gs-header">
+                <h2 class="gs-heading">Get started.</h2>
+                <p class="gs-subtitle">Use CryptoPanda to buy, sell, and bridge digital assets with a simple and secure experience.</p>
+            </div>
+            <div class="gs-grid">
+                <!-- Featured card on top -->
+                <div class="gs-row gs-row--featured">
+                    <div class="gs-card gs-card--featured">
+                        <img class="gs-card-img" src="assets/images/get-started/trading-card.svg" alt="Start Trading" loading="lazy">
+                        <div class="gs-card-overlay"></div>
+                        <div class="gs-featured-content">
+                            <h3 class="gs-featured-title">Start Lending</h3>
+                            <p class="gs-featured-desc">Swap, bridge, and earn across multiple chains — fast with low fees.</p>
+                            <a href="#" class="btn btn--primary gs-featured-cta">Launch App</a>
+                        </div>
+                        <div class="gs-featured-panda">
+                            <video autoplay loop muted playsinline>
+                                <source src="assets/videos/Second-transparent.webm" type="video/webm">
                             </video>
                         </div>
                     </div>
-
-                    <!-- FROM field -->
-                    <div class="bridge-field" id="bridgeFromField">
-                        <div class="bridge-field-header">
-                            <span>From</span>
+                </div>
+                <!-- 3 Step cards below -->
+                <div class="gs-row">
+                    <a href="signup.html" class="gs-card" tabindex="0">
+                        <img class="gs-card-img" src="assets/images/get-started/signup-card.svg" alt="Sign Up" loading="lazy">
+                        <div class="gs-card-overlay"></div>
+                        <div class="gs-card-content">
+                            <div class="gs-card-info">
+                                <h3 class="gs-card-title">Sign Up</h3>
+                                <p class="gs-card-desc">Create your account & verify your identity.</p>
+                            </div>
+                            <span class="gs-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
                         </div>
-                        <div class="bridge-field-body">
-                            <div class="bridge-token-wrap">
-                                <button class="bridge-token-selector" id="fromTokenBtn" type="button">
-                                    <span class="bridge-token-icon" id="fromTokenIcon" style="background:#627eea">
-                                        <img src="https://assets.coingecko.com/coins/images/279/small/ethereum.png" alt="ETH">
-                                    </span>
-                                    <span id="fromTokenName">ETH</span>
-                                    <svg class="bridge-token-chevron" viewBox="0 0 10 10" fill="none"><path d="M2.5 4L5 6.5L7.5 4" stroke="currentColor" stroke-width="1.5"/></svg>
-                                </button>
-                                <div class="bridge-dropdown" id="fromDropdown">
-                                    <input class="bridge-dropdown-search" type="text" placeholder="Search token..." id="fromSearch">
-                                    <div class="bridge-dropdown-list" id="fromDropdownList"></div>
-                                </div>
+                    </a>
+                    <a href="#" class="gs-card" tabindex="0">
+                        <img class="gs-card-img" src="assets/images/get-started/choose-card.svg" alt="Choose" loading="lazy">
+                        <div class="gs-card-overlay"></div>
+                        <div class="gs-card-content">
+                            <div class="gs-card-info">
+                                <h3 class="gs-card-title">Select</h3>
+                                <p class="gs-card-desc">Pick your crypto asset & set the amount.</p>
                             </div>
-                            <div>
-                                <input class="bridge-field-amount" id="fromAmount" type="text" placeholder="0.00" inputmode="decimal" autocomplete="off">
-                                <div class="bridge-field-usd" id="fromUsd"></div>
+                            <span class="gs-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </a>
+                    <a href="#" class="gs-card" tabindex="0">
+                        <img class="gs-card-img" src="assets/images/get-started/receive-card.svg" alt="Receive" loading="lazy">
+                        <div class="gs-card-overlay"></div>
+                        <div class="gs-card-content">
+                            <div class="gs-card-info">
+                                <h3 class="gs-card-title">Receive</h3>
+                                <p class="gs-card-desc">Done in about 30 minutes.</p>
                             </div>
+                            <span class="gs-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 4 — Why CryptoPanda (Features Carousel) ===== -->
+    <section class="features-section" id="features">
+        <span class="features-sparkle features-sparkle--1"></span>
+        <span class="features-sparkle features-sparkle--2"></span>
+        <span class="features-sparkle features-sparkle--3"></span>
+        <span class="features-sparkle features-sparkle--4"></span>
+        <span class="features-sparkle features-sparkle--5"></span>
+        <span class="features-sparkle features-sparkle--6"></span>
+        <div class="features-inner">
+            <div class="features-header">
+                <h2 class="features-heading">Why CryptoPanda?</h2>
+                <p style="font-family:'Poppins',sans-serif;font-size:18px;line-height:1.6;color:rgba(255,255,255,0.55);max-width:680px;margin:14px auto 0;">CryptoPanda gives you a simpler, safer, and more flexible way to buy, sell, and manage crypto across multiple chains.</p>
+            </div>
+            <div class="features-carousel">
+                <button class="features-arrow features-arrow--left" id="featuresArrowLeft" aria-label="Previous feature">
+                    <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button class="features-arrow features-arrow--right" id="featuresArrowRight" aria-label="Next feature">
+                    <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+                </button>
+                <div class="features-track" id="featuresTrack">
+                    <div class="feature-card" data-pos="left">
+                        <div class="feature-card-img-wrap">
+                            <img class="feature-card-bg" src="assets/images/features/feat-bg.webp" alt="" loading="lazy">
+                            <img class="feature-card-icon" src="assets/images/features/feat-zero-fee.webp?v=2" alt="Zero Fee" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <h3 class="feature-card-title">Zero Fees</h3>
+                            <p class="feature-card-desc">Zero platform fees on every trade. No hidden costs.</p>
                         </div>
                     </div>
-
-                    <!-- Swap button -->
-                    <button class="bridge-swap-btn" id="bridgeSwapBtn" type="button" aria-label="Swap tokens">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                            <path d="M7 16V4m0 0L3 8m4-4l4 4"/>
-                            <path d="M17 8v12m0 0l4-4m-4 4l-4-4"/>
-                        </svg>
-                    </button>
-
-                    <!-- TO field -->
-                    <div class="bridge-field" id="bridgeToField">
-                        <div class="bridge-field-header">
-                            <span>To</span>
+                    <div class="feature-card" data-pos="center">
+                        <div class="feature-card-img-wrap">
+                            <img class="feature-card-bg" src="assets/images/features/feat-bg.webp" alt="" loading="lazy">
+                            <img class="feature-card-icon" src="assets/images/features/feat-global-p2p.webp?v=2" alt="Global P2P" loading="lazy">
                         </div>
-                        <div class="bridge-field-body">
-                            <div class="bridge-token-wrap">
-                                <button class="bridge-token-selector" id="toTokenBtn" type="button">
-                                    <span class="bridge-token-icon" id="toTokenIcon" style="background:#f0b90b">
-                                        <img src="https://assets.coingecko.com/coins/images/825/small/bnb-icon2_2x.png" alt="BNB">
-                                    </span>
-                                    <span id="toTokenName">BNB</span>
-                                    <svg class="bridge-token-chevron" viewBox="0 0 10 10" fill="none"><path d="M2.5 4L5 6.5L7.5 4" stroke="currentColor" stroke-width="1.5"/></svg>
-                                </button>
-                                <div class="bridge-dropdown" id="toDropdown">
-                                    <input class="bridge-dropdown-search" type="text" placeholder="Search token..." id="toSearch">
-                                    <div class="bridge-dropdown-list" id="toDropdownList"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <input class="bridge-field-amount" id="toAmount" type="text" placeholder="0.00" readonly>
-                                <div class="bridge-field-usd" id="toUsd"></div>
-                            </div>
+                        <div class="feature-card-body">
+                            <h3 class="feature-card-title">Global P2P</h3>
+                            <p class="feature-card-desc">No banks, no middlemen. Peer-to-peer trading worldwide.</p>
                         </div>
                     </div>
+                    <div class="feature-card" data-pos="right">
+                        <div class="feature-card-img-wrap">
+                            <img class="feature-card-bg" src="assets/images/features/feat-bg.webp" alt="" loading="lazy">
+                            <img class="feature-card-icon" src="assets/images/features/feat-30min.webp?v=2" alt="30 Minutes" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <h3 class="feature-card-title">30 Minutes</h3>
+                            <p class="feature-card-desc">98.2% of conversions complete within 30 minutes.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card" data-pos="far-right">
+                        <div class="feature-card-img-wrap">
+                            <img class="feature-card-bg" src="assets/images/features/feat-bg.webp" alt="" loading="lazy">
+                            <img class="feature-card-icon" src="assets/images/features/feat-self-custody.webp?v=2" alt="Self-Custody" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <h3 class="feature-card-title">Self-Custody</h3>
+                            <p class="feature-card-desc">We never hold your assets. Your keys, your crypto.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card" data-pos="hidden">
+                        <div class="feature-card-img-wrap">
+                            <img class="feature-card-bg" src="assets/images/features/feat-bg.webp" alt="" loading="lazy">
+                            <img class="feature-card-icon" src="assets/images/features/feat-travel-rule.webp?v=2" alt="Travel Rule Free" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <h3 class="feature-card-title">Travel Rule Free</h3>
+                            <p class="feature-card-desc">Transactions are exempt from FATF travel rules. Privacy-first by design.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card" data-pos="far-left">
+                        <div class="feature-card-img-wrap">
+                            <img class="feature-card-bg" src="assets/images/features/feat-bg.webp" alt="" loading="lazy">
+                            <img class="feature-card-icon" src="assets/images/features/feat-fireblocks.webp?v=2" alt="Fireblocks" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <h3 class="feature-card-title">Fireblocks</h3>
+                            <p class="feature-card-desc">Institutional-grade security. Backed by Fidelity Investments. $7.5B valuation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="features-dots" id="featuresDots">
+                <button class="features-dot active" data-index="0" aria-label="Feature 1"></button>
+                <button class="features-dot" data-index="1" aria-label="Feature 2"></button>
+                <button class="features-dot" data-index="2" aria-label="Feature 3"></button>
+                <button class="features-dot" data-index="3" aria-label="Feature 4"></button>
+                <button class="features-dot" data-index="4" aria-label="Feature 5"></button>
+                <button class="features-dot" data-index="5" aria-label="Feature 6"></button>
+            </div>
+        </div>
+        <div class="features-arc"></div>
+    </section>
 
-                    <!-- Placeholder prompt (visible when no input) -->
-                    <div class="bridge-prompt" id="bridgePrompt">Enter an amount</div>
+    <!-- ===== SECTION 5 — Featured Events ===== -->
+    <section class="campaign-section" id="events">
+        <div class="campaign-arc"></div>
+        <div class="campaign-inner">
+            <div class="campaign-header">
+                <h2 class="campaign-heading">Campaign</h2>
+                <a href="campaign.html" class="campaign-link">View all campaign →</a>
+            </div>
+            <div class="campaign-grid">
+                <a href="#" class="event-card">
+                    <div class="event-img-wrap">
+                        <img src="assets/images/events/event-hackathon.png" alt="CryptoPanda Hackathon" loading="lazy">
+                        <span class="event-badge event-badge--upcoming">Upcoming</span>
+                    </div>
+                    <div class="event-body">
+                        <div class="event-prize">
+                            <span class="event-prize-icon">🏆</span>
+                            <span class="event-prize-amount">$50,000 USD</span>
+                            <span class="event-prize-label">Prize Pool</span>
+                        </div>
+                        <div class="event-location">Singapore</div>
+                        <h3 class="event-title">CryptoPanda DeFi Hackathon 2026</h3>
+                        <p class="event-date">Apr 12 – Apr 13, 2026 · 48 hours</p>
+                        <span class="event-cta event-cta--grey">View Details</span>
+                    </div>
+                </a>
+                <a href="#" class="event-card">
+                    <div class="event-img-wrap">
+                        <img src="assets/images/events/event-trading.png" alt="Trading Championship" loading="lazy">
+                        <span class="event-badge event-badge--ongoing">Live Now</span>
+                    </div>
+                    <div class="event-body">
+                        <div class="event-prize">
+                            <span class="event-prize-icon">🏆</span>
+                            <span class="event-prize-amount">$25,000 USD</span>
+                            <span class="event-prize-label">Prize Pool</span>
+                        </div>
+                        <div class="event-location">Tokyo</div>
+                        <h3 class="event-title">Panda Trading Championship — Tokyo</h3>
+                        <p class="event-date">Mar 28 – Mar 30, 2026 · 48 hours</p>
+                        <span class="event-cta">Register</span>
+                        <p class="event-closing">Closes in 1 day</p>
+                    </div>
+                </a>
+                <a href="#" class="event-card">
+                    <div class="event-img-wrap">
+                        <img src="assets/images/events/event-meetup.png" alt="Web3 Summit" loading="lazy">
+                        <span class="event-badge event-badge--past">Ended</span>
+                    </div>
+                    <div class="event-body">
+                        <div class="event-prize">
+                            <span class="event-prize-icon">🏆</span>
+                            <span class="event-prize-amount">$100,000 USD</span>
+                            <span class="event-prize-label">Prize Pool</span>
+                        </div>
+                        <div class="event-location">Dubai</div>
+                        <h3 class="event-title">CryptoPanda Web3 Summit Dubai</h3>
+                        <p class="event-date">Mar 15 – Mar 17, 2026 · 72 hours</p>
+                        <span class="event-cta event-cta--grey">View Details</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
 
-                    <!-- Transaction details (visible when input exists) -->
-                    <div class="bridge-details" id="bridgeDetails" style="display:none">
-                        <div class="bridge-detail-row">
-                            <span>Time spend</span>
-                            <span id="detailTime">—</span>
-                        </div>
-                        <div class="bridge-detail-row">
-                            <span>Transaction fees</span>
-                            <span id="detailFee">—</span>
-                        </div>
-                        <div class="bridge-detail-row">
-                            <span>You will receive</span>
-                            <span id="detailReceive">—</span>
-                        </div>
+    <!-- ===== SECTION 6 — FAQ ===== -->
+    <section class="faq-section" id="faq">
+        <div class="faq-inner">
+            <div class="faq-header">
+                <h2 class="faq-heading">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-tabs">
+                <button class="faq-tab active" data-tab="general">General</button>
+                <button class="faq-tab" data-tab="collateral">Collateral</button>
+                <button class="faq-tab" data-tab="process">Process & Terms</button>
+                <button class="faq-tab" data-tab="security">Security</button>
+            </div>
+            <div class="faq-panels">
+                <div class="faq-panel active" data-panel="general">
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false"><span>What is CryptoPanda?</span><svg class="faq-plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+                        <div class="faq-answer"><p>CryptoPanda is a peer-to-peer exchange platform that lets you convert local currency into USDT and other crypto assets. All transactions are escrow-protected and secured by Fireblocks.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false"><span>Who can use CryptoPanda?</span><svg class="faq-plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+                        <div class="faq-answer"><p>Anyone worldwide who can complete KYC verification is eligible to use CryptoPanda's services.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false"><span>Are there any fees?</span><svg class="faq-plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+                        <div class="faq-answer"><p>CryptoPanda charges zero platform fees on all trades. No hidden costs.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false"><span>How do I get started?</span><svg class="faq-plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+                        <div class="faq-answer"><p>Sign up for an account, complete KYC verification, and start trading immediately.</p></div>
+                    </div>
+                </div>
+                <div class="faq-panel" data-panel="collateral">
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false"><span>Which crypto assets can be used as collateral?</span><svg class="faq-plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+                        <div class="faq-answer"><p>Major crypto assets such as BTC, ETH, and USDT may be supported depending on valuation.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false"><span>What happens if collateral value drops?</span><svg class="faq-plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+                        <div class="faq-answer"><p>In certain market conditions, additional collateral may be required to maintain the loan-to-value ratio.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false"><span>Do I retain ownership of my assets?</span><svg class="faq-plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+                        <div class="faq-answer"><p>Assets are held in secure custody during the loan period. Once the loan is repaid, collateral is returned in full.</p></div>
+                    </div>
+                </div>
+                <div class="faq-panel" data-panel="process">
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false"><span>How long does the process take?</span><svg class="faq-plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+                        <div class="faq-answer"><p>The process typically takes 1–3 business days, depending on document verification and collateral assessment.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false"><span>Can I repay early?</span><svg class="faq-plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+                        <div class="faq-answer"><p>Early repayment options are available depending on the loan structure. Contact us for terms specific to your agreement.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false"><span>How are funds disbursed?</span><svg class="faq-plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+                        <div class="faq-answer"><p>After approval, funds are disbursed via bank transfer or stablecoin, depending on your preference and agreed loan structure.</p></div>
+                    </div>
+                </div>
+                <div class="faq-panel" data-panel="security">
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false"><span>How are my assets protected?</span><svg class="faq-plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+                        <div class="faq-answer"><p>All assets are managed through Fireblocks' institutional-grade custody infrastructure with multi-sig authentication and segregated wallets.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false"><span>What is Fireblocks custody?</span><svg class="faq-plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+                        <div class="faq-answer"><p>Fireblocks is a leading digital asset custody platform trusted by financial institutions worldwide, providing enterprise-grade security through MPC technology and hardware isolation.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false"><span>Can I monitor my collateral in real-time?</span><svg class="faq-plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+                        <div class="faq-answer"><p>Yes. CryptoPanda provides transparent reporting and real-time monitoring so you can always check your collateral status and loan position.</p></div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- ===== FINAL CTA SECTION ===== -->
+    <section class="final-cta-section" id="contact">
+        <div class="final-cta-banner">
+            <div class="final-cta-panda">
+                <video autoplay loop muted playsinline>
+                    <source src="assets/videos/Second-transparent.webm" type="video/webm">
+                </video>
+            </div>
+            <div class="final-cta-content">
+                <h2 class="final-cta-title">Start trading crypto<br>with <strong>CryptoPanda</strong></h2>
+                <div class="final-cta-form">
+                    <input type="email" class="final-cta-input" placeholder="Enter your email" aria-label="Enter your email">
+                    <button class="final-cta-btn" type="button">
+                        Contact
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="partners-strip">
+            <p class="partners-label">Trusted Partners</p>
+            <div class="partners-row">
+                <a href="https://www.fireblocks.com" target="_blank" rel="noopener" aria-label="Fireblocks">
+                    <svg class="partner-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#1A2148"/><path d="M43.6867 45.3333H20.3133C17.7333 45.3333 16.1333 42.5333 17.44 40.3133L29.18 20.32C30.4733 18.12 33.6533 18.1267 34.9333 20.3333L46.5667 40.3267C47.86 42.5467 46.2533 45.3333 43.6867 45.3333Z" fill="#fff"/></svg>
+                    <span class="partner-text-logo">Fireblocks</span>
+                </a>
+                <a href="https://metamask.io" target="_blank" rel="noopener" aria-label="MetaMask">
+                    <svg class="partner-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 318.6 318.6"><style>.mm1,.mm6{fill:#e4761b;stroke:#e4761b;stroke-linecap:round;stroke-linejoin:round}.mm6{fill:#f6851b;stroke:#f6851b}</style><path fill="#e2761b" stroke="#e2761b" stroke-linecap="round" stroke-linejoin="round" d="m274.1 35.5-99.5 73.9L193 65.8z"/><path d="m44.4 35.5 98.7 74.6-17.5-44.3zm193.9 171.3-26.5 40.6 56.7 15.6 16.3-55.3zm-204.4.9L50.1 263l56.7-15.6-26.5-40.6z" class="mm1"/><path d="m103.6 138.2-15.8 23.9 56.3 2.5-2-60.5zm111.3 0-39-34.8-1.3 61.2 56.2-2.5zM106.8 247.4l33.8-16.5-29.2-22.8zm71.1-16.5 33.9 16.5-4.7-39.3z" class="mm1"/><path fill="#d7c1b3" stroke="#d7c1b3" stroke-linecap="round" stroke-linejoin="round" d="m211.8 247.4-33.9-16.5 2.7 22.1-.3 9.3zm-105 0 31.5 14.9-.2-9.3 2.5-22.1z"/><path fill="#233447" stroke="#233447" stroke-linecap="round" stroke-linejoin="round" d="m138.8 193.5-28.2-8.3 19.9-9.1zm40.9 0 8.3-17.4 20 9.1z"/><path fill="#cd6116" stroke="#cd6116" stroke-linecap="round" stroke-linejoin="round" d="m106.8 247.4 4.8-40.6-31.3.9zM207 206.8l4.8 40.6 26.5-39.7zm23.8-44.7-56.2 2.5 5.2 28.9 8.3-17.4 20 9.1zm-120.2 23.1 20-9.1 8.2 17.4 5.3-28.9-56.3-2.5z"/><path fill="#e4751f" stroke="#e4751f" stroke-linecap="round" stroke-linejoin="round" d="m87.8 162.1 23.6 46-.8-22.9zm120.3 23.1-1 22.9 23.7-46zm-64-20.6-5.3 28.9 6.6 34.1 1.5-44.9zm30.5 0-2.7 18 1.2 45 6.7-34.1z"/><path d="m179.8 193.5-6.7 34.1 4.8 3.3 29.2-22.8 1-22.9zm-69.2-8.3.8 22.9 29.2 22.8 4.8-3.3-6.6-34.1z" class="mm6"/><path fill="#c0ad9e" stroke="#c0ad9e" stroke-linecap="round" stroke-linejoin="round" d="m180.3 262.3.3-9.3-2.5-2.2h-37.7l-2.3 2.2.2 9.3-31.5-14.9 11 9 22.3 15.5h38.3l22.4-15.5 11-9z"/><path fill="#161616" stroke="#161616" stroke-linecap="round" stroke-linejoin="round" d="m177.9 230.9-4.8-3.3h-27.7l-4.8 3.3-2.5 22.1 2.3-2.2h37.7l2.5 2.2z"/><path fill="#763d16" stroke="#763d16" stroke-linecap="round" stroke-linejoin="round" d="m278.3 114.2 8.5-40.8-12.7-37.9-96.2 71.4 37 31.3 52.3 15.3 11.6-13.5-5-3.6 8-7.3-6.2-4.8 8-6.1zM31.8 73.4l8.5 40.8-5.4 4 8 6.1-6.1 4.8 8 7.3-5 3.6 11.5 13.5 52.3-15.3 37-31.3-96.2-71.4z"/><path d="m267.2 153.5-52.3-15.3 15.9 23.9-23.7 46 31.2-.4h46.5zm-163.6-15.3-52.3 15.3-17.4 54.2h46.4l31.1.4-23.6-46zm71 26.4 3.3-57.7 15.2-41.1h-67.5l15 41.1 3.5 57.7 1.2 18.2.1 44.8h27.7l.2-44.8z" class="mm6"/></svg>
+                    <span class="partner-text-logo">MetaMask</span>
+                </a>
+                <a href="https://izakaya.tech" target="_blank" rel="noopener" aria-label="IZAKA-YA">
+                    <img class="partner-icon" src="assets/images/izakaya-logo.webp" alt="IZAKA-YA">
+                    <span class="partner-text-logo">IZAKA-YA</span>
+                </a>
+                <a href="https://sumsub.com" target="_blank" rel="noopener" aria-label="Sumsub">
+                    <svg class="partner-icon" viewBox="0 0 126 126" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="126" height="126" rx="16" fill="#001133"/><path fill-rule="evenodd" clip-rule="evenodd" d="M27.8 71.61c0 .6.484 1.09 1.08 1.09h10.64c.596 0 1.08-.488 1.08-1.09v-5.376h5.32c.596 0 1.08-.403 1.08-1.005v-4.37c0-.602-.484-1.09-1.08-1.09H28.88c-.596 0-1.08.488-1.08 1.09v10.752zM27.8 47.925c0-.603-.484-1.09-1.08-1.09H16.08c-.596 0-1.08.487-1.08 1.09v10.751c0 .603.484 1.09 1.08 1.09h4.233c.596 0 1.087-.487 1.087-1.09V53.3h5.32c.596 0 1.08-.408 1.08-1.01v-4.365zM34.2 86.726c0-.602-.486-1.09-1.082-1.09h-4.242c-.596 0-1.076.488-1.076 1.09v4.27c0 .602.48 1.105 1.076 1.105h4.242c.596 0 1.082-.503 1.082-1.105v-4.27zM109.92 46.834H99.28c-.596 0-1.08.488-1.08 1.09v4.285c0 .603.484 1.09 1.08 1.09H104.6v5.377c0 .602.484 1.09 1.08 1.09h4.24c.596 0 1.08-.488 1.08-1.09V47.924c0-.602-.484-1.09-1.08-1.09zM97.12 59.768H80.08c-.596 0-1.08.488-1.08 1.09v4.285c0 .602.484 1.09 1.08 1.09h5.32v5.377c0 .602.365 1.09.961 1.09h10.76c.596 0 1.08-.488 1.08-1.09V60.858c0-.602-.484-1.09-1.08-1.09zM90.72 92.1H85.4v-5.338c0-.602-.603-1.128-1.199-1.128H79v-11.84c0-.603-.592-1.09-1.188-1.09H72.6V60.96c0-.603-.58-1.193-1.177-1.193H54.417c-.596 0-1.017.59-1.017 1.193V72.7h-5.372c-.596 0-1.028.558-1.028 1.16v11.774h-5.36c-.597 0-1.04.527-1.04 1.129v5.338h-5.349c-.596 0-1.051.51-1.051 1.112v4.27c0 .602.455 1.085 1.051 1.085h10.618c.596 0 1.131-.483 1.131-1.085V92.1h5.32c.596 0 1.08-.466 1.08-1.068V79.168H72.6v11.843c0 .602.387 1.09.983 1.09H79v5.376c0 .603.376 1.09.972 1.09h10.748c.596 0 1.08-.487 1.08-1.09v-4.27c0-.602-.484-1.107-1.08-1.107zM97.109 85.636H92.88c-.596 0-1.08.488-1.08 1.09v4.284c0 .602.484 1.091 1.08 1.091h4.229c.596 0 1.091-.489 1.091-1.091v-4.284c0-.602-.495-1.09-1.091-1.09z" fill="#fff"/><path fill-rule="evenodd" clip-rule="evenodd" d="M41.68 46.833h42.64c.596 0 1.08-.385 1.08-.987v-4.388c0-.603-.484-1.091-1.08-1.091H79V34.99c0-.603-.484-1.091-1.08-1.091l-5.32.001V28.523c0-.603-.484-1.091-1.08-1.091l-17.04-.001c-.596 0-1.08.489-1.08 1.091V33.9h-5.32c-.596 0-1.08.488-1.08 1.09v5.377h-5.32c-.597 0-1.08.488-1.08 1.09v4.388c0 .602.483.987 1.08.987z" fill="#1BEDBA"/></svg>
+                    <span class="partner-text-logo">Sumsub</span>
+                </a>
+                <a href="https://bittimes.net" target="_blank" rel="noopener" aria-label="BITTIMES">
+                    <img class="partner-icon-wide partner-logo-dark-text" src="assets/images/bittimes-logo.webp" alt="BITTIMES">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer style="background: #040810; border-top: 1px solid rgba(255,255,255,0.06); padding: 32px 0; text-align: center;">
+        <div style="max-width: 1400px; margin: 0 auto; padding: 0 40px; display: flex; flex-direction: column; align-items: center; gap: 16px;">
+            <a href="/">
+                <img src="assets/images/logo.svg" alt="CryptoPanda" style="width: 150px; height: auto;">
+            </a>
+            <p style="font-family: 'Poppins', sans-serif; font-size: 13px; color: rgba(255,255,255,0.35);">&copy; 2026 CryptoPanda DAO. All rights reserved.</p>
+        </div>
+    </footer>
 
     <!-- ===== JAVASCRIPT (exact PawnDesk logic) ===== -->
     <script>
@@ -2029,375 +3196,334 @@
         }
     })();
     </script>
-<script>
-(function() {
-    var video = document.getElementById('pandaVideo');
-    var canvas = document.getElementById('pandaCanvas');
-    var ctx = canvas.getContext('2d', { willReadFrequently: true });
-    var running = false;
-    var area = document.querySelector('.hero-mascot-area');
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var W = Math.round(area.offsetWidth * dpr);
-    var H = Math.round(area.offsetHeight * dpr);
 
-    function start() {
-        if (running || !video.videoWidth) return;
-        canvas.width = W;
-        canvas.height = H;
-        running = true;
-        draw();
-    }
-
-    function draw() {
-        ctx.drawImage(video, 0, 0, W, H);
-        var frame = ctx.getImageData(0, 0, W, H);
-        var d = frame.data;
-        var stride = W * 4;
-
-        // Pass 1: Chroma key + spill suppression
-        for (var i = 0; i < d.length; i += 4) {
-            var r = d[i], g = d[i + 1], b = d[i + 2];
-            if (g > 70 && g > r * 1.2 && g > b * 1.2) {
-                d[i + 3] = 0;
-            } else if (g > 50 && g > r && g > b) {
-                var excess = g - Math.max(r, b);
-                d[i + 1] = g - excess * 0.85;
-                d[i + 3] = Math.max(0, Math.min(255, 255 - excess * 3));
-            }
-        }
-
-        // Pass 2: Multi-pass edge erosion (2px inward)
-        for (var ep = 0; ep < 2; ep++) {
-            var erode = new Uint8Array(W * H);
-            for (var y = 1; y < H - 1; y++) {
-                for (var x = 1; x < W - 1; x++) {
-                    var idx = (y * W + x) * 4;
-                    if (d[idx + 3] > 0) {
-                        if (d[idx - 4 + 3] === 0 || d[idx + 4 + 3] === 0 ||
-                            d[idx - stride + 3] === 0 || d[idx + stride + 3] === 0) {
-                            erode[y * W + x] = 1;
-                        }
-                    }
-                }
-            }
-            for (var j = 0; j < erode.length; j++) {
-                if (erode[j]) d[j * 4 + 3] = 0;
-            }
-        }
-
-        // Pass 3: 3-layer feathered edge blur
-        var alphaFade = [0.25, 0.5, 0.75];
-        for (var layer = 0; layer < 3; layer++) {
-            var edge = new Uint8Array(W * H);
-            for (var y2 = 1; y2 < H - 1; y2++) {
-                for (var x2 = 1; x2 < W - 1; x2++) {
-                    var idx2 = (y2 * W + x2) * 4;
-                    if (d[idx2 + 3] > 0) {
-                        if (d[idx2 - 4 + 3] === 0 || d[idx2 + 4 + 3] === 0 ||
-                            d[idx2 - stride + 3] === 0 || d[idx2 + stride + 3] === 0) {
-                            edge[y2 * W + x2] = 1;
-                        }
-                    }
-                }
-            }
-            var fade = alphaFade[layer];
-            var offsets = [-4, 4, -stride, stride];
-            for (var k = 0; k < edge.length; k++) {
-                if (edge[k]) {
-                    var bi = k * 4;
-                    var count = 0, sr = 0, sg = 0, sb = 0;
-                    for (var n = 0; n < 4; n++) {
-                        var ni = bi + offsets[n];
-                        if (ni >= 0 && ni < d.length && d[ni + 3] > 0) {
-                            sr += d[ni]; sg += d[ni + 1]; sb += d[ni + 2];
-                            count++;
-                        }
-                    }
-                    if (count > 0) {
-                        d[bi] = (d[bi] + sr / count) / 2;
-                        d[bi + 1] = (d[bi + 1] + sg / count) / 2;
-                        d[bi + 2] = (d[bi + 2] + sb / count) / 2;
-                    }
-                    d[bi + 3] = Math.round(d[bi + 3] * fade);
-                }
-            }
-        }
-
-        ctx.putImageData(frame, 0, 0);
-        requestAnimationFrame(draw);
-    }
-
-    video.addEventListener('loadeddata', start);
-    video.addEventListener('playing', start);
-    start();
-    video.play().catch(function() {});
-})();
-</script>
-
-<!-- ===== Bridge Calculator Logic ===== -->
+<!-- ===== Fiat → Crypto Converter Logic ===== -->
 <script>
 (function() {
     'use strict';
 
-    // ── Token registry (add more as needed — backend will provide real rates) ──
-    var TOKENS = [
-        { symbol: 'ETH',   name: 'Ethereum',       network: 'Ethereum',  color: '#627eea', icon: 'https://assets.coingecko.com/coins/images/279/small/ethereum.png',       decimals: 18, feeEstimate: 0.00047 },
-        { symbol: 'BTC',   name: 'Bitcoin',         network: 'Bitcoin',   color: '#f7931a', icon: 'https://assets.coingecko.com/coins/images/1/small/bitcoin.png',           decimals: 8,  feeEstimate: 0.00005 },
-        { symbol: 'BNB',   name: 'BNB',             network: 'BSC',       color: '#f0b90b', icon: 'https://assets.coingecko.com/coins/images/825/small/bnb-icon2_2x.png',   decimals: 18, feeEstimate: 0.0005 },
-        { symbol: 'USDT',  name: 'Tether',          network: 'Ethereum',  color: '#26a17b', icon: 'https://assets.coingecko.com/coins/images/325/small/Tether.png',          decimals: 6,  feeEstimate: 2.5 },
-        { symbol: 'USDC',  name: 'USD Coin',        network: 'Ethereum',  color: '#2775ca', icon: 'https://assets.coingecko.com/coins/images/6319/small/usdc.png',           decimals: 6,  feeEstimate: 2.5 },
-        { symbol: 'SOL',   name: 'Solana',          network: 'Solana',    color: '#9945ff', icon: 'https://assets.coingecko.com/coins/images/4128/small/solana.png',          decimals: 9,  feeEstimate: 0.005 },
-        { symbol: 'MATIC', name: 'Polygon',         network: 'Polygon',   color: '#8247e5', icon: 'https://assets.coingecko.com/coins/images/4713/small/polygon.png',        decimals: 18, feeEstimate: 0.01 },
-        { symbol: 'AVAX',  name: 'Avalanche',       network: 'Avalanche', color: '#e84142', icon: 'https://assets.coingecko.com/coins/images/12559/small/Avalanche_Circle_RedWhite_Trans.png', decimals: 18, feeEstimate: 0.01 },
-        { symbol: 'ARB',   name: 'Arbitrum',        network: 'Arbitrum',  color: '#28a0f0', icon: 'https://assets.coingecko.com/coins/images/16547/small/photo_2023-03-29_21.47.00.jpeg', decimals: 18, feeEstimate: 0.002 },
-        { symbol: 'OP',    name: 'Optimism',        network: 'Optimism',  color: '#ff0420', icon: 'https://assets.coingecko.com/coins/images/25244/small/Optimism.png',      decimals: 18, feeEstimate: 0.003 },
-        { symbol: 'DOGE',  name: 'Dogecoin',        network: 'Dogecoin',  color: '#c2a633', icon: 'https://assets.coingecko.com/coins/images/5/small/dogecoin.png',           decimals: 8,  feeEstimate: 1.0 },
-        { symbol: 'XRP',   name: 'XRP',             network: 'Ripple',    color: '#00aae4', icon: 'https://assets.coingecko.com/coins/images/44/small/xrp-symbol-white-128.png', decimals: 6, feeEstimate: 0.01 }
+    // ── Fiat currencies ──
+    var FIATS = [
+        { symbol: 'USD', name: 'US Dollar',       sign: '$', color: '#2e7d32' },
+        { symbol: 'JPY', name: 'Japanese Yen',     sign: '¥', color: '#c62828' },
+        { symbol: 'PHP', name: 'Philippine Peso',  sign: '₱', color: '#1565c0' }
     ];
 
-    // ── Placeholder exchange rates (USD) — backend will replace these ──
-    var PRICES_USD = {
-        ETH: 3500, BTC: 67000, BNB: 600, USDT: 1, USDC: 1,
-        SOL: 170, MATIC: 0.7, AVAX: 35, ARB: 1.2, OP: 2.5,
-        DOGE: 0.15, XRP: 0.55
-    };
+    // ── Crypto assets ──
+    var CRYPTOS = [
+        { symbol: 'BTC',  name: 'Bitcoin',   color: '#f7931a', icon: 'https://assets.coingecko.com/coins/images/1/small/bitcoin.png' },
+        { symbol: 'ETH',  name: 'Ethereum',  color: '#627eea', icon: 'https://assets.coingecko.com/coins/images/279/small/ethereum.png' },
+        { symbol: 'USDT', name: 'Tether',    color: '#26a17b', icon: 'https://assets.coingecko.com/coins/images/325/small/Tether.png' },
+        { symbol: 'BNB',  name: 'BNB',       color: '#f0b90b', icon: 'https://assets.coingecko.com/coins/images/825/small/bnb-icon2_2x.png' }
+    ];
 
-    // ── Simulated balances (backend will provide real wallet balances) ──
-    var BALANCES = {
-        ETH: 1.410959, BTC: 0.025, BNB: 3.2, USDT: 1500, USDC: 800,
-        SOL: 12.5, MATIC: 450, AVAX: 8.3, ARB: 200, OP: 150,
-        DOGE: 5000, XRP: 1200
-    };
+    // ── Placeholder prices (1 unit in USD) ──
+    var CRYPTO_USD = { BTC: 84500, ETH: 1880, USDT: 1, BNB: 610 };
+
+    // ── Fiat to USD rates ──
+    var FIAT_TO_USD = { USD: 1, JPY: 0.00667, PHP: 0.0176 };
 
     // ── State ──
-    var fromToken = TOKENS[0]; // ETH
-    var toToken = TOKENS[2];   // BNB
-    var fromAmountVal = '';
+    var currentFiat = FIATS[0];
+    var currentCrypto = CRYPTOS[0];
 
     // ── DOM refs ──
-    var fromTokenBtn   = document.getElementById('fromTokenBtn');
-    var fromTokenIcon  = document.getElementById('fromTokenIcon');
-    var fromTokenName  = document.getElementById('fromTokenName');
-    var fromAmount     = document.getElementById('fromAmount');
-    var fromUsd        = document.getElementById('fromUsd');
-    var fromDropdown   = document.getElementById('fromDropdown');
-    var fromDropList   = document.getElementById('fromDropdownList');
-    var fromSearch     = document.getElementById('fromSearch');
+    var fiatSelectBtn   = document.getElementById('fiatSelectBtn');
+    var fiatIcon        = document.getElementById('fiatIcon');
+    var fiatNameEl      = document.getElementById('fiatName');
+    var fiatAmountInput = document.getElementById('fiatAmount');
+    var fiatSub         = document.getElementById('fiatSub');
+    var fiatDropdown    = document.getElementById('fiatDropdown');
 
-    var toTokenBtn     = document.getElementById('toTokenBtn');
-    var toTokenIcon    = document.getElementById('toTokenIcon');
-    var toTokenName    = document.getElementById('toTokenName');
-    var toAmount       = document.getElementById('toAmount');
-    var toUsd          = document.getElementById('toUsd');
-    var toDropdown     = document.getElementById('toDropdown');
-    var toDropList     = document.getElementById('toDropdownList');
-    var toSearch       = document.getElementById('toSearch');
+    var cryptoSelectBtn = document.getElementById('cryptoSelectBtn');
+    var cryptoIcon      = document.getElementById('cryptoIcon');
+    var cryptoNameEl    = document.getElementById('cryptoName');
+    var cryptoAmountEl  = document.getElementById('cryptoAmount');
+    var cryptoSub       = document.getElementById('cryptoSub');
+    var cryptoDropdown  = document.getElementById('cryptoDropdown');
 
-    var swapBtn        = document.getElementById('bridgeSwapBtn');
-    var promptEl       = document.getElementById('bridgePrompt');
-    var detailsEl      = document.getElementById('bridgeDetails');
-    var detailTime     = document.getElementById('detailTime');
-    var detailFee      = document.getElementById('detailFee');
-    var detailReceive  = document.getElementById('detailReceive');
+    var convRateEl      = document.getElementById('convRate');
 
     // ── Helpers ──
-    function fmt(n, dec) {
-        if (dec === undefined) dec = 6;
+    function fmtNum(n, dec) {
         var num = parseFloat(n);
-        if (isNaN(num)) return '0.' + '0'.repeat(dec);
-        return num.toFixed(dec);
+        if (isNaN(num)) return '0';
+        if (dec !== undefined) return num.toFixed(dec);
+        if (num >= 1000) return num.toLocaleString('en-US', { maximumFractionDigits: 2 });
+        if (num >= 1) return num.toFixed(4);
+        return num.toFixed(8);
     }
 
-    function fmtUsd(n) {
-        var num = parseFloat(n);
-        if (isNaN(num) || num === 0) return '';
-        return '≈ $' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    // ── Update UI ──
+    function updateFiatUI() {
+        fiatIcon.style.background = currentFiat.color;
+        fiatIcon.textContent = currentFiat.sign;
+        fiatNameEl.textContent = currentFiat.symbol;
     }
 
-    function getRate(from, to) {
-        var fromPrice = PRICES_USD[from.symbol] || 1;
-        var toPrice = PRICES_USD[to.symbol] || 1;
-        return fromPrice / toPrice;
-    }
-
-    // ── Render token selector UI ──
-    function updateFromUI() {
-        fromTokenIcon.style.background = fromToken.color;
-        fromTokenIcon.innerHTML = '<img src="' + fromToken.icon + '" alt="' + fromToken.symbol + '">';
-        fromTokenName.textContent = fromToken.symbol;
-    }
-
-    function updateToUI() {
-        toTokenIcon.style.background = toToken.color;
-        toTokenIcon.innerHTML = '<img src="' + toToken.icon + '" alt="' + toToken.symbol + '">';
-        toTokenName.textContent = toToken.symbol;
+    function updateCryptoUI() {
+        cryptoIcon.style.background = currentCrypto.color;
+        cryptoIcon.innerHTML = '<img src="' + currentCrypto.icon + '" alt="' + currentCrypto.symbol + '">';
+        cryptoNameEl.textContent = currentCrypto.symbol;
     }
 
     function recalculate() {
-        var val = parseFloat(fromAmount.value);
+        var val = parseFloat(fiatAmountInput.value);
+        var cryptoPrice = CRYPTO_USD[currentCrypto.symbol] || 1;
+        var fiatRate = FIAT_TO_USD[currentFiat.symbol] || 1;
+
+        // Rate: 1 fiat unit → crypto
+        var oneUnitInUsd = fiatRate;
+        var ratePerUnit = oneUnitInUsd / cryptoPrice;
+
+        // Show rate
+        convRateEl.innerHTML = '1 ' + currentFiat.symbol + ' = <strong>' + fmtNum(ratePerUnit) + ' ' + currentCrypto.symbol + '</strong>';
+
         if (isNaN(val) || val <= 0) {
-            toAmount.value = '';
-            fromUsd.textContent = '';
-            toUsd.textContent = '';
-            promptEl.style.display = '';
-            detailsEl.style.display = 'none';
+            cryptoAmountEl.value = '';
+            fiatSub.textContent = '';
+            cryptoSub.textContent = '';
             return;
         }
 
-        var rate = getRate(fromToken, toToken);
-        var fee = fromToken.feeEstimate;
-        var received = (val - fee) * rate;
-        if (received < 0) received = 0;
+        var usdValue = val * fiatRate;
+        var cryptoValue = usdValue / cryptoPrice;
 
-        toAmount.value = fmt(received);
-        fromUsd.textContent = fmtUsd(val * (PRICES_USD[fromToken.symbol] || 0));
-        toUsd.textContent = fmtUsd(received * (PRICES_USD[toToken.symbol] || 0));
-
-        // Details
-        promptEl.style.display = 'none';
-        detailsEl.style.display = '';
-        detailFee.textContent = fmt(fee) + ' ' + fromToken.symbol;
-        detailReceive.textContent = fmt(received) + ' ' + toToken.symbol;
-
-        // Estimated time based on network
-        var times = { Ethereum: '~2 min', Bitcoin: '~10 min', BSC: '~30s', Solana: '~5s', Polygon: '~15s', Avalanche: '~10s', Arbitrum: '~15s', Optimism: '~15s', Dogecoin: '~1 min', Ripple: '~4s' };
-        detailTime.textContent = times[toToken.network] || '~30s';
+        cryptoAmountEl.value = fmtNum(cryptoValue);
+        fiatSub.textContent = '≈ $' + fmtNum(usdValue, 2) + ' USD';
+        cryptoSub.textContent = '≈ $' + fmtNum(cryptoValue * cryptoPrice, 2) + ' USD';
     }
 
-    // ── Dropdown logic ──
-    function renderDropdown(listEl, excludeSymbol, searchVal) {
-        var q = (searchVal || '').toLowerCase();
+    // ── Dropdown rendering ──
+    function renderFiatDropdown() {
         var html = '';
-        TOKENS.forEach(function(t) {
-            if (t.symbol === excludeSymbol) return;
-            if (q && t.name.toLowerCase().indexOf(q) === -1 && t.symbol.toLowerCase().indexOf(q) === -1 && t.network.toLowerCase().indexOf(q) === -1) return;
-            html += '<div class="bridge-dropdown-item" data-symbol="' + t.symbol + '">'
-                  + '<span class="bridge-dropdown-item-icon" style="background:' + t.color + '"><img src="' + t.icon + '" alt="' + t.symbol + '"></span>'
-                  + '<span class="bridge-dropdown-item-info">'
-                  + '<span class="bridge-dropdown-item-name">' + t.symbol + '</span>'
-                  + '<span class="bridge-dropdown-item-symbol">' + t.name + ' · ' + t.network + '</span>'
-                  + '</span></div>';
+        FIATS.forEach(function(f) {
+            var cls = f.symbol === currentFiat.symbol ? ' active' : '';
+            html += '<div class="conv-dropdown-item' + cls + '" data-symbol="' + f.symbol + '">'
+                  + '<span class="conv-dropdown-item-icon" style="background:' + f.color + '">' + f.sign + '</span>'
+                  + '<span class="conv-dropdown-item-name">' + f.symbol + '</span>'
+                  + '<span class="conv-dropdown-item-sub">' + f.name + '</span>'
+                  + '</div>';
         });
-        listEl.innerHTML = html || '<div style="padding:12px;color:var(--color-text-muted);font-size:13px;text-align:center">No tokens found</div>';
+        fiatDropdown.innerHTML = html;
     }
 
-    function openDropdown(dropdown, listEl, search, excludeSymbol) {
-        search.value = '';
-        renderDropdown(listEl, excludeSymbol, '');
-        dropdown.classList.add('open');
-        search.focus();
-    }
-
-    function closeDropdown(dropdown) {
-        dropdown.classList.remove('open');
+    function renderCryptoDropdown() {
+        var html = '';
+        CRYPTOS.forEach(function(c) {
+            var cls = c.symbol === currentCrypto.symbol ? ' active' : '';
+            html += '<div class="conv-dropdown-item' + cls + '" data-symbol="' + c.symbol + '">'
+                  + '<span class="conv-dropdown-item-icon" style="background:' + c.color + '"><img src="' + c.icon + '" alt="' + c.symbol + '"></span>'
+                  + '<span class="conv-dropdown-item-name">' + c.symbol + '</span>'
+                  + '<span class="conv-dropdown-item-sub">' + c.name + '</span>'
+                  + '</div>';
+        });
+        cryptoDropdown.innerHTML = html;
     }
 
     function closeAllDropdowns() {
-        closeDropdown(fromDropdown);
-        closeDropdown(toDropdown);
+        fiatDropdown.classList.remove('open');
+        cryptoDropdown.classList.remove('open');
     }
 
-    // From token button
-    fromTokenBtn.addEventListener('click', function(e) {
-        e.preventDefault();
+    // ── Fiat dropdown ──
+    fiatSelectBtn.addEventListener('click', function(e) {
         e.stopPropagation();
-        if (fromDropdown.classList.contains('open')) {
-            closeDropdown(fromDropdown);
-        } else {
-            closeAllDropdowns();
-            openDropdown(fromDropdown, fromDropList, fromSearch, toToken.symbol);
+        var isOpen = fiatDropdown.classList.contains('open');
+        closeAllDropdowns();
+        if (!isOpen) {
+            renderFiatDropdown();
+            fiatDropdown.classList.add('open');
         }
     });
 
-    fromSearch.addEventListener('input', function() {
-        renderDropdown(fromDropList, toToken.symbol, fromSearch.value);
-    });
-    fromSearch.addEventListener('click', function(e) { e.stopPropagation(); });
-    fromDropdown.addEventListener('click', function(e) { e.stopPropagation(); });
-
-    fromDropList.addEventListener('click', function(e) {
-        var item = e.target.closest('.bridge-dropdown-item');
-        if (!item) return;
+    fiatDropdown.addEventListener('click', function(e) {
         e.stopPropagation();
+        var item = e.target.closest('.conv-dropdown-item');
+        if (!item) return;
         var sym = item.getAttribute('data-symbol');
-        var token = TOKENS.find(function(t) { return t.symbol === sym; });
-        if (token) {
-            fromToken = token;
-            updateFromUI();
+        var fiat = FIATS.find(function(f) { return f.symbol === sym; });
+        if (fiat) {
+            currentFiat = fiat;
+            updateFiatUI();
             recalculate();
         }
-        closeDropdown(fromDropdown);
+        closeAllDropdowns();
     });
 
-    // To token button
-    toTokenBtn.addEventListener('click', function(e) {
-        e.preventDefault();
+    // ── Crypto dropdown ──
+    cryptoSelectBtn.addEventListener('click', function(e) {
         e.stopPropagation();
-        if (toDropdown.classList.contains('open')) {
-            closeDropdown(toDropdown);
-        } else {
-            closeAllDropdowns();
-            openDropdown(toDropdown, toDropList, toSearch, fromToken.symbol);
+        var isOpen = cryptoDropdown.classList.contains('open');
+        closeAllDropdowns();
+        if (!isOpen) {
+            renderCryptoDropdown();
+            cryptoDropdown.classList.add('open');
         }
     });
 
-    toSearch.addEventListener('input', function() {
-        renderDropdown(toDropList, fromToken.symbol, toSearch.value);
-    });
-    toSearch.addEventListener('click', function(e) { e.stopPropagation(); });
-    toDropdown.addEventListener('click', function(e) { e.stopPropagation(); });
-
-    toDropList.addEventListener('click', function(e) {
-        var item = e.target.closest('.bridge-dropdown-item');
-        if (!item) return;
+    cryptoDropdown.addEventListener('click', function(e) {
         e.stopPropagation();
+        var item = e.target.closest('.conv-dropdown-item');
+        if (!item) return;
         var sym = item.getAttribute('data-symbol');
-        var token = TOKENS.find(function(t) { return t.symbol === sym; });
-        if (token) {
-            toToken = token;
-            updateToUI();
+        var crypto = CRYPTOS.find(function(c) { return c.symbol === sym; });
+        if (crypto) {
+            currentCrypto = crypto;
+            updateCryptoUI();
             recalculate();
         }
-        closeDropdown(toDropdown);
+        closeAllDropdowns();
     });
 
-    // Close dropdowns on outside click
+    // ── Close dropdowns on outside click ──
     document.addEventListener('click', function() { closeAllDropdowns(); });
 
-    // ── Amount input (debounced) ──
-    var recalcTimer = null;
-    fromAmount.addEventListener('input', function() {
-        var v = fromAmount.value.replace(/[^0-9.]/g, '');
+    // ── Amount input ──
+    var timer = null;
+    fiatAmountInput.addEventListener('input', function() {
+        var v = fiatAmountInput.value.replace(/[^0-9.]/g, '');
         var parts = v.split('.');
         if (parts.length > 2) v = parts[0] + '.' + parts.slice(1).join('');
-        fromAmount.value = v;
-        if (recalcTimer) cancelAnimationFrame(recalcTimer);
-        recalcTimer = requestAnimationFrame(recalculate);
+        fiatAmountInput.value = v;
+        if (timer) cancelAnimationFrame(timer);
+        timer = requestAnimationFrame(recalculate);
     });
 
-    // ── Swap button ──
-    swapBtn.addEventListener('click', function() {
-        var temp = fromToken;
-        fromToken = toToken;
-        toToken = temp;
-        updateFromUI();
-        updateToUI();
-        recalculate();
-    });
-
-    // ── Click anywhere in field to focus input ──
-    document.getElementById('bridgeFromField').addEventListener('click', function(e) {
-        if (!e.target.closest('.bridge-token-wrap')) fromAmount.focus();
-    });
-    document.getElementById('bridgeToField').addEventListener('click', function(e) {
-        if (!e.target.closest('.bridge-token-wrap')) fromAmount.focus();
+    // ── Click field to focus input ──
+    document.getElementById('fiatField').addEventListener('click', function(e) {
+        if (!e.target.closest('.conv-select-wrap')) fiatAmountInput.focus();
     });
 
     // ── Initialize ──
-    updateFromUI();
-    updateToUI();
+    updateFiatUI();
+    updateCryptoUI();
     recalculate();
 
+})();
+</script>
+
+<!-- ===== Features Carousel Logic ===== -->
+<script>
+(function() {
+    'use strict';
+    var cards = document.querySelectorAll('#featuresTrack .feature-card');
+    var dots = document.querySelectorAll('#featuresDots .features-dot');
+    var n = cards.length;
+    var current = 1;
+    var autoInterval = null;
+    var DELAY = 2100;
+
+    function setPositions() {
+        for (var i = 0; i < n; i++) {
+            var diff = i - current;
+            if (diff > n / 2) diff -= n;
+            if (diff < -n / 2) diff += n;
+            var pos;
+            if (diff === 0) pos = 'center';
+            else if (diff === -1) pos = 'left';
+            else if (diff === 1) pos = 'right';
+            else if (diff === -2) pos = 'far-left';
+            else if (diff === 2) pos = 'far-right';
+            else pos = 'hidden';
+            cards[i].setAttribute('data-pos', pos);
+        }
+        for (var d = 0; d < dots.length; d++) {
+            dots[d].classList.toggle('active', d === current);
+        }
+    }
+
+    function goTo(index) {
+        current = ((index % n) + n) % n;
+        setPositions();
+    }
+
+    function next() { goTo(current + 1); }
+    function startAuto() { stopAuto(); autoInterval = setInterval(next, DELAY); }
+    function stopAuto() { if (autoInterval) { clearInterval(autoInterval); autoInterval = null; } }
+
+    for (var i = 0; i < dots.length; i++) {
+        (function(idx) {
+            dots[idx].addEventListener('click', function() { goTo(idx); startAuto(); });
+        })(i);
+    }
+
+    var arrowLeft = document.getElementById('featuresArrowLeft');
+    var arrowRight = document.getElementById('featuresArrowRight');
+
+    for (var c = 0; c < cards.length; c++) {
+        (function(idx) {
+            cards[idx].addEventListener('click', function(e) {
+                var pos = cards[idx].getAttribute('data-pos');
+                if (pos === 'left') { e.preventDefault(); goTo(current - 1); startAuto(); }
+                else if (pos === 'right') { e.preventDefault(); goTo(current + 1); startAuto(); }
+            });
+            cards[idx].addEventListener('mouseenter', function() {
+                var pos = cards[idx].getAttribute('data-pos');
+                if (pos === 'left') arrowLeft.classList.add('glow');
+                else if (pos === 'right') arrowRight.classList.add('glow');
+            });
+            cards[idx].addEventListener('mouseleave', function() {
+                arrowLeft.classList.remove('glow');
+                arrowRight.classList.remove('glow');
+            });
+        })(c);
+    }
+
+    arrowLeft.addEventListener('click', function() { goTo(current - 1); startAuto(); });
+    arrowRight.addEventListener('click', function() { goTo(current + 1); startAuto(); });
+
+    var section = document.getElementById('featuresTrack');
+    section.addEventListener('mouseenter', stopAuto);
+    section.addEventListener('mouseleave', startAuto);
+
+    var touchStartX = 0;
+    section.addEventListener('touchstart', function(e) { touchStartX = e.touches[0].clientX; stopAuto(); }, { passive: true });
+    section.addEventListener('touchend', function(e) {
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 50) { if (dx < 0) next(); else goTo(current - 1); }
+        startAuto();
+    }, { passive: true });
+
+    setPositions();
+    startAuto();
+})();
+</script>
+
+<!-- ===== FAQ Tabs & Accordion ===== -->
+<script>
+(function() {
+    'use strict';
+    var tabs = document.querySelectorAll('.faq-tab');
+    var panels = document.querySelectorAll('.faq-panel');
+    for (var i = 0; i < tabs.length; i++) {
+        (function(idx) {
+            tabs[idx].addEventListener('click', function() {
+                var target = tabs[idx].getAttribute('data-tab');
+                for (var t = 0; t < tabs.length; t++) tabs[t].classList.remove('active');
+                for (var p = 0; p < panels.length; p++) panels[p].classList.remove('active');
+                tabs[idx].classList.add('active');
+                var panel = document.querySelector('.faq-panel[data-panel="' + target + '"]');
+                if (panel) panel.classList.add('active');
+            });
+        })(i);
+    }
+    var triggers = document.querySelectorAll('.faq-trigger');
+    for (var j = 0; j < triggers.length; j++) {
+        triggers[j].addEventListener('click', function() {
+            var item = this.closest('.faq-item');
+            var isOpen = item.classList.contains('open');
+            var siblings = item.parentElement.querySelectorAll('.faq-item');
+            for (var s = 0; s < siblings.length; s++) {
+                siblings[s].classList.remove('open');
+                siblings[s].querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+            }
+            if (!isOpen) {
+                item.classList.add('open');
+                this.setAttribute('aria-expanded', 'true');
+            }
+        });
+    }
 })();
 </script>
 </body>
